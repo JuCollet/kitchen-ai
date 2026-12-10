@@ -32,7 +32,8 @@ export function PageShell({
   children,
   footer,
 }: {
-  title: string
+  /** Optional: some pages (e.g. sign-in) need no heading, their text and button suffice. */
+  title?: string
   children: ReactNode
   /** A discreet secondary choice, centred at the bottom of the page. */
   footer?: ReactNode
@@ -42,7 +43,7 @@ export function PageShell({
       <SiteHeader />
       <main className="flex flex-1 flex-col justify-center px-4 py-12">
         <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 text-center [&>:not([data-slot=button])]:w-full [&>:not([data-slot=button])+[data-slot=button]]:mt-4">
-          <h1 className="text-4xl">{title}</h1>
+          {title && <h1 className="text-4xl">{title}</h1>}
           {children}
         </div>
       </main>

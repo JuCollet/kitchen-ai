@@ -91,7 +91,7 @@ export function ConsentPage() {
         <p className="text-sm text-muted-foreground">{t('consent.healthDataGiven')}</p>
       )}
       <p className="text-sm">{t('consent.warning')}</p>
-      <div className="flex gap-2">
+      <div className="flex flex-col items-center gap-1">
         <form method="post" action="/oauth2/authorize" onSubmit={(event) => void allow(event)}>
           <input type="hidden" name="client_id" value={clientId} />
           <input type="hidden" name="state" value={state} />
@@ -103,7 +103,7 @@ export function ConsentPage() {
         <form method="post" action="/oauth2/authorize">
           <input type="hidden" name="client_id" value={clientId} />
           <input type="hidden" name="state" value={state} />
-          <Button type="submit" variant="outline">
+          <Button type="submit" variant="link">
             {t('consent.deny')}
           </Button>
         </form>
