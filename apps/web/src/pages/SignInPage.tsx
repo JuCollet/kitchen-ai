@@ -32,7 +32,6 @@ export function SignInPage() {
 
   return (
     <PageShell
-      title={t('signIn.title')}
       footer={
         passkeysSupported() && (
           <Button variant="link" onClick={() => void passkeySignIn()}>
