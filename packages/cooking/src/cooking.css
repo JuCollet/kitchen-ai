@@ -390,6 +390,19 @@ body {
   font-weight: 700;
 }
 
+.kc-rate-intro,
+.kc-rate-status {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--kc-muted);
+}
+
+.kc-rate-status {
+  margin-top: 12px;
+  color: var(--kc-ink);
+}
+
 .kc-finished-title {
   margin: 0 0 8px;
   font-size: 22px;

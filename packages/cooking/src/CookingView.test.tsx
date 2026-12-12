@@ -26,7 +26,7 @@ const recipe: CookingRecipe = {
   ],
 }
 
-function renderView(now: () => number, onRate = vi.fn()) {
+function renderView(now: () => number, onRate = vi.fn().mockResolvedValue(true)) {
   render(
     <CookingView
       recipe={recipe}
@@ -115,13 +115,25 @@ describe('CookingView', () => {
     expect(screen.getByText('Étape 1 sur 3')).toBeInTheDocument()
   })
 
-  it('ends with an offer to rate the recipe', () => {
+  it('ends with an offer to rate the recipe, and says what happens next', async () => {
     const onRate = renderView(() => 0)
     fireEvent.click(screen.getByRole('button', { name: /Suivante/ }))
     fireEvent.click(screen.getByRole('button', { name: /Suivante/ }))
     fireEvent.click(screen.getByRole('button', { name: /Terminé/ }))
     expect(screen.getByText('Bon appétit')).toBeInTheDocument()
+    expect(screen.getByText(/une note sur 10/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Précédente/ })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Noter la recette' }))
     expect(onRate).toHaveBeenCalled()
+    expect(await screen.findByRole('status')).toHaveTextContent('Votre IA vous pose la question')
+  })
+
+  it('asks the person to rate in the conversation when the host refuses the message', async () => {
+    renderView(() => 0, vi.fn().mockResolvedValue(false))
+    fireEvent.click(screen.getByRole('button', { name: /Suivante/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Suivante/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Terminé/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Noter la recette' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('Demandez à votre IA')
   })
 })

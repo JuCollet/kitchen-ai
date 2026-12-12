@@ -44,15 +44,18 @@ export function Widget() {
     }
   }
 
-  async function rate() {
-    if (!app || !recipe) return
+  /** True when the host put the message in the conversation, so the AI starts the rating. */
+  async function rate(): Promise<boolean> {
+    if (!app || !recipe) return false
     try {
-      await app.sendMessage({
+      const result = await app.sendMessage({
         role: 'user',
         content: [{ type: 'text', text: t.doneMessage(recipe.title) }],
       })
+      return !result.isError
     } catch {
-      // The host does not take messages from widgets: the person can still ask in the chat.
+      // The host does not take messages from widgets: the view asks the person to do it.
+      return false
     }
   }
 
