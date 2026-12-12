@@ -7,8 +7,8 @@ import { recipeOf, type CookingRecipe } from './recipe'
 
 /**
  * Talks to the host (Claude, ChatGPT…) through the MCP Apps bridge: receives the result of
- * start_cooking, asks for full screen, and sends "I'd like to rate it" as the person's message at
- * the end. It makes no network request and calls no tool: the recipe is all it needs.
+ * start_cooking and asks for full screen. It makes no network request, calls no tool and sends no
+ * message: the recipe is all it needs.
  */
 export function Widget() {
   const [recipe, setRecipe] = useState<CookingRecipe | null>(null)
@@ -44,21 +44,6 @@ export function Widget() {
     }
   }
 
-  /** True when the host put the message in the conversation, so the AI starts the rating. */
-  async function rate(): Promise<boolean> {
-    if (!app || !recipe) return false
-    try {
-      const result = await app.sendMessage({
-        role: 'user',
-        content: [{ type: 'text', text: t.doneMessage(recipe.title) }],
-      })
-      return !result.isError
-    } catch {
-      // The host does not take messages from widgets: the view asks the person to do it.
-      return false
-    }
-  }
-
   if (error) return <p className="kc kc-status">{t.error}</p>
   if (!isConnected || !recipe) return <p className="kc kc-status">{t.connecting}</p>
   return (
@@ -68,7 +53,6 @@ export function Widget() {
       locale={locale}
       fullscreen={fullscreen}
       onToggleFullscreen={toggleFullscreen}
-      onRate={rate}
     />
   )
 }

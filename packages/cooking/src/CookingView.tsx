@@ -33,11 +33,6 @@ type Props = {
   /** Null when the host cannot switch display mode. */
   fullscreen: boolean | null
   onToggleFullscreen: () => void
-  /**
-   * Asks the AI to rate the recipe with the person, as if they wrote it. Resolves to false when
-   * the host did not take the message.
-   */
-  onRate: () => Promise<boolean>
   /** Injected by tests. */
   now?: () => number
 }
@@ -49,13 +44,11 @@ export function CookingView({
   locale,
   fullscreen,
   onToggleFullscreen,
-  onRate,
   now = Date.now,
 }: Props) {
   const steps = recipe.steps
   const [index, setIndex] = useState(0)
   const [finished, setFinished] = useState(false)
-  const [rating, setRating] = useState<'idle' | 'sent' | 'unavailable'>('idle')
   const [checked, setChecked] = useState<ReadonlySet<number>>(new Set())
   // One timer per step that has a duration; a timer keeps running when the person moves on.
   const [timers, setTimers] = useState<ReadonlyMap<number, Timer>>(() => {
@@ -199,26 +192,12 @@ export function CookingView({
               <h2 className="kc-finished-title">{t.finishedTitle}</h2>
               <p className="kc-text">{t.finishedText(recipe.title)}</p>
               <p className="kc-rate-intro">{t.rateIntro}</p>
-              <div className="kc-nav">
+              <div className="kc-finished-actions">
                 <button type="button" className="kc-button" onClick={() => setFinished(false)}>
                   <ArrowLeftIcon />
                   {t.previous}
                 </button>
-                <button
-                  type="button"
-                  className="kc-button kc-primary"
-                  onClick={() =>
-                    void onRate().then((sent) => setRating(sent ? 'sent' : 'unavailable'))
-                  }
-                >
-                  {t.rate}
-                </button>
               </div>
-              {rating !== 'idle' && (
-                <p className="kc-rate-status" role="status">
-                  {rating === 'sent' ? t.rateSent : t.rateUnavailable}
-                </p>
-              )}
             </div>
           ) : (
             <>

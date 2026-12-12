@@ -28,12 +28,8 @@ const messages = {
     exitFullscreen: 'Exit full screen',
     finishedTitle: 'Enjoy your meal',
     finishedText: (title: string) => `You finished “${title}”.`,
-    rate: 'Rate the recipe',
     rateIntro:
-      'Rate it so your AI remembers: a score out of 10 and what you would change next time. It uses them for your next menus.',
-    rateSent: 'Your AI asks you in the conversation.',
-    rateUnavailable: 'Ask your AI in the conversation to rate the recipe.',
-    doneMessage: (title: string) => `I finished cooking “${title}”. I'd like to rate it.`,
+      'To rate it, tell your AI in the conversation: a score out of 10 and what you would change next time. It uses them for your next menus.',
   },
   fr: {
     stepShort: (n: number) => `Étape ${n}`,
@@ -60,12 +56,8 @@ const messages = {
     exitFullscreen: 'Quitter le plein écran',
     finishedTitle: 'Bon appétit',
     finishedText: (title: string) => `Vous avez terminé « ${title} ».`,
-    rate: 'Noter la recette',
     rateIntro:
-      'Notez-la pour que votre IA s’en souvienne : une note sur 10 et ce que vous changeriez la prochaine fois. Elle s’en sert pour vos prochains menus.',
-    rateSent: 'Votre IA vous pose la question dans la conversation.',
-    rateUnavailable: 'Demandez à votre IA, dans la conversation, de noter la recette.',
-    doneMessage: (title: string) => `J'ai fini de cuisiner « ${title} ». Je voudrais la noter.`,
+      'Pour la noter, dites-le à votre IA dans la conversation : une note sur 10 et ce que vous changeriez la prochaine fois. Elle s’en sert pour vos prochains menus.',
   },
   nl: {
     stepShort: (n: number) => `Stap ${n}`,
@@ -92,12 +84,8 @@ const messages = {
     exitFullscreen: 'Volledig scherm verlaten',
     finishedTitle: 'Smakelijk',
     finishedText: (title: string) => `Je bent klaar met „${title}”.`,
-    rate: 'Recept beoordelen',
     rateIntro:
-      'Beoordeel het zodat je AI het onthoudt: een score op 10 en wat je de volgende keer anders zou doen. Je AI gebruikt dat voor je volgende menu’s.',
-    rateSent: 'Je AI vraagt het je in het gesprek.',
-    rateUnavailable: 'Vraag je AI in het gesprek om het recept te beoordelen.',
-    doneMessage: (title: string) => `Ik ben klaar met „${title}”. Ik wil het beoordelen.`,
+      'Om het te beoordelen, zeg het tegen je AI in het gesprek: een score op 10 en wat je de volgende keer anders zou doen. Je AI gebruikt dat voor je volgende menu’s.',
   },
 } as const
 
