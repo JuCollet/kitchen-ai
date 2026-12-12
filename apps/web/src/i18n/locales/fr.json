@@ -16,9 +16,7 @@
     "title": "Connexion",
     "intro": "Votre compte Kitchen se crée avec Google. Vous pourrez ensuite ajouter une passkey pour vous connecter sans Google.",
     "google": "Se connecter",
-    "passkey": "Se connecter avec une passkey",
-    "failed": "La connexion a échoué. Réessayez.",
-    "passkeyFailed": "La connexion par passkey a échoué."
+    "failed": "La connexion a échoué. Réessayez."
   },
   "account": {
     "title": "Mon compte",

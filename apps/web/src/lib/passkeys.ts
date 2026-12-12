@@ -21,8 +21,8 @@ const anyJson = z.unknown()
  * privacy). So Kitchen remembers, in this browser, the id of the passkey added or used here: the
  * home page then signs in with it, and the account page offers to remove it. The credential id is
  * a random value chosen by the authenticator, nothing personal. Older versions stored "1" (a
- * passkey, id unknown). A passkey synced from another device is not detected: the /sign-in page
- * always offers passkeys.
+ * passkey, id unknown). A passkey synced from another device is not detected: it is used once the
+ * person signed in with Google here and added it from the account page.
  */
 const PASSKEY_KEY = 'kitchen.passkeyOnThisDevice'
 
@@ -52,7 +52,7 @@ function rememberPasskeyOnThisDevice(credentialId?: string): void {
       localStorage.setItem(PASSKEY_KEY, credentialId ?? '1')
     }
   } catch {
-    // Storage unavailable: passkey sign-in stays on the /sign-in page only.
+    // Storage unavailable: this browser signs in with Google.
   }
 }
 
