@@ -104,7 +104,15 @@ class SharingTools {
                     can find, import and rate it. Only do it when the person explicitly asks. \
                     Ask them how to sign it: anonymous (the default), with the household's name, \
                     or with their own name, so that friends can find their recipes by that name. \
-                    The publication is a copy: after editing the recipe, publish it again to \
+                    Only the recipe itself is copied (title, servings, times, ingredients, steps, \
+                    nutrition): the household's summary, tags and source are its private notes and \
+                    are never published, nor are ratings and their comments. Write summary, tags \
+                    and source for strangers instead, in the recipe's language: the summary says \
+                    in one or two sentences what the dish is, not a list of tips (useful tips \
+                    belong in the steps), without names of household members, dates, rating \
+                    history, children's tastes or remarks like "to test". Before publishing, check \
+                    that the title, steps and ingredient notes hold no such personal remark either; \
+                    if they do, offer to edit the recipe first. The publication is a copy: after editing the recipe, publish it again to \
                     update it (the signature can change then; the link stays the same). Recipes \
                     imported from another household cannot be published. Returns the publication \
                     with its link: give the link to the person, to send to friends. It opens the \
@@ -113,8 +121,19 @@ class SharingTools {
     CallToolResult publishRecipe(
             @McpToolParam(description = "Recipe id, from search_recipes.") UUID recipeId,
             @McpToolParam(required = false, description = "anonymous (default), household or me.")
-                    String signAs) {
-        return runner.run(RECIPE_NOT_FOUND, member -> sharing.publish(member, recipeId, signature(signAs)));
+                    String signAs,
+            @McpToolParam(required = false, description = "What the dish is, in one or two sentences "
+                    + "written for other households: no list of tips, no names, dates, ratings or household "
+                    + "notes. Max 1000 characters.")
+                    String summary,
+            @McpToolParam(required = false, description = "Tags for other households to find it (course, "
+                    + "cuisine, season, diet), never personal ones like 'to test'. Max 20, 40 characters each.")
+                    List<String> tags,
+            @McpToolParam(required = false, description = "Where the recipe comes from (a book, a site), "
+                    + "without personal names. Max 500 characters.")
+                    String source) {
+        return runner.run(RECIPE_NOT_FOUND, member -> sharing.publish(
+                member, recipeId, signature(signAs), new PublicationText(summary, tags, source)));
     }
 
     /** "me" is the person's own display name, "household" the household's name. */

@@ -59,10 +59,21 @@ public class SharingService {
      * Publishes a recipe of the household, or publishes it again after an edit: the previous
      * snapshot is withdrawn. A recipe imported from another household cannot be published.
      *
+     * <p>Only the recipe itself is copied (title, servings, times, ingredients, steps, nutrition,
+     * benefits, the appliance's brand and model). The household's summary, tags and source are its
+     * own notes and are never copied; {@code text} gives the ones written for other households.
+     * Ratings, their comments and adjustments stay in the household's book.
+     *
      * @param signature null for an anonymous publication (the default), or whose name it shows,
      *     as the person chose
+     * @param text summary, tags and source written for other households; null for none
      */
-    public PublicationView publish(@NotNull CurrentMember currentMember, @NotNull UUID recipeId, Signature signature) {
+    public PublicationView publish(
+            @NotNull CurrentMember currentMember,
+            @NotNull UUID recipeId,
+            Signature signature,
+            @Valid PublicationText text) {
+        PublicationText publicText = text == null ? PublicationText.NONE : text;
         Recipe recipe = ownRecipe(currentMember, recipeId);
         if (recipe.getSharedRecipeId() != null) {
             throw new InvalidInputException("This recipe was imported from another household: only recipes the "
@@ -72,16 +83,16 @@ public class SharingService {
                 ? null
                 : appliances.get(currentMember, recipe.getApplianceId()).brandModel();
         SharedRecipeContent content = new SharedRecipeContent(
-                recipe.getSummary(),
+                publicText.cleanSummary(),
                 recipe.getServings(),
                 recipe.getActiveMinutes(),
                 recipe.getTotalMinutes(),
                 recipe.getIngredients(),
                 recipe.getSteps(),
-                recipe.getTags(),
+                publicText.cleanTags(),
                 recipe.getNutritionEstimate(),
                 recipe.getBenefits(),
-                recipe.getSource(),
+                publicText.cleanSource(),
                 applianceModel);
         // Executed at once (bulk update), so the unique "one live publication" index of V9 sees
         // the old snapshot withdrawn before the new one is inserted.

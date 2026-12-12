@@ -54,7 +54,9 @@ export function SharedRecipePage() {
   return (
     <div className="min-h-svh">
       <SiteHeader />
-      <main className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-10">
+      {/* min-w-0 and wrap-anywhere: a long word or URL in the recipe wraps instead of widening the
+          page (no horizontal scrollbar on phones). */}
+      <main className="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-6 px-4 py-10 wrap-anywhere">
         <RecipeView recipe={recipe.data} />
         {signedIn ? (
           <>
@@ -106,7 +108,7 @@ function RecipeView({ recipe }: { recipe: PublicSharedRecipe }) {
 
   return (
     // The recipe keeps its own language, whatever the page's.
-    <article lang={recipe.language} className="flex flex-col gap-6">
+    <article lang={recipe.language} className="flex min-w-0 flex-col gap-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-4xl">{recipe.title}</h1>
         <p className="text-sm text-muted-foreground" lang={i18n.language}>
@@ -234,7 +236,8 @@ function AddKitchen() {
       </CardHeader>
       <CardContent className="flex flex-col items-start gap-4">
         <p>{t('sharedRecipe.getKitchenIntro')}</p>
-        <Button asChild>
+        {/* The label is long in French and Dutch: it wraps rather than widening a phone's page. */}
+        <Button asChild className="h-auto min-h-12 max-w-full text-center whitespace-normal">
           {/* Google sign-in is a full-page redirect to /account, which sends the person back. */}
           <a href="/oauth2/authorization/google" onClick={() => saveReturnPath(pathname)}>
             {t('sharedRecipe.getKitchen')}
