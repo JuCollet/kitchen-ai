@@ -16,6 +16,30 @@ export function passkeysSupported(): boolean {
 
 const anyJson = z.unknown()
 
+/**
+ * A site cannot ask the browser whether a passkey exists for it (WebAuthn hides that, for
+ * privacy). So Kitchen remembers, in this browser, that a passkey was added or used here, and only
+ * then offers passkey sign-in on the home page. Only a flag: no identifier, nothing personal. A
+ * passkey synced from another device is not detected: the /sign-in page always offers passkeys.
+ */
+const PASSKEY_HINT_KEY = 'kitchen.passkeyOnThisDevice'
+
+export function passkeyUsedOnThisDevice(): boolean {
+  try {
+    return localStorage.getItem(PASSKEY_HINT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function rememberPasskeyOnThisDevice(): void {
+  try {
+    localStorage.setItem(PASSKEY_HINT_KEY, '1')
+  } catch {
+    // Storage unavailable: passkey sign-in stays on the /sign-in page only.
+  }
+}
+
 /** Adds a passkey to the signed-in account. */
 export async function registerPasskey(label: string): Promise<void> {
   const options = await request('POST', '/webauthn/register/options', anyJson)
@@ -26,6 +50,7 @@ export async function registerPasskey(label: string): Promise<void> {
   await request('POST', '/webauthn/register', anyJson, {
     publicKey: { credential: credential.toJSON(), label },
   })
+  rememberPasskeyOnThisDevice()
 }
 
 const signInResultSchema = z.object({ redirectUrl: z.string().optional() })
@@ -41,5 +66,6 @@ export async function signInWithPasskey(): Promise<string | undefined> {
   )
   const credential = (await navigator.credentials.get({ publicKey })) as PublicKeyCredential
   const result = await request('POST', '/login/webauthn', signInResultSchema, credential.toJSON())
+  rememberPasskeyOnThisDevice()
   return result.redirectUrl
 }

@@ -78,13 +78,36 @@
   "connect": {
     "title": "Verbind je AI",
     "intro": "Voeg Kitchen toe als connector in je AI-assistent. Die vraagt je daarna om je aan te melden bij Kitchen en toegang tot je huishouden te geven.",
-    "claude": "Toevoegen aan Claude",
-    "claudeHint": "Claude opent het formulier al ingevuld: klik op Toevoegen en meld je aan bij Kitchen.",
-    "chatgpt": "Toevoegen aan ChatGPT",
-    "chatgptHint": "Het adres is gekopieerd. Klik op de pagina Plugins op +, dan op “Aangepaste MCP-server toevoegen”, en plak het adres. Alleen voor ChatGPT Business-, Enterprise- en Edu-accounts, op het web.",
-    "muse": "Instructie voor Muse kopiëren",
-    "museHint": "Plak ze in een gesprek met Muse. Wanneer Muse de pagina van Kitchen opent, meld je je aan en geef je toestemming.",
-    "museInstruction": "Maak een aangepaste connector voor de externe MCP-server {{url}} (Streamable HTTP, OAuth) en bewaar die als skill.",
-    "copyUrl": "MCP-URL kopiëren"
+    "claude": {
+      "button": "Toevoegen aan Claude",
+      "title": "Kitchen toevoegen aan Claude",
+      "open": "Claude openen",
+      "step1": "Klik hieronder op “Claude openen”: Claude opent het venster om een connector toe te voegen, al ingevuld met de naam Kitchen en het adres.",
+      "step2": "Controleer de naam en het adres en klik dan op “Toevoegen”.",
+      "step3": "Claude opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”.",
+      "step4": "Klaar. Vraag in een gesprek bijvoorbeeld “Wat eten we vanavond?”."
+    },
+    "chatgpt": {
+      "button": "Toevoegen aan ChatGPT",
+      "title": "Kitchen toevoegen aan ChatGPT",
+      "note": "Alleen voor ChatGPT Business-, Enterprise- en Edu-accounts, op chatgpt.com.",
+      "copyAndOpen": "Adres kopiëren en ChatGPT openen",
+      "step1": "Klik hieronder op “Adres kopiëren en ChatGPT openen”: het adres van Kitchen wordt gekopieerd en de pagina Plugins van ChatGPT opent.",
+      "step2": "Klik op die pagina op + en dan op “Aangepaste MCP-server toevoegen”.",
+      "step3": "Plak het adres en bevestig.",
+      "step4": "ChatGPT opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”."
+    },
+    "muse": {
+      "button": "Toevoegen aan Muse",
+      "title": "Kitchen toevoegen aan Muse",
+      "copy": "Instructie kopiëren",
+      "instruction": "Maak een aangepaste connector voor de externe MCP-server {{url}} (Streamable HTTP, OAuth) en bewaar die als skill.",
+      "step1": "Klik hieronder op “Instructie kopiëren”: ze bevat het adres van Kitchen.",
+      "step2": "Open een gesprek met Muse, plak de instructie en verstuur ze.",
+      "step3": "Muse opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”.",
+      "step4": "Klaar. Vraag Muse bijvoorbeeld “Wat eten we vanavond?”."
+    },
+    "copyUrl": "MCP-URL kopiëren",
+    "close": "Sluiten"
   }
 }

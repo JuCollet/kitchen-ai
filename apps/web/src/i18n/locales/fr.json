@@ -78,13 +78,36 @@
   "connect": {
     "title": "Connecter votre IA",
     "intro": "Ajoutez Kitchen comme connecteur dans votre assistant IA. Il vous demandera ensuite de vous connecter à Kitchen et d'autoriser l'accès à votre foyer.",
-    "claude": "Ajouter à Claude",
-    "claudeHint": "Claude ouvre le formulaire déjà rempli : cliquez sur Ajouter, puis connectez-vous à Kitchen.",
-    "chatgpt": "Ajouter à ChatGPT",
-    "chatgptHint": "L'adresse est copiée. Sur la page Plugins, cliquez sur +, puis « Ajouter un serveur MCP personnalisé », et collez l'adresse. Réservé aux comptes ChatGPT Business, Enterprise et Edu, sur le web.",
-    "muse": "Copier l'instruction pour Muse",
-    "museHint": "Collez-la dans une conversation avec Muse. Quand Muse ouvre la page de Kitchen, connectez-vous et acceptez.",
-    "museInstruction": "Crée un connecteur personnalisé pour le serveur MCP distant {{url}} (Streamable HTTP, OAuth) et enregistre-le comme skill.",
-    "copyUrl": "Copier l'URL MCP"
+    "claude": {
+      "button": "Ajouter à Claude",
+      "title": "Ajouter Kitchen à Claude",
+      "open": "Ouvrir Claude",
+      "step1": "Cliquez sur « Ouvrir Claude » ci-dessous : Claude ouvre la fenêtre d'ajout d'un connecteur, déjà remplie avec le nom Kitchen et son adresse.",
+      "step2": "Vérifiez le nom et l'adresse, puis cliquez sur « Ajouter ».",
+      "step3": "Claude ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step4": "C'est prêt. Dans une conversation, demandez par exemple « Qu'est-ce qu'on mange ce soir ? »."
+    },
+    "chatgpt": {
+      "button": "Ajouter à ChatGPT",
+      "title": "Ajouter Kitchen à ChatGPT",
+      "note": "Réservé aux comptes ChatGPT Business, Enterprise et Edu, sur chatgpt.com.",
+      "copyAndOpen": "Copier l'adresse et ouvrir ChatGPT",
+      "step1": "Cliquez sur « Copier l'adresse et ouvrir ChatGPT » ci-dessous : l'adresse de Kitchen est copiée et la page Plugins de ChatGPT s'ouvre.",
+      "step2": "Sur cette page, cliquez sur +, puis sur « Ajouter un serveur MCP personnalisé ».",
+      "step3": "Collez l'adresse, puis validez.",
+      "step4": "ChatGPT ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser »."
+    },
+    "muse": {
+      "button": "Ajouter à Muse",
+      "title": "Ajouter Kitchen à Muse",
+      "copy": "Copier l'instruction",
+      "instruction": "Crée un connecteur personnalisé pour le serveur MCP distant {{url}} (Streamable HTTP, OAuth) et enregistre-le comme skill.",
+      "step1": "Cliquez sur « Copier l'instruction » ci-dessous : elle contient l'adresse de Kitchen.",
+      "step2": "Ouvrez une conversation avec Muse, collez l'instruction et envoyez-la.",
+      "step3": "Muse ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step4": "C'est prêt. Demandez par exemple à Muse « Qu'est-ce qu'on mange ce soir ? »."
+    },
+    "copyUrl": "Copier l'URL MCP",
+    "close": "Fermer"
   }
 }
