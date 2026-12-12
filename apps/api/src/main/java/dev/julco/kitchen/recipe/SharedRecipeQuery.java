@@ -81,12 +81,33 @@ class SharedRecipeQuery {
             left join scores s on s.shared_id = c.id
             """;
 
+    /**
+     * The live publication a shared recipe id leads to: that publication if it is still live, or
+     * else the live publication of the same recipe of the same household (published again after an
+     * edit). A link sent to friends thus keeps working until the recipe is no longer published at
+     * all. The row comparison is never true for a null source recipe (deleted recipe).
+     */
+    private static final String LIVE_FOR_ID = """
+            where s.withdrawn_at is null
+              and (s.id = :id
+                   or (s.source_recipe_id, s.origin_household_id) =
+                      (select o.source_recipe_id, o.origin_household_id from shared_recipe o where o.id = :id))
+            """;
+
+    /**
+     * Stands for "no household" in the public read: no household has this id, so nothing is
+     * marked as the reader's own and no copy is found (avoids binding a typeless null).
+     */
+    private static final UUID NO_HOUSEHOLD = new UUID(0, 0);
+
     private final JdbcClient jdbc;
     private final JsonMapper json;
+    private final SharedRecipeLinks links;
 
-    SharedRecipeQuery(JdbcClient jdbc, JsonMapper json) {
+    SharedRecipeQuery(JdbcClient jdbc, JsonMapper json, SharedRecipeLinks links) {
         this.jdbc = jdbc;
         this.json = json;
+        this.links = links;
     }
 
     /** Live publications of other households matching the criteria, best match first, then newest. */
@@ -135,10 +156,12 @@ class SharedRecipeQuery {
                 hasMore ? rows.subList(0, SharedRecipeSearch.PAGE_SIZE) : rows, page, hasMore, notice);
     }
 
-    /** One live publication (of any household, the connected one included). */
+    /**
+     * The live publication an id leads to (of any household, the connected one included), see
+     * {@link #LIVE_FOR_ID}.
+     */
     Optional<SharedRecipeDetail> get(UUID householdId, UUID sharedRecipeId, String notice) {
-        String sql = "with candidates as (" + PUBLICATIONS + "where s.id = :id and s.withdrawn_at is null),\n"
-                + SCORES + SELECT;
+        String sql = "with candidates as (" + PUBLICATIONS + LIVE_FOR_ID + "),\n" + SCORES + SELECT;
         return jdbc.sql(sql)
                 .param("householdId", householdId)
                 .param("id", sharedRecipeId)
@@ -153,8 +176,23 @@ class SharedRecipeQuery {
                         rs.getObject("imported_as", UUID.class),
                         rs.getBoolean("mine"),
                         rs.getTimestamp("published_at").toInstant(),
+                        links.link(rs.getObject("id", UUID.class)),
                         notice))
                 .optional();
+    }
+
+    /** The same publication for its public page, read without any household. */
+    Optional<PublicSharedRecipe> getPublic(UUID sharedRecipeId) {
+        return get(NO_HOUSEHOLD, sharedRecipeId, null).map(detail -> new PublicSharedRecipe(
+                detail.id(),
+                detail.title(),
+                detail.language(),
+                detail.author(),
+                detail.content(),
+                detail.averageRating(),
+                detail.ratingCount(),
+                detail.publishedAt(),
+                detail.link()));
     }
 
     private SharedRecipeSummary summary(ResultSet rs, int rowNum) throws SQLException {

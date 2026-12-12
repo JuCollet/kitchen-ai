@@ -51,6 +51,9 @@ class SecurityConfig {
                         // Menu PDF links: the random token in the URL is the credential (opened from an
                         // AI app, without a session). Unknown or expired token: 404.
                         .requestMatchers(HttpMethod.GET, "/exports/*").permitAll()
+                        // Public page of a published recipe (link sent to friends): one recipe by its
+                        // id, read-only, never a list. Withdrawn or unknown: 404.
+                        .requestMatchers(HttpMethod.GET, "/api/shared-recipes/*").permitAll()
                         // Passkey sign-in: the person is not authenticated yet.
                         .requestMatchers(HttpMethod.POST, "/webauthn/authenticate/options", "/login/webauthn")
                         .permitAll()

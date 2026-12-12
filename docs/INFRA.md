@@ -93,7 +93,7 @@ The machine is indirectly exposed to the internet: if it were compromised, it mu
 ## 8. Cloudflare
 
 - Tunnel named "homelab", cloudflared deployed in the cluster, one route per project (`kitchen.julco.dev` → Traefik).
-- SSL Full, HSTS, WAF rate-limiting rules on `/mcp`, `/oauth2` and `/exports`.
+- SSL Full, HSTS, WAF rate-limiting rules on `/mcp`, `/oauth2` and `/exports`. **To add** in `homelab`: the same kind of rule on `/api/shared-recipes/` (public read of a published recipe, without a session, since 12 December 2026).
 - DNS, tunnel and WAF rules are declared in Terraform (`homelab` repository), not configured by hand in the dashboard.
 
 ## 9. Deployment pipeline (GitOps)
