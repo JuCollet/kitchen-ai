@@ -81,9 +81,10 @@
     "claude": "Toevoegen aan Claude",
     "claudeHint": "Claude opent het formulier al ingevuld: klik op Toevoegen en meld je aan bij Kitchen.",
     "chatgpt": "Toevoegen aan ChatGPT",
-    "chatgptHint": "Het adres is gekopieerd. Klik op de pagina Plugins op +, dan op “Aangepaste MCP-server toevoegen”, en plak het adres. Afhankelijk van je abonnement is de optie mogelijk niet beschikbaar.",
-    "gemini": "Toevoegen aan Gemini",
-    "geminiHint": "Het adres is gekopieerd. Open in Gemini Instellingen, Verbonden apps, dan Een aangepaste app toevoegen, en plak het adres. Alleen beschikbaar voor sommige Gemini-accounts.",
+    "chatgptHint": "Het adres is gekopieerd. Klik op de pagina Plugins op +, dan op “Aangepaste MCP-server toevoegen”, en plak het adres. Alleen voor ChatGPT Business-, Enterprise- en Edu-accounts, op het web.",
+    "muse": "Instructie voor Muse kopiëren",
+    "museHint": "Plak ze in een gesprek met Muse. Wanneer Muse de pagina van Kitchen opent, meld je je aan en geef je toestemming.",
+    "museInstruction": "Maak een aangepaste connector voor de externe MCP-server {{url}} (Streamable HTTP, OAuth) en bewaar die als skill.",
     "copyUrl": "MCP-URL kopiëren"
   }
 }

@@ -66,7 +66,17 @@ class McpOAuthFlowTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.issuer").value(ISSUER))
                 .andExpect(jsonPath("$.registration_endpoint").value(ISSUER + "/oauth2/register"))
-                .andExpect(jsonPath("$.code_challenge_methods_supported", hasItem("S256")));
+                .andExpect(jsonPath("$.code_challenge_methods_supported", hasItem("S256")))
+                .andExpect(jsonPath("$.token_endpoint_auth_methods_supported", hasItem("none")));
+    }
+
+    @Test
+    void unknown_discovery_paths_are_not_found() throws Exception {
+        // Some clients probe the path-suffixed location first, then fall back: a 401 stops them.
+        for (String path : List.of("/.well-known/oauth-authorization-server/mcp", "/.well-known/openid-configuration/mcp",
+                "/.well-known/anything")) {
+            mvc.perform(get(path)).andExpect(status().isNotFound());
+        }
     }
 
     @Test
@@ -166,6 +176,62 @@ class McpOAuthFlowTest {
     }
 
     @Test
+    void a_public_client_gets_a_refresh_token_that_is_rotated() throws Exception {
+        HouseholdFixture alice = HouseholdFixture.create(em, "Alice");
+        // Like ChatGPT: a public client (no secret, PKCE only).
+        Connection connection = connectWithTokens(alice.userId(), null);
+        String refreshToken = JsonPath.read(connection.tokenResponse(), "$.refresh_token");
+
+        String refreshed = publicRefresh(connection.clientId(), refreshToken)
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+
+        String newRefreshToken = JsonPath.read(refreshed, "$.refresh_token");
+        assertThat(newRefreshToken).isNotEqualTo(refreshToken);
+        String accessToken = JsonPath.read(refreshed, "$.access_token");
+        assertThat(claims(accessToken).get("aud")).isIn(RESOURCE, List.of(RESOURCE));
+        mcpCall(accessToken, "ping")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.result.content[0].text").value(containsString("Household Alice")));
+
+        // Rotation: the old refresh token is refused, the new one works once.
+        publicRefresh(connection.clientId(), refreshToken)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("invalid_grant"));
+        publicRefresh(connection.clientId(), newRefreshToken).andExpect(status().isOk());
+        publicRefresh(connection.clientId(), newRefreshToken).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void a_refresh_token_only_works_for_the_client_that_received_it() throws Exception {
+        HouseholdFixture alice = HouseholdFixture.create(em, "Alice");
+        Connection connection = connectWithTokens(alice.userId(), null);
+        String refreshToken = JsonPath.read(connection.tokenResponse(), "$.refresh_token");
+
+        // Another public client presenting Alice's refresh token.
+        publicRefresh(registerClient(), refreshToken)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("invalid_grant"));
+        // An unknown client.
+        publicRefresh("unknown-client", refreshToken)
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error").value("invalid_client"));
+        // Still valid for its own client: the failed attempts did not consume it.
+        publicRefresh(connection.clientId(), refreshToken).andExpect(status().isOk());
+    }
+
+    @Test
+    void a_confidential_client_cannot_refresh_without_its_secret() throws Exception {
+        HouseholdFixture alice = HouseholdFixture.create(em, "Alice");
+        Connection connection = connectWithTokens(alice.userId(), "client_secret_post");
+        String refreshToken = JsonPath.read(connection.tokenResponse(), "$.refresh_token");
+
+        publicRefresh(connection.clientId(), refreshToken)
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error").value("invalid_client"));
+    }
+
+    @Test
     void each_token_only_sees_its_own_household() throws Exception {
         HouseholdFixture alice = HouseholdFixture.create(em, "Alice");
         HouseholdFixture bob = HouseholdFixture.create(em, "Bob");
@@ -220,8 +286,8 @@ class McpOAuthFlowTest {
     private record Connection(String clientId, String clientSecret, String tokenResponse) {}
 
     /**
-     * @param authMethod null for a public client (PKCE only), or client_secret_post like Claude,
-     *     which registers as a confidential client and then gets refresh tokens
+     * @param authMethod null for a public client (PKCE only) like ChatGPT, or client_secret_post
+     *     like Claude, which registers as a confidential client; both get refresh tokens
      */
     private Connection connectWithTokens(UUID userId, String authMethod) throws Exception {
         String registration = register(authMethod == null ? "none" : authMethod);
@@ -262,6 +328,14 @@ class McpOAuthFlowTest {
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         return new Connection(clientId, clientSecret, tokenResponse);
+    }
+
+    /** A refresh request from a public client: its client_id, no secret. */
+    private ResultActions publicRefresh(String clientId, String refreshToken) throws Exception {
+        return mvc.perform(post("/oauth2/token")
+                .param("grant_type", "refresh_token")
+                .param("refresh_token", refreshToken)
+                .param("client_id", clientId));
     }
 
     /** Decoded query parameters of a redirect URL. */

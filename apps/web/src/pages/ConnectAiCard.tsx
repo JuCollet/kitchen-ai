@@ -1,30 +1,32 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatGptIcon, ClaudeIcon, GeminiIcon } from '@/components/AiIcons'
+import { Sparkles } from 'lucide-react'
+import { ChatGptIcon, ClaudeIcon } from '@/components/AiIcons'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { CHATGPT_PLUGINS_URL, claudeConnectorLink, GEMINI_URL, mcpUrl } from '@/lib/connectors'
+import { CHATGPT_PLUGINS_URL, claudeConnectorLink, mcpUrl } from '@/lib/connectors'
 
 /**
  * "Connect your AI": one button per AI app. Claude gets a link that prefills its connector
- * dialog; ChatGPT and Gemini have none, so their button copies Kitchen's URL and opens the right
- * page. The AI app then asks the person to sign in to Kitchen and to allow it (/consent).
+ * dialog; ChatGPT has none, so its button copies Kitchen's URL and opens the right page; Muse
+ * builds connectors in chat, so its button copies the request to paste there. The AI app then
+ * asks the person to sign in to Kitchen and to allow it (/consent).
  */
 export function ConnectAiCard() {
   const { t } = useTranslation()
   const url = mcpUrl()
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<'url' | 'muse' | null>(null)
 
-  function copy() {
+  function copy(text: string, what: 'url' | 'muse') {
     // Not awaited: the new tab must open within the click, or browsers block it.
-    navigator.clipboard.writeText(url).then(
-      () => setCopied(true),
-      () => setCopied(false),
+    navigator.clipboard.writeText(text).then(
+      () => setCopied(what),
+      () => setCopied(null),
     )
   }
 
   function copyAndOpen(page: string) {
-    copy()
+    copy(url, 'url')
     window.open(page, '_blank', 'noopener,noreferrer')
   }
 
@@ -52,14 +54,23 @@ export function ConnectAiCard() {
           <p className="text-xs text-muted-foreground">{t('connect.chatgptHint')}</p>
         </div>
         <div className="flex flex-col items-center gap-2.5">
-          <Button variant="gemini" size="sm" onClick={() => copyAndOpen(GEMINI_URL)}>
-            <GeminiIcon className="size-4" />
-            {t('connect.gemini')}
+          <Button
+            variant="muse"
+            size="sm"
+            onClick={() => copy(t('connect.museInstruction', { url }), 'muse')}
+          >
+            <Sparkles className="size-4" aria-hidden="true" />
+            {copied === 'muse' ? t('account.copied') : t('connect.muse')}
           </Button>
-          <p className="text-xs text-muted-foreground">{t('connect.geminiHint')}</p>
+          <p className="text-xs text-muted-foreground">{t('connect.museHint')}</p>
         </div>
-        <Button variant="outline" size="sm" onClick={copy} className="self-center">
-          {copied ? t('account.copied') : t('connect.copyUrl')}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => copy(url, 'url')}
+          className="self-center"
+        >
+          {copied === 'url' ? t('account.copied') : t('connect.copyUrl')}
         </Button>
       </CardContent>
     </Card>

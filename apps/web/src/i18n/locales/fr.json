@@ -81,9 +81,10 @@
     "claude": "Ajouter à Claude",
     "claudeHint": "Claude ouvre le formulaire déjà rempli : cliquez sur Ajouter, puis connectez-vous à Kitchen.",
     "chatgpt": "Ajouter à ChatGPT",
-    "chatgptHint": "L'adresse est copiée. Sur la page Plugins, cliquez sur +, puis « Ajouter un serveur MCP personnalisé », et collez l'adresse. Selon votre abonnement, l'option peut ne pas être disponible.",
-    "gemini": "Ajouter à Gemini",
-    "geminiHint": "L'adresse est copiée. Dans Gemini, ouvrez Paramètres, Applications connectées, puis Ajouter une application personnalisée, et collez l'adresse. Réservé à certains comptes Gemini.",
+    "chatgptHint": "L'adresse est copiée. Sur la page Plugins, cliquez sur +, puis « Ajouter un serveur MCP personnalisé », et collez l'adresse. Réservé aux comptes ChatGPT Business, Enterprise et Edu, sur le web.",
+    "muse": "Copier l'instruction pour Muse",
+    "museHint": "Collez-la dans une conversation avec Muse. Quand Muse ouvre la page de Kitchen, connectez-vous et acceptez.",
+    "museInstruction": "Crée un connecteur personnalisé pour le serveur MCP distant {{url}} (Streamable HTTP, OAuth) et enregistre-le comme skill.",
     "copyUrl": "Copier l'URL MCP"
   }
 }
