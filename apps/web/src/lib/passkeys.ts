@@ -40,13 +40,47 @@ function rememberPasskeyOnThisDevice(): void {
   }
 }
 
-/** Adds a passkey to the signed-in account. */
+/**
+ * Why adding a passkey did not end with a new passkey:
+ * - `exists`: the phone or password manager already holds a Kitchen passkey for this account,
+ *   often synced from another device (Google Password Manager, iCloud Keychain). The server lists
+ *   the account's passkeys so that it is not saved twice, and the browser refuses
+ *   (`InvalidStateError`). That passkey already works for signing in.
+ * - `cancelled`: the person closed the dialog, or it timed out (`NotAllowedError`).
+ * - `failed`: anything else.
+ */
+export type PasskeyRegistrationOutcome = 'exists' | 'cancelled' | 'failed'
+
+export class PasskeyRegistrationError extends Error {
+  readonly outcome: PasskeyRegistrationOutcome
+
+  constructor(outcome: PasskeyRegistrationOutcome) {
+    super(`passkey_${outcome}`)
+    this.outcome = outcome
+  }
+}
+
+function registrationOutcome(error: unknown): PasskeyRegistrationOutcome {
+  if (error instanceof DOMException && error.name === 'InvalidStateError') return 'exists'
+  if (error instanceof DOMException && error.name === 'NotAllowedError') return 'cancelled'
+  return 'failed'
+}
+
+/** Adds a passkey to the signed-in account. Throws a {@link PasskeyRegistrationError}. */
 export async function registerPasskey(label: string): Promise<void> {
   const options = await request('POST', '/webauthn/register/options', anyJson)
   const publicKey = PublicKeyCredential.parseCreationOptionsFromJSON(
     options as PublicKeyCredentialCreationOptionsJSON,
   )
-  const credential = (await navigator.credentials.create({ publicKey })) as PublicKeyCredential
+  let credential: PublicKeyCredential
+  try {
+    credential = (await navigator.credentials.create({ publicKey })) as PublicKeyCredential
+  } catch (error) {
+    const outcome = registrationOutcome(error)
+    // The passkey already there signs in on this device: offer it on the home page.
+    if (outcome === 'exists') rememberPasskeyOnThisDevice()
+    throw new PasskeyRegistrationError(outcome)
+  }
   await request('POST', '/webauthn/register', anyJson, {
     publicKey: { credential: credential.toJSON(), label },
   })

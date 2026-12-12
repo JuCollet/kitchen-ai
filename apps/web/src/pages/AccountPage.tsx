@@ -14,7 +14,12 @@ import {
   type Me,
   type Member,
 } from '@/lib/api'
-import { passkeysSupported, registerPasskey } from '@/lib/passkeys'
+import {
+  PasskeyRegistrationError,
+  type PasskeyRegistrationOutcome,
+  passkeysSupported,
+  registerPasskey,
+} from '@/lib/passkeys'
 import { takePendingInvitation } from '@/lib/pendingInvitation'
 import { takeReturnPath } from '@/lib/returnAfterSignIn'
 import { ConnectAiCard } from './ConnectAiCard'
@@ -274,14 +279,15 @@ function HouseholdCard({ name }: { name: string }) {
 
 function PasskeyCard() {
   const { t } = useTranslation()
-  const [status, setStatus] = useState<'idle' | 'added' | 'failed'>('idle')
+  const [status, setStatus] = useState<'idle' | 'added' | PasskeyRegistrationOutcome>('idle')
 
   async function add() {
+    setStatus('idle')
     try {
       await registerPasskey(`Kitchen ${new Date().toISOString().slice(0, 10)}`)
       setStatus('added')
-    } catch {
-      setStatus('failed')
+    } catch (error) {
+      setStatus(error instanceof PasskeyRegistrationError ? error.outcome : 'failed')
     }
   }
 
@@ -300,6 +306,10 @@ function PasskeyCard() {
           <p className="text-sm">{t('account.passkeyUnsupported')}</p>
         )}
         {status === 'added' && <p className="text-sm">{t('account.passkeyAdded')}</p>}
+        {status === 'exists' && <p className="text-sm">{t('account.passkeyExists')}</p>}
+        {status === 'cancelled' && (
+          <p className="text-sm text-muted-foreground">{t('account.passkeyCancelled')}</p>
+        )}
         {status === 'failed' && (
           <Alert variant="destructive">
             <AlertDescription>{t('account.passkeyFailed')}</AlertDescription>

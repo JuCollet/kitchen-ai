@@ -41,6 +41,8 @@
     "passkeyIntro": "A passkey lets you sign in on this device without Google.",
     "addPasskey": "Add a passkey",
     "passkeyAdded": "Passkey added. You can now sign in with it.",
+    "passkeyExists": "This device or your password manager already has a Kitchen passkey for your account. You can already sign in with it.",
+    "passkeyCancelled": "Adding the passkey was cancelled.",
     "passkeyUnsupported": "This browser does not support passkeys.",
     "passkeyFailed": "The passkey could not be added.",
     "healthDataTitle": "Allergies and intolerances",

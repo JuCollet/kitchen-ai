@@ -41,6 +41,8 @@
     "passkeyIntro": "Une passkey vous permet de vous connecter sur cet appareil sans Google.",
     "addPasskey": "Ajouter une passkey",
     "passkeyAdded": "Passkey ajoutée. Vous pouvez maintenant vous connecter avec.",
+    "passkeyExists": "Cet appareil ou votre gestionnaire de mots de passe a déjà une passkey Kitchen pour votre compte. Vous pouvez déjà vous connecter avec.",
+    "passkeyCancelled": "Ajout de la passkey annulé.",
     "passkeyUnsupported": "Ce navigateur ne gère pas les passkeys.",
     "passkeyFailed": "La passkey n'a pas pu être ajoutée.",
     "healthDataTitle": "Allergies et intolérances",

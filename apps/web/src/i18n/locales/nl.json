@@ -41,6 +41,8 @@
     "passkeyIntro": "Met een passkey meld je je op dit toestel aan zonder Google.",
     "addPasskey": "Passkey toevoegen",
     "passkeyAdded": "Passkey toegevoegd. Je kunt je er nu mee aanmelden.",
+    "passkeyExists": "Dit toestel of je wachtwoordbeheerder heeft al een Kitchen-passkey voor je account. Je kunt je er al mee aanmelden.",
+    "passkeyCancelled": "Passkey toevoegen geannuleerd.",
     "passkeyUnsupported": "Deze browser ondersteunt geen passkeys.",
     "passkeyFailed": "De passkey kon niet worden toegevoegd.",
     "healthDataTitle": "Allergieën en intoleranties",
