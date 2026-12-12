@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
@@ -18,10 +17,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
-import org.springframework.security.web.webauthn.management.JdbcPublicKeyCredentialUserEntityRepository;
-import org.springframework.security.web.webauthn.management.JdbcUserCredentialRepository;
-import org.springframework.security.web.webauthn.management.PublicKeyCredentialUserEntityRepository;
-import org.springframework.security.web.webauthn.management.UserCredentialRepository;
 
 /**
  * Browser security: Google sign-in, passkeys, server-side session cookie, CSRF protection.
@@ -44,9 +39,16 @@ class SecurityConfig {
         http
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/actuator/health", "/actuator/health/**", "/error", "/api/csrf").permitAll()
+                        // Discovery paths the other chains do not serve (an AI probing for
+                        // /.well-known/oauth-authorization-server/mcp, say): a plain 404, so the client
+                        // falls back to the next location instead of reading a 401 as "sign in first".
+                        .requestMatchers("/.well-known/**").permitAll()
                         // Menu PDF links: the random token in the URL is the credential (opened from an
                         // AI app, without a session). Unknown or expired token: 404.
                         .requestMatchers(HttpMethod.GET, "/exports/*").permitAll()
+                        // Public page of a published recipe (link sent to friends): one recipe by its
+                        // id, read-only, never a list. Withdrawn or unknown: 404.
+                        .requestMatchers(HttpMethod.GET, "/api/shared-recipes/*").permitAll()
                         // Passkey sign-in: the person is not authenticated yet.
                         .requestMatchers(HttpMethod.POST, "/webauthn/authenticate/options", "/login/webauthn")
                         .permitAll()
@@ -61,11 +63,8 @@ class SecurityConfig {
                         // Back to where sign-in was needed (an AI's authorization request), else /account.
                         .defaultSuccessUrl("/account")
                         .failureUrl("/sign-in?error"))
-                .webAuthn(passkeys -> passkeys
-                        .rpName("Kitchen")
-                        .rpId(kitchen.rpId())
-                        .allowedOrigins(kitchen.origin())
-                        .disableDefaultRegistrationPage(true))
+                // Relying party (id, name, origin) and passkey storage: see PasskeyConfig.
+                .webAuthn(passkeys -> passkeys.disableDefaultRegistrationPage(true))
                 // The React site reads the XSRF-TOKEN cookie and sends it back in the X-XSRF-TOKEN
                 // header: a third-party site can trigger requests but cannot read the cookie.
                 .csrf(csrf -> csrf.spa())
@@ -105,16 +104,5 @@ class SecurityConfig {
         HttpSessionRequestCache cache = new HttpSessionRequestCache();
         cache.setRequestMatcher(request -> false);
         return cache;
-    }
-
-    /** Passkeys stored in PostgreSQL (tables from migration V3) instead of in memory. */
-    @Bean
-    PublicKeyCredentialUserEntityRepository passkeyUserEntities(JdbcOperations jdbc) {
-        return new JdbcPublicKeyCredentialUserEntityRepository(jdbc);
-    }
-
-    @Bean
-    UserCredentialRepository passkeyCredentials(JdbcOperations jdbc) {
-        return new JdbcUserCredentialRepository(jdbc);
     }
 }

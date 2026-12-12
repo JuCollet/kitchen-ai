@@ -18,9 +18,7 @@
     "title": "Sign in",
     "intro": "Your Kitchen account is created with Google. You can then add a passkey to sign in without Google.",
     "google": "Sign in",
-    "passkey": "Sign in with a passkey",
-    "failed": "Sign-in failed. Please try again.",
-    "passkeyFailed": "Passkey sign-in failed."
+    "failed": "Sign-in failed. Please try again."
   },
   "account": {
     "title": "My account",
@@ -43,6 +41,12 @@
     "passkeyIntro": "A passkey lets you sign in on this device without Google.",
     "addPasskey": "Add a passkey",
     "passkeyAdded": "Passkey added. You can now sign in with it.",
+    "passkeyExists": "This device or your password manager already has a Kitchen passkey for your account. You can already sign in with it.",
+    "passkeyCancelled": "Adding the passkey was cancelled.",
+    "passkeyOnDevice": "This browser has a passkey for your account: “Get started” signs you in without Google.",
+    "deletePasskey": "Delete the passkey",
+    "passkeyDeleted": "Passkey deleted from your account.",
+    "passkeyDeleteFailed": "The passkey could not be deleted.",
     "passkeyUnsupported": "This browser does not support passkeys.",
     "passkeyFailed": "The passkey could not be added.",
     "healthDataTitle": "Allergies and intolerances",
@@ -80,13 +84,67 @@
   "connect": {
     "title": "Connect your AI",
     "intro": "Add Kitchen as a connector in your AI assistant. It will then ask you to sign in to Kitchen and to allow access to your household.",
-    "claude": "Add to Claude",
-    "claudeHint": "Claude opens the form already filled in: click Add, then sign in to Kitchen.",
-    "chatgpt": "Add to ChatGPT",
-    "chatgptHint": "The address is copied. On the Plugins page, click +, then “Add custom MCP server”, and paste the address. Depending on your plan, the option may not be available.",
-    "gemini": "Add to Gemini",
-    "geminiHint": "The address is copied. In Gemini, open Settings, Connected apps, then Add a custom app, and paste the address. Only available for some Gemini accounts.",
-    "copyUrl": "Copy MCP URL"
+    "claude": {
+      "button": "Add to Claude",
+      "title": "Add Kitchen to Claude",
+      "open": "Open Claude",
+      "step1": "Click “Open Claude” below: Claude opens its add connector window, already filled in with the name Kitchen and its address.",
+      "step2": "Check the name and address, then click “Add”.",
+      "step3": "Claude opens Kitchen's page: sign in if needed, then click “Allow”.",
+      "step4": "You're all set. In a conversation, ask for example “What's for dinner tonight?”."
+    },
+    "chatgpt": {
+      "button": "Add to ChatGPT",
+      "title": "Add Kitchen to ChatGPT",
+      "note": "Only for ChatGPT Business, Enterprise and Edu accounts, on chatgpt.com.",
+      "copyAndOpen": "Copy the address and open ChatGPT",
+      "step1": "Click “Copy the address and open ChatGPT” below: Kitchen's address is copied and ChatGPT's Plugins page opens.",
+      "step2": "On that page, click +, then “Add custom MCP server”.",
+      "step3": "Paste the address, then confirm.",
+      "step4": "ChatGPT opens Kitchen's page: sign in if needed, then click “Allow”."
+    },
+    "muse": {
+      "button": "Add to Muse",
+      "title": "Add Kitchen to Muse",
+      "copy": "Copy the instruction",
+      "instruction": "Create a custom connector for the remote MCP server {{url}} (Streamable HTTP, OAuth) and save it as a skill.",
+      "step1": "Click “Copy the instruction” below: it contains Kitchen's address.",
+      "step2": "Open a conversation with Muse, paste the instruction and send it.",
+      "step3": "Muse opens Kitchen's page: sign in if needed, then click “Allow”.",
+      "step4": "You're all set. Ask Muse for example “What's for dinner tonight?”."
+    },
+    "copyUrl": "Copy MCP URL",
+    "close": "Close"
+  },
+  "sharedRecipe": {
+    "title": "Shared recipe",
+    "notFound": "This recipe does not exist, or is no longer shared by its household.",
+    "sharedBy": "Shared by {{author}}",
+    "sharedAnonymously": "Shared anonymously",
+    "rating_one": "{{rating}}/10 ({{count}} rating)",
+    "rating_other": "{{rating}}/10 ({{count}} ratings)",
+    "servings_one": "{{count}} serving",
+    "servings_other": "{{count}} servings",
+    "activeTime": "{{minutes}} min active",
+    "totalTime": "{{minutes}} min in total",
+    "appliance": "written for a {{model}}",
+    "ingredients": "Ingredients",
+    "steps": "Steps",
+    "minutes": "{{minutes}} min",
+    "nutrition": "Estimate per serving:",
+    "protein": "{{grams}} g protein",
+    "carbs": "{{grams}} g carbohydrates",
+    "fat": "{{grams}} g fat",
+    "fiber": "{{grams}} g fibre",
+    "source": "Source:",
+    "addTitle": "Add it to your recipe book",
+    "addIntro": "Copy this sentence into your AI assistant: it will add the recipe to your household's Kitchen book.",
+    "prompt": "Add this Kitchen recipe to my book: {{link}}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "getKitchenTitle": "Keep this recipe with Kitchen",
+    "getKitchenIntro": "Kitchen is your household's recipe book, right in your favourite AI assistant (Claude, ChatGPT, Muse…): recipes, menus and shopping lists. Create your account, connect your AI, then come back here to add this recipe.",
+    "getKitchen": "Add Kitchen to my AI"
   },
   "about": {
     "title": "Your recipe notebook, filled in by your AI",
@@ -218,7 +276,7 @@
       "account": "Create your Kitchen account and your household, then invite your loved ones.",
       "connect": "Add Kitchen to your AI: we guide you step by step.*",
       "talk": "Talk to it about cooking. That's all!",
-      "note": "* Adding Kitchen depends on the AI you use: with ChatGPT or Gemini, it may require a specific subscription."
+      "note": "* Adding Kitchen depends on the AI you use: with ChatGPT, it takes a Business, Enterprise or Edu account."
     },
     "closing": "All your recipes in one place. And never lost again."
   }

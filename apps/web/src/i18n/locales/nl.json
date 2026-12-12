@@ -18,9 +18,7 @@
     "title": "Aanmelden",
     "intro": "Je Kitchen-account wordt aangemaakt met Google. Daarna kun je een passkey toevoegen om je zonder Google aan te melden.",
     "google": "Aanmelden",
-    "passkey": "Aanmelden met een passkey",
-    "failed": "Aanmelden is mislukt. Probeer het opnieuw.",
-    "passkeyFailed": "Aanmelden met een passkey is mislukt."
+    "failed": "Aanmelden is mislukt. Probeer het opnieuw."
   },
   "account": {
     "title": "Mijn account",
@@ -43,6 +41,12 @@
     "passkeyIntro": "Met een passkey meld je je op dit toestel aan zonder Google.",
     "addPasskey": "Passkey toevoegen",
     "passkeyAdded": "Passkey toegevoegd. Je kunt je er nu mee aanmelden.",
+    "passkeyExists": "Dit toestel of je wachtwoordbeheerder heeft al een Kitchen-passkey voor je account. Je kunt je er al mee aanmelden.",
+    "passkeyCancelled": "Passkey toevoegen geannuleerd.",
+    "passkeyOnDevice": "Deze browser heeft een passkey voor je account: met „Aan de slag” meld je je aan zonder Google.",
+    "deletePasskey": "Passkey verwijderen",
+    "passkeyDeleted": "Passkey verwijderd uit je account.",
+    "passkeyDeleteFailed": "De passkey kon niet worden verwijderd.",
     "passkeyUnsupported": "Deze browser ondersteunt geen passkeys.",
     "passkeyFailed": "De passkey kon niet worden toegevoegd.",
     "healthDataTitle": "Allergieën en intoleranties",
@@ -80,13 +84,67 @@
   "connect": {
     "title": "Verbind je AI",
     "intro": "Voeg Kitchen toe als connector in je AI-assistent. Die vraagt je daarna om je aan te melden bij Kitchen en toegang tot je huishouden te geven.",
-    "claude": "Toevoegen aan Claude",
-    "claudeHint": "Claude opent het formulier al ingevuld: klik op Toevoegen en meld je aan bij Kitchen.",
-    "chatgpt": "Toevoegen aan ChatGPT",
-    "chatgptHint": "Het adres is gekopieerd. Klik op de pagina Plugins op +, dan op “Aangepaste MCP-server toevoegen”, en plak het adres. Afhankelijk van je abonnement is de optie mogelijk niet beschikbaar.",
-    "gemini": "Toevoegen aan Gemini",
-    "geminiHint": "Het adres is gekopieerd. Open in Gemini Instellingen, Verbonden apps, dan Een aangepaste app toevoegen, en plak het adres. Alleen beschikbaar voor sommige Gemini-accounts.",
-    "copyUrl": "MCP-URL kopiëren"
+    "claude": {
+      "button": "Toevoegen aan Claude",
+      "title": "Kitchen toevoegen aan Claude",
+      "open": "Claude openen",
+      "step1": "Klik hieronder op “Claude openen”: Claude opent het venster om een connector toe te voegen, al ingevuld met de naam Kitchen en het adres.",
+      "step2": "Controleer de naam en het adres en klik dan op “Toevoegen”.",
+      "step3": "Claude opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”.",
+      "step4": "Klaar. Vraag in een gesprek bijvoorbeeld “Wat eten we vanavond?”."
+    },
+    "chatgpt": {
+      "button": "Toevoegen aan ChatGPT",
+      "title": "Kitchen toevoegen aan ChatGPT",
+      "note": "Alleen voor ChatGPT Business-, Enterprise- en Edu-accounts, op chatgpt.com.",
+      "copyAndOpen": "Adres kopiëren en ChatGPT openen",
+      "step1": "Klik hieronder op “Adres kopiëren en ChatGPT openen”: het adres van Kitchen wordt gekopieerd en de pagina Plugins van ChatGPT opent.",
+      "step2": "Klik op die pagina op + en dan op “Aangepaste MCP-server toevoegen”.",
+      "step3": "Plak het adres en bevestig.",
+      "step4": "ChatGPT opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”."
+    },
+    "muse": {
+      "button": "Toevoegen aan Muse",
+      "title": "Kitchen toevoegen aan Muse",
+      "copy": "Instructie kopiëren",
+      "instruction": "Maak een aangepaste connector voor de externe MCP-server {{url}} (Streamable HTTP, OAuth) en bewaar die als skill.",
+      "step1": "Klik hieronder op “Instructie kopiëren”: ze bevat het adres van Kitchen.",
+      "step2": "Open een gesprek met Muse, plak de instructie en verstuur ze.",
+      "step3": "Muse opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”.",
+      "step4": "Klaar. Vraag Muse bijvoorbeeld “Wat eten we vanavond?”."
+    },
+    "copyUrl": "MCP-URL kopiëren",
+    "close": "Sluiten"
+  },
+  "sharedRecipe": {
+    "title": "Gedeeld recept",
+    "notFound": "Dit recept bestaat niet, of wordt niet meer gedeeld door het huishouden.",
+    "sharedBy": "Gedeeld door {{author}}",
+    "sharedAnonymously": "Anoniem gedeeld",
+    "rating_one": "{{rating}}/10 ({{count}} beoordeling)",
+    "rating_other": "{{rating}}/10 ({{count}} beoordelingen)",
+    "servings_one": "{{count}} portie",
+    "servings_other": "{{count}} porties",
+    "activeTime": "{{minutes}} min bereiding",
+    "totalTime": "{{minutes}} min in totaal",
+    "appliance": "geschreven voor een {{model}}",
+    "ingredients": "Ingrediënten",
+    "steps": "Stappen",
+    "minutes": "{{minutes}} min",
+    "nutrition": "Schatting per portie:",
+    "protein": "{{grams}} g eiwit",
+    "carbs": "{{grams}} g koolhydraten",
+    "fat": "{{grams}} g vet",
+    "fiber": "{{grams}} g vezels",
+    "source": "Bron:",
+    "addTitle": "Voeg het toe aan je receptenboek",
+    "addIntro": "Kopieer deze zin in je AI-assistent: die voegt het recept toe aan het Kitchen-receptenboek van je huishouden.",
+    "prompt": "Voeg dit Kitchen-recept toe aan mijn receptenboek: {{link}}",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "getKitchenTitle": "Bewaar dit recept met Kitchen",
+    "getKitchenIntro": "Kitchen is het receptenboek van je huishouden, rechtstreeks in je favoriete AI-assistent (Claude, ChatGPT, Muse…): recepten, menu's en boodschappenlijsten. Maak je account aan, verbind je AI en kom dan hier terug om dit recept toe te voegen.",
+    "getKitchen": "Kitchen toevoegen aan mijn AI"
   },
   "about": {
     "title": "Je receptenschrift, gevuld door je AI",
@@ -218,7 +276,7 @@
       "account": "Maak je Kitchen-account en je huishouden aan, en nodig je dierbaren uit.",
       "connect": "Voeg Kitchen toe aan je AI: we begeleiden je stap voor stap.*",
       "talk": "Praat met hem over koken. Meer is het niet!",
-      "note": "* Het toevoegen van Kitchen hangt af van de AI die je gebruikt: bij ChatGPT of Gemini kan er een specifiek abonnement nodig zijn."
+      "note": "* Het toevoegen van Kitchen hangt af van de AI die je gebruikt: bij ChatGPT heb je een Business-, Enterprise- of Edu-account nodig."
     },
     "closing": "Al je recepten op één plek. En nooit meer kwijt."
   }

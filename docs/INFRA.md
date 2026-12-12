@@ -74,7 +74,7 @@ The machine is indirectly exposed to the internet: if it were compromised, it mu
 
 - `liveness` and `readiness` probes on `/actuator/health/liveness` and `/actuator/health/readiness` for the API (enabled since phase 1).
 - Non-root containers, read-only file system, capabilities dropped, `allowPrivilegeEscalation: false`.
-- Ingress: `/mcp`, `/oauth2`, `/.well-known`, `/api`, `/login`, `/logout`, `/webauthn`, `/exports`, `/actuator/health` → `api`; everything else → `web`. Only `/actuator/health` is routed (for the external probe): the other Actuator endpoints are never exposed (and the API only exposes `health` anyway).
+- Ingress (`/.well-known` paths the API does not serve answer `404` from the API, never the site's `index.html`): `/mcp`, `/oauth2`, `/.well-known`, `/api`, `/login`, `/logout`, `/webauthn`, `/exports`, `/actuator/health` → `api`; everything else → `web`. Only `/actuator/health` is routed (for the external probe): the other Actuator endpoints are never exposed (and the API only exposes `health` anyway).
 
 ## 6. PostgreSQL
 
@@ -93,7 +93,7 @@ The machine is indirectly exposed to the internet: if it were compromised, it mu
 ## 8. Cloudflare
 
 - Tunnel named "homelab", cloudflared deployed in the cluster, one route per project (`kitchen.julco.dev` → Traefik).
-- SSL Full, HSTS, WAF rate-limiting rules on `/mcp`, `/oauth2` and `/exports`.
+- SSL Full, HSTS, WAF rate-limiting rules on `/mcp`, `/oauth2` and `/exports`. **To add** in `homelab`: the same kind of rule on `/api/shared-recipes/` (public read of a published recipe, without a session, since 12 December 2026).
 - DNS, tunnel and WAF rules are declared in Terraform (`homelab` repository), not configured by hand in the dashboard.
 
 ## 9. Deployment pipeline (GitOps)

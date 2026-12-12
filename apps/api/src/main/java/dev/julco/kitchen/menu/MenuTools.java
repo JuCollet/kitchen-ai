@@ -62,7 +62,8 @@ class MenuTools {
                     Returns a menu of the connected person's household with its meals in order \
                     (day, meal, recipe id and title, appliance, portions) and the appliances \
                     required or excluded for its period. Without menuId, returns the latest \
-                    menu. Use get_recipe for the full recipes.""")
+                    menu. To show the person the recipe of a meal ("tomorrow's recipe"), call \
+                    start_cooking with its recipe id; use get_recipe only for your own work.""")
     CallToolResult getMenu(
             @McpToolParam(required = false, description = "Menu id; omit for the latest menu.") UUID menuId) {
         return runner.run(NOT_FOUND, member -> menuId == null

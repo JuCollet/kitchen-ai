@@ -10,8 +10,9 @@ const EXPLAINED_ID = 'kitchen-explained'
 
 /**
  * The landing page. The first screen: the language choice, the logo, what Kitchen does, one way
- * in, and a hint to scroll. Below it, what Kitchen is, at length. The "works with" label is
- * translated text; the icons next to it are an image (Claude, ChatGPT, Gemini).
+ * in ("Get started", see StartLink), and a hint to scroll. Below it, what Kitchen is, at length.
+ * The "works with" label is translated text; the icons next to it are an image (Claude, ChatGPT,
+ * Muse).
  */
 export function HomePage() {
   const { t } = useTranslation()
@@ -30,7 +31,7 @@ export function HomePage() {
           <StartLink className="mt-10" />
           <div className="mt-8 flex items-center gap-3 font-ui text-xs font-semibold">
             <span>{t('home.worksWith')}</span>
-            <img src={worksWithIcons} alt="Claude, ChatGPT, Gemini" width={88} height={23} />
+            <img src={worksWithIcons} alt="Claude, ChatGPT, Muse" width={92} height={23} />
           </div>
         </div>
         <a

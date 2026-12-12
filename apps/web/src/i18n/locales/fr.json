@@ -18,9 +18,7 @@
     "title": "Connexion",
     "intro": "Votre compte Kitchen se crée avec Google. Vous pourrez ensuite ajouter une passkey pour vous connecter sans Google.",
     "google": "Se connecter",
-    "passkey": "Se connecter avec une passkey",
-    "failed": "La connexion a échoué. Réessayez.",
-    "passkeyFailed": "La connexion par passkey a échoué."
+    "failed": "La connexion a échoué. Réessayez."
   },
   "account": {
     "title": "Mon compte",
@@ -43,6 +41,12 @@
     "passkeyIntro": "Une passkey vous permet de vous connecter sur cet appareil sans Google.",
     "addPasskey": "Ajouter une passkey",
     "passkeyAdded": "Passkey ajoutée. Vous pouvez maintenant vous connecter avec.",
+    "passkeyExists": "Cet appareil ou votre gestionnaire de mots de passe a déjà une passkey Kitchen pour votre compte. Vous pouvez déjà vous connecter avec.",
+    "passkeyCancelled": "Ajout de la passkey annulé.",
+    "passkeyOnDevice": "Ce navigateur a une passkey pour votre compte : « Commencer » vous connecte sans Google.",
+    "deletePasskey": "Supprimer la passkey",
+    "passkeyDeleted": "Passkey supprimée de votre compte.",
+    "passkeyDeleteFailed": "La passkey n'a pas pu être supprimée.",
     "passkeyUnsupported": "Ce navigateur ne gère pas les passkeys.",
     "passkeyFailed": "La passkey n'a pas pu être ajoutée.",
     "healthDataTitle": "Allergies et intolérances",
@@ -80,13 +84,67 @@
   "connect": {
     "title": "Connecter votre IA",
     "intro": "Ajoutez Kitchen comme connecteur dans votre assistant IA. Il vous demandera ensuite de vous connecter à Kitchen et d'autoriser l'accès à votre foyer.",
-    "claude": "Ajouter à Claude",
-    "claudeHint": "Claude ouvre le formulaire déjà rempli : cliquez sur Ajouter, puis connectez-vous à Kitchen.",
-    "chatgpt": "Ajouter à ChatGPT",
-    "chatgptHint": "L'adresse est copiée. Sur la page Plugins, cliquez sur +, puis « Ajouter un serveur MCP personnalisé », et collez l'adresse. Selon votre abonnement, l'option peut ne pas être disponible.",
-    "gemini": "Ajouter à Gemini",
-    "geminiHint": "L'adresse est copiée. Dans Gemini, ouvrez Paramètres, Applications connectées, puis Ajouter une application personnalisée, et collez l'adresse. Réservé à certains comptes Gemini.",
-    "copyUrl": "Copier l'URL MCP"
+    "claude": {
+      "button": "Ajouter à Claude",
+      "title": "Ajouter Kitchen à Claude",
+      "open": "Ouvrir Claude",
+      "step1": "Cliquez sur « Ouvrir Claude » ci-dessous : Claude ouvre la fenêtre d'ajout d'un connecteur, déjà remplie avec le nom Kitchen et son adresse.",
+      "step2": "Vérifiez le nom et l'adresse, puis cliquez sur « Ajouter ».",
+      "step3": "Claude ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step4": "C'est prêt. Dans une conversation, demandez par exemple « Qu'est-ce qu'on mange ce soir ? »."
+    },
+    "chatgpt": {
+      "button": "Ajouter à ChatGPT",
+      "title": "Ajouter Kitchen à ChatGPT",
+      "note": "Réservé aux comptes ChatGPT Business, Enterprise et Edu, sur chatgpt.com.",
+      "copyAndOpen": "Copier l'adresse et ouvrir ChatGPT",
+      "step1": "Cliquez sur « Copier l'adresse et ouvrir ChatGPT » ci-dessous : l'adresse de Kitchen est copiée et la page Plugins de ChatGPT s'ouvre.",
+      "step2": "Sur cette page, cliquez sur +, puis sur « Ajouter un serveur MCP personnalisé ».",
+      "step3": "Collez l'adresse, puis validez.",
+      "step4": "ChatGPT ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser »."
+    },
+    "muse": {
+      "button": "Ajouter à Muse",
+      "title": "Ajouter Kitchen à Muse",
+      "copy": "Copier l'instruction",
+      "instruction": "Crée un connecteur personnalisé pour le serveur MCP distant {{url}} (Streamable HTTP, OAuth) et enregistre-le comme skill.",
+      "step1": "Cliquez sur « Copier l'instruction » ci-dessous : elle contient l'adresse de Kitchen.",
+      "step2": "Ouvrez une conversation avec Muse, collez l'instruction et envoyez-la.",
+      "step3": "Muse ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step4": "C'est prêt. Demandez par exemple à Muse « Qu'est-ce qu'on mange ce soir ? »."
+    },
+    "copyUrl": "Copier l'URL MCP",
+    "close": "Fermer"
+  },
+  "sharedRecipe": {
+    "title": "Recette partagée",
+    "notFound": "Cette recette n'existe pas, ou n'est plus partagée par son foyer.",
+    "sharedBy": "Partagée par {{author}}",
+    "sharedAnonymously": "Partagée anonymement",
+    "rating_one": "{{rating}}/10 ({{count}} note)",
+    "rating_other": "{{rating}}/10 ({{count}} notes)",
+    "servings_one": "{{count}} portion",
+    "servings_other": "{{count}} portions",
+    "activeTime": "{{minutes}} min de préparation",
+    "totalTime": "{{minutes}} min au total",
+    "appliance": "écrite pour un {{model}}",
+    "ingredients": "Ingrédients",
+    "steps": "Étapes",
+    "minutes": "{{minutes}} min",
+    "nutrition": "Estimation par portion :",
+    "protein": "{{grams}} g de protéines",
+    "carbs": "{{grams}} g de glucides",
+    "fat": "{{grams}} g de lipides",
+    "fiber": "{{grams}} g de fibres",
+    "source": "Source :",
+    "addTitle": "Ajoutez-la à votre carnet de recettes",
+    "addIntro": "Copiez cette phrase dans votre assistant IA : il ajoutera la recette au carnet Kitchen de votre foyer.",
+    "prompt": "Ajoute cette recette Kitchen à mon carnet : {{link}}",
+    "copy": "Copier",
+    "copied": "Copié",
+    "getKitchenTitle": "Gardez cette recette avec Kitchen",
+    "getKitchenIntro": "Kitchen est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT, Muse…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
+    "getKitchen": "Ajouter Kitchen à mon IA"
   },
   "about": {
     "title": "Votre carnet de recettes, rempli par votre IA",
@@ -218,7 +276,7 @@
       "account": "Créez votre compte Kitchen et votre foyer, puis invitez-y vos proches.",
       "connect": "Ajoutez Kitchen à votre IA : on vous guide pas à pas.*",
       "talk": "Parlez-lui de cuisine. C'est tout !",
-      "note": "* L'ajout de Kitchen dépend de l'IA utilisée : avec ChatGPT ou Gemini, il peut nécessiter un abonnement particulier."
+      "note": "* L'ajout de Kitchen dépend de l'IA utilisée : avec ChatGPT, il faut un compte Business, Enterprise ou Edu."
     },
     "closing": "Toutes vos recettes au même endroit. Et plus jamais perdues."
   }

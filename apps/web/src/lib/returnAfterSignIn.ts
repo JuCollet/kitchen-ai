@@ -1,5 +1,6 @@
 /**
- * A page that needs a signed-in person (the shopping list opened from an AI app) is remembered for
+ * A page that needs a signed-in person (the shopping list opened from an AI app), or that the
+ * person left to sign up (a recipe a friend shared), is remembered for
  * the duration of the tab while the person signs in: Google sign-in is a full-page redirect that
  * always comes back to /account, which then sends the person back here.
  *
@@ -8,7 +9,7 @@
  * redirect to another site, no arbitrary path).
  */
 const KEY = 'kitchen.returnAfterSignIn'
-const ALLOWED = /^\/list\/[A-Za-z0-9-]{1,64}$/
+const ALLOWED = /^\/(list|r)\/[A-Za-z0-9-]{1,64}$/
 
 export function saveReturnPath(path: string): void {
   if (!ALLOWED.test(path)) return

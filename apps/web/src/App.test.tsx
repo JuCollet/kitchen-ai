@@ -19,7 +19,7 @@ describe('AppRoutes', () => {
     expect(screen.getByRole('heading', { name: 'Kitchen AI' })).toBeInTheDocument()
     expect(screen.getByText('Fonctionne avec')).toBeInTheDocument()
     for (const start of screen.getAllByRole('link', { name: 'Commencer' })) {
-      expect(start).toHaveAttribute('href', '/sign-in')
+      expect(start).toHaveAttribute('href', '/oauth2/authorization/google')
     }
   })
 
