@@ -31,7 +31,7 @@ describe('ConnectAiCard', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
-  it('copies the URL and opens ChatGPT or Gemini, which have no prefill link', async () => {
+  it('copies the URL and opens ChatGPT, which has no prefill link', async () => {
     render(<ConnectAiCard />)
 
     fireEvent.click(screen.getByRole('button', { name: 'Add to ChatGPT' }))
@@ -41,14 +41,24 @@ describe('ConnectAiCard', () => {
       '_blank',
       'noopener,noreferrer',
     )
-
-    fireEvent.click(screen.getByRole('button', { name: 'Add to Gemini' }))
-    expect(open).toHaveBeenLastCalledWith(
-      'https://gemini.google.com/app',
-      '_blank',
-      'noopener,noreferrer',
-    )
     await waitFor(() => expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument())
+  })
+
+  it('copies a request for Muse, which builds connectors in chat', async () => {
+    render(<ConnectAiCard />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy the instruction for Muse' }))
+    expect(writeText).toHaveBeenCalledWith(
+      `Create a custom connector for the remote MCP server ${window.location.origin}/mcp (Streamable HTTP, OAuth) and save it as a skill.`,
+    )
+    expect(open).not.toHaveBeenCalled()
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Copy MCP URL' })).toBeInTheDocument()
+  })
+
+  it('offers no Gemini button', () => {
+    render(<ConnectAiCard />)
+    expect(screen.queryByText(/Gemini/)).not.toBeInTheDocument()
   })
 
   it('copies the MCP URL from the link at the bottom', async () => {

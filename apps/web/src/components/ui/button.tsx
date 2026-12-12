@@ -22,8 +22,8 @@ const buttonVariants = cva(
         // "Add to …" buttons in the AI apps' own colours (secondary: small, normal case).
         claude: "bg-[#d97757] font-semibold text-white hover:bg-[#c2643f]",
         chatgpt: "bg-black font-semibold text-white hover:bg-neutral-800",
-        gemini:
-          "bg-linear-to-r from-[#1ba1e3] via-[#9b72cb] to-[#d96570] font-semibold text-white hover:brightness-110",
+        // Muse: a neutral colour and icon, not Meta's brand.
+        muse: "bg-indigo-600 font-semibold text-white hover:bg-indigo-700",
         // A secondary action under the main button: plain text, no frame, not underlined.
         link: "text-[15px]! font-normal text-foreground hover:text-primary",
       },

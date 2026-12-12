@@ -4,6 +4,7 @@ import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
@@ -19,7 +20,9 @@ import org.springframework.security.web.webauthn.jackson.WebauthnJacksonModule;
 import tools.jackson.databind.JacksonModule;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
+import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.server.authorization.JdbcOAuth2AuthorizationConsentService;
 import org.springframework.security.oauth2.server.authorization.JdbcOAuth2AuthorizationService;
@@ -30,7 +33,11 @@ import org.springframework.security.oauth2.server.authorization.authentication.O
 import org.springframework.security.oauth2.server.authorization.client.JdbcRegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
+import org.springframework.security.oauth2.server.authorization.token.DelegatingOAuth2TokenGenerator;
 import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
+import org.springframework.security.oauth2.server.authorization.token.JwtGenerator;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2AccessTokenGenerator;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
@@ -49,12 +56,30 @@ class AuthorizationServerConfig {
 
     @Bean
     @Order(Ordered.HIGHEST_PRECEDENCE)
-    SecurityFilterChain authorizationServerSecurity(HttpSecurity http, KitchenProperties kitchen) throws Exception {
+    SecurityFilterChain authorizationServerSecurity(
+            HttpSecurity http,
+            KitchenProperties kitchen,
+            RegisteredClientRepository clients,
+            JWKSource<SecurityContext> jwkSource,
+            OAuth2TokenCustomizer<JwtEncodingContext> accessTokenAudience) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(DevClientCors.source(kitchen)))
                 .oauth2AuthorizationServer(server -> {
                     http.securityMatcher(server.getEndpointsMatcher());
                     server
+                            .tokenGenerator(tokenGenerator(jwkSource, accessTokenAudience))
+                            // Public clients (no secret) refresh with their client_id only: see PublicClientRefresh.
+                            .clientAuthentication(authentication -> authentication
+                                    .authenticationConverter(PublicClientRefresh.converter())
+                                    .authenticationProvider(PublicClientRefresh.provider(clients)))
+                            // Spring does not list "none", although public clients can register and use it.
+                            .authorizationServerMetadataEndpoint(metadata -> metadata
+                                    .authorizationServerMetadataCustomizer(builder -> builder
+                                            .tokenEndpointAuthenticationMethods(methods -> {
+                                                if (!methods.contains(NONE)) {
+                                                    methods.add(NONE);
+                                                }
+                                            })))
                             .authorizationEndpoint(authorization -> authorization.consentPage("/consent"))
                             .clientRegistrationEndpoint(registration -> registration
                                     // Open registration: see DynamicClientRegistration for why it is safe.
@@ -74,6 +99,20 @@ class AuthorizationServerConfig {
                 .exceptionHandling(errors -> errors.defaultAuthenticationEntryPointFor(
                         new LoginUrlAuthenticationEntryPoint("/sign-in"), browserRequests()));
         return http.build();
+    }
+
+    private static final String NONE = ClientAuthenticationMethod.NONE.getValue();
+
+    /**
+     * Spring's token generators, except for refresh tokens: public clients get them too (see
+     * PublicClientRefresh). Access tokens stay signed JWTs carrying Kitchen's audience.
+     */
+    private static OAuth2TokenGenerator<?> tokenGenerator(
+            JWKSource<SecurityContext> jwkSource, OAuth2TokenCustomizer<JwtEncodingContext> accessTokenAudience) {
+        JwtGenerator jwt = new JwtGenerator(new NimbusJwtEncoder(jwkSource));
+        jwt.setJwtCustomizer(accessTokenAudience);
+        return new DelegatingOAuth2TokenGenerator(
+                jwt, new OAuth2AccessTokenGenerator(), PublicClientRefresh.refreshTokenGenerator(Clock.systemUTC()));
     }
 
     /** A browser explicitly asking for HTML; an "Accept: *\/*" API client is not one. */

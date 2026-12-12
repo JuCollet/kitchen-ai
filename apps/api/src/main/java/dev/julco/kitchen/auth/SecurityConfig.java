@@ -44,6 +44,10 @@ class SecurityConfig {
         http
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/actuator/health", "/actuator/health/**", "/error", "/api/csrf").permitAll()
+                        // Discovery paths the other chains do not serve (an AI probing for
+                        // /.well-known/oauth-authorization-server/mcp, say): a plain 404, so the client
+                        // falls back to the next location instead of reading a 401 as "sign in first".
+                        .requestMatchers("/.well-known/**").permitAll()
                         // Menu PDF links: the random token in the URL is the credential (opened from an
                         // AI app, without a session). Unknown or expired token: 404.
                         .requestMatchers(HttpMethod.GET, "/exports/*").permitAll()

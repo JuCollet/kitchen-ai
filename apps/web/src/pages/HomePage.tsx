@@ -5,7 +5,7 @@ import worksWithIcons from '@/assets/works-with-icons.svg'
 
 /**
  * The landing page: the logo, what Kitchen does, one way in. The "works with" label is translated
- * text; the icons next to it are an image (Claude, ChatGPT, Gemini).
+ * text; the icons next to it are an image (Claude, ChatGPT).
  */
 export function HomePage() {
   const { t } = useTranslation()
@@ -26,7 +26,7 @@ export function HomePage() {
       </Link>
       <div className="mt-8 flex items-center gap-3 font-ui text-xs font-semibold">
         <span>{t('home.worksWith')}</span>
-        <img src={worksWithIcons} alt="Claude, ChatGPT, Gemini" width={88} height={23} />
+        <img src={worksWithIcons} alt="Claude, ChatGPT" width={55} height={23} />
       </div>
     </main>
   )
