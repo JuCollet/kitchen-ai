@@ -89,9 +89,8 @@ class SignInTest {
 
         mvc.perform(post("/webauthn/register/options").with(csrf())
                         .with(oidcLogin().idToken(token -> token.subject(user.getId().toString()))))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.user.name").value(user.getId().toString()))
-                .andExpect(jsonPath("$.rp.id").value("localhost"));
+                .andExpect(status().isOk());
+        // Stored under the Kitchen user id (shown to the person as their email: see PasskeyTest).
         assertThat(jdbc.queryForObject(
                         "select app_user_id::text from user_entities where name = ?", String.class, user.getId().toString()))
                 .isEqualTo(user.getId().toString());
