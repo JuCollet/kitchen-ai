@@ -16,14 +16,17 @@ export function usePasskeySignIn() {
   const navigate = useNavigate()
   const [failed, setFailed] = useState(false)
 
-  async function signIn() {
+  /** Resolves to false when the passkey sign-in did not happen (cancelled, refused…). */
+  async function signIn(): Promise<boolean> {
     setFailed(false)
     try {
       const redirectUrl = await signInWithPasskey()
       if (redirectUrl && isSameOriginServerPath(redirectUrl)) window.location.assign(redirectUrl)
       else navigate('/account')
+      return true
     } catch {
       setFailed(true)
+      return false
     }
   }
 
