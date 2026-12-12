@@ -195,10 +195,11 @@
     },
     "problem": {
       "title": "Vos recettes sont partout",
-      "text": "Plus personne n'a un seul livre de recettes : des liens gardés dans le navigateur, des onglets ouverts depuis des semaines, la fiche de mamy dans un tiroir, une page découpée dans un magazine… Et le jour où on en cherche une, on ne sait plus où elle est.",
+      "text": "Plus personne n'a un seul livre de recettes : des liens gardés dans le navigateur, des onglets ouverts depuis des semaines, la fiche de mamy dans un tiroir, une page découpée dans un magazine, une recette perdue dans une ancienne conversation avec l'IA… Et le jour où on en cherche une, on ne sait plus où elle est.",
       "links": "Liens et onglets",
       "cards": "La fiche de mamy",
-      "clippings": "Pages de magazine"
+      "clippings": "Pages de magazine",
+      "conversations": "Une vieille conversation"
     },
     "idea": {
       "title": "Une mémoire pour votre IA",
@@ -215,6 +216,11 @@
         "updates": "Votre IA progresse ? Kitchen en profite aussitôt.",
         "learn": "Rien à apprendre : vous parlez comme d'habitude."
       }
+    },
+    "justAi": {
+      "title": "Et pourquoi pas juste votre IA ?",
+      "text": "Votre IA sait cuisiner, mais elle ne range rien. La recette qu'elle vous a donnée il y a trois semaines est quelque part au fond d'une vieille conversation, comme un onglet de plus. Et le jour où vous changez d'IA, toutes ces conversations restent derrière vous.",
+      "answer": "Kitchen lui apporte ce qui lui manque : une mémoire fiable, et des outils faits pour la cuisine. Les versions de vos recettes, vos notes, vos menus, une liste de courses partagée, un PDF à imprimer : tout est rangé, et votre IA le retrouve à chaque conversation."
     },
     "uses": {
       "title": "Concrètement, il suffit de demander",
