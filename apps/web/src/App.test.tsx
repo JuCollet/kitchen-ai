@@ -18,7 +18,10 @@ describe('AppRoutes', () => {
 
     expect(screen.getByRole('heading', { name: 'Kitchen AI' })).toBeInTheDocument()
     expect(screen.getByText('Fonctionne avec')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Commencer' })).toHaveAttribute('href', '/sign-in')
+    expect(screen.getByRole('link', { name: 'Commencer' })).toHaveAttribute(
+      'href',
+      '/oauth2/authorization/google',
+    )
   })
 
   it('offers Google sign-in', () => {
