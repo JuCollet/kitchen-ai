@@ -101,6 +101,55 @@ export const healthDataConsentSchema = z.object({ consent: z.boolean() })
 /** Form input, validated before it is sent (the server validates again). */
 export const householdNameSchema = z.string().trim().min(1, 'required').max(100, 'tooLong')
 
+/**
+ * A recipe another household published, for its public page (the link sent to friends). Written
+ * by other people: rendered as plain text only (CLAUDE.md rule 6). Sizes are capped by the server.
+ */
+export const publicSharedRecipeSchema = z.object({
+  id: z.uuid(),
+  title: z.string(),
+  language: z.enum(['fr', 'nl', 'en']),
+  author: z.string().nullish(),
+  content: z.object({
+    summary: z.string().nullish(),
+    servings: z.number(),
+    active_minutes: z.number().nullish(),
+    total_minutes: z.number().nullish(),
+    ingredients: z.array(
+      z.object({
+        name: z.string(),
+        quantity: z.number().nullish(),
+        unit: z.string().nullish(),
+        note: z.string().nullish(),
+      }),
+    ),
+    steps: z.array(
+      z.object({
+        text: z.string(),
+        duration_min: z.number().nullish(),
+        temperature: z.number().nullish(),
+      }),
+    ),
+    tags: z.array(z.string()).nullish(),
+    nutrition_estimate: z
+      .object({
+        calories_kcal: z.number().nullish(),
+        protein_g: z.number().nullish(),
+        carbs_g: z.number().nullish(),
+        fat_g: z.number().nullish(),
+        fiber_g: z.number().nullish(),
+      })
+      .nullish(),
+    source: z.string().nullish(),
+    appliance_model: z.string().nullish(),
+  }),
+  averageRating: z.number().nullish(),
+  ratingCount: z.number(),
+  publishedAt: z.string(),
+  link: z.string(),
+})
+export type PublicSharedRecipe = z.infer<typeof publicSharedRecipeSchema>
+
 const listPath = (listId: string) => `/api/shopping-lists/${encodeURIComponent(listId)}`
 
 export const api = {
@@ -118,6 +167,8 @@ export const api = {
     request('POST', `${listPath(listId)}/${checked ? 'check' : 'uncheck'}`, shoppingListSchema, {
       itemIds: [itemId],
     }),
+  sharedRecipe: (id: string) =>
+    request('GET', `/api/shared-recipes/${encodeURIComponent(id)}`, publicSharedRecipeSchema),
   healthDataConsent: () =>
     request('GET', '/api/me/health-data-consent', healthDataConsentSchema).then((r) => r.consent),
   setHealthDataConsent: (consent: boolean) =>

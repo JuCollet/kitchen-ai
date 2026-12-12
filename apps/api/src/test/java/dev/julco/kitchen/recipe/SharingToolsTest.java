@@ -1,6 +1,10 @@
 package dev.julco.kitchen.recipe;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.DocumentContext;
 import com.nimbusds.jose.jwk.source.JWKSource;
@@ -16,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -149,6 +154,9 @@ class SharingToolsTest {
 
         String second = publishAlicesRecipe();
         assertThat(second).isNotEqualTo(first);
+        // A link to the first snapshot, already sent to friends, leads to the current one.
+        assertThat(call(b, "get_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(first))
+                .read("$.structuredContent.id", String.class)).isEqualTo(second);
         assertThat(call(b, "search_shared_recipes", "{}").read("$.structuredContent.results[*].id", List.class))
                 .containsExactly(second);
 
@@ -158,6 +166,10 @@ class SharingToolsTest {
                 .read("$.content[0].text", String.class)).contains("Shared recipe not found");
         assertThat(call(b, "get_recipe", "{\"recipeId\": \"%s\"}".formatted(copy))
                 .read("$.structuredContent.title", String.class)).isEqualTo("Chicken Alice");
+
+        // Not published any more: every link to it is a 404, the first one too.
+        assertThat(call(b, "get_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(first))
+                .read("$.content[0].text", String.class)).contains("Shared recipe not found");
 
         DocumentContext again = call(a, "unpublish_recipe", "{\"recipeId\": \"%s\"}".formatted(a.recipeId()));
         assertThat(again.read("$.content[0].text", String.class)).contains("not published");
@@ -217,5 +229,74 @@ class SharingToolsTest {
         // Each household's own recipe keeps its own score.
         assertThat(call(a, "get_recipe", "{\"recipeId\": \"%s\"}".formatted(a.recipeId()))
                 .read("$.structuredContent.householdScore", Double.class)).isEqualTo(8.0);
+    }
+
+    @Test
+    void publishing_returns_a_link_that_friends_paste_in_their_ai() throws Exception {
+        DocumentContext published = call(a, "publish_recipe", "{\"recipeId\": \"%s\"}".formatted(a.recipeId()));
+        String sharedId = published.read("$.structuredContent.sharedRecipeId");
+        String link = published.read("$.structuredContent.link");
+        assertThat(link).isEqualTo("http://localhost:5173/r/" + sharedId);
+
+        // Pasted as is, or slightly altered by the AI (trailing slash, query, https).
+        for (String pasted : List.of(link, " " + link + "/ ", link + "?utm_source=chat",
+                link.replace("http://", "https://"))) {
+            DocumentContext seen = call(b, "get_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(pasted));
+            assertThat(seen.read("$.structuredContent.id", String.class)).as(pasted).isEqualTo(sharedId);
+            assertThat(seen.read("$.structuredContent.link", String.class)).isEqualTo(link);
+        }
+        DocumentContext imported = call(b, "import_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(link));
+        assertThat(imported.read("$.structuredContent.title", String.class)).isEqualTo("Chicken Alice");
+
+        // A look-alike link to another site, or anything else, is not read as a Kitchen recipe.
+        for (String other : List.of("https://evil.example/r/" + sharedId, "http://localhost:5173/list/" + sharedId,
+                "chicken", "")) {
+            DocumentContext refused = call(b, "get_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(other));
+            assertThat(refused.read("$.isError", Boolean.class)).as(other).isTrue();
+            assertThat(refused.read("$.content[0].text", String.class)).as(other).contains("Kitchen recipe link");
+        }
+    }
+
+    @Test
+    void the_public_page_shows_a_published_recipe_to_anyone_and_nothing_else() throws Exception {
+        String sharedId = publishAlicesRecipe();
+
+        // No session, no token: anyone holding the link.
+        mvc.perform(get("/api/shared-recipes/{id}", sharedId).accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-Robots-Tag", "noindex"))
+                .andExpect(jsonPath("$.id").value(sharedId))
+                .andExpect(jsonPath("$.title").value("Chicken Alice"))
+                .andExpect(jsonPath("$.link").value("http://localhost:5173/r/" + sharedId))
+                .andExpect(jsonPath("$.ratingCount").value(1))
+                // Anonymous publication: no author, and nothing that identifies the household.
+                .andExpect(jsonPath("$.author").doesNotExist())
+                .andExpect(content -> assertThat(content.getResponse().getContentAsString())
+                        .doesNotContain("Household Alice")
+                        .doesNotContain(a.householdId().toString())
+                        .doesNotContain(a.userId().toString())
+                        .doesNotContain(a.recipeId().toString())
+                        .doesNotContain(a.applianceId().toString())
+                        .doesNotContain("importedAs")
+                        .doesNotContain("publishedByThisHousehold"));
+
+        // Published again after an edit: the link sent earlier shows the current version.
+        String second = publishAlicesRecipe();
+        mvc.perform(get("/api/shared-recipes/{id}", sharedId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(second));
+
+        // Withdrawn, or unknown: the same 404.
+        call(a, "unpublish_recipe", "{\"recipeId\": \"%s\"}".formatted(a.recipeId()));
+        for (String id : List.of(sharedId, second, "0199a1b2-0000-7000-8000-000000000000")) {
+            mvc.perform(get("/api/shared-recipes/{id}", id))
+                    .andExpect(status().isNotFound())
+                    .andExpect(content -> assertThat(content.getResponse().getContentAsString())
+                            .doesNotContain("Chicken"));
+        }
+        // An id of another kind (a household recipe) is not a shared recipe either.
+        mvc.perform(get("/api/shared-recipes/{id}", a.recipeId())).andExpect(status().isNotFound());
+        // Only this one route is public: the rest of the site API still needs a session.
+        mvc.perform(get("/api/shared-recipes")).andExpect(status().isUnauthorized());
     }
 }

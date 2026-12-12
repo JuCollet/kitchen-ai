@@ -13,7 +13,20 @@ public interface SharedRecipeRepository extends Repository<SharedRecipe, UUID> {
 
     SharedRecipe save(SharedRecipe sharedRecipe);
 
-    Optional<SharedRecipe> findByIdAndWithdrawnAtIsNull(UUID id);
+    /**
+     * The live publication an id leads to: that one if still live, or else the live publication of
+     * the same recipe of the same household (published again after an edit), so that links sent
+     * to friends keep working. Same rule as SharedRecipeQuery.
+     */
+    @Query("""
+            select s from SharedRecipe s
+            where s.withdrawnAt is null
+              and (s.id = :id
+                   or exists (select o.id from SharedRecipe o
+                              where o.id = :id
+                                and o.sourceRecipeId = s.sourceRecipeId
+                                and o.originHouseholdId = s.originHouseholdId))""")
+    Optional<SharedRecipe> findLiveFor(UUID id);
 
     List<SharedRecipe> findAllByWithdrawnAtIsNullOrderByPublishedAtDesc();
 
