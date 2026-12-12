@@ -219,8 +219,7 @@
     },
     "justAi": {
       "title": "Why not just use your AI?",
-      "text": "Your AI can cook, but it doesn't tidy up. The recipe it gave you three weeks ago is somewhere deep in an old conversation, like one more tab. And the day you switch AI, all those conversations stay behind.",
-      "answer": "Kitchen gives it what it's missing: a reliable memory, and tools made for cooking. Your recipes' versions, your ratings, your menus, a shared shopping list, a PDF to print: everything is in its place, and your AI finds it again in every conversation."
+      "text": "A recipe from your AI ends up deep in an old conversation, and you lose it when you switch AI. Kitchen gives it a reliable memory, and tools made for cooking: versions, menus, a shared shopping list."
     },
     "uses": {
       "title": "In practice, just ask",

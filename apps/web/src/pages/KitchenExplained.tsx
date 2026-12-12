@@ -8,6 +8,7 @@ import {
   Image,
   Link2,
   ListChecks,
+  MessageCircleQuestion,
   MessagesSquare,
   NotebookPen,
   Repeat,
@@ -162,10 +163,12 @@ export function KitchenExplained({ id }: { id: string }) {
 
         <Idea />
 
-        <section className="mt-4 rounded-3xl bg-white p-8 sm:p-10">
-          <h2 className="text-balance text-2xl sm:text-3xl">{t('about.justAi.title')}</h2>
-          <p className="mt-4 text-lg leading-relaxed">{t('about.justAi.text')}</p>
-          <p className="mt-4 text-lg font-semibold leading-relaxed">{t('about.justAi.answer')}</p>
+        <section className="mt-4 flex flex-col gap-3 rounded-2xl bg-white p-6">
+          <div className="flex items-center gap-3">
+            <IconBadge icon={MessageCircleQuestion} />
+            <h2 className="text-balance text-xl leading-snug">{t('about.justAi.title')}</h2>
+          </div>
+          <p className="text-base leading-relaxed">{t('about.justAi.text')}</p>
         </section>
 
         <Section title={t('about.uses.title')}>
