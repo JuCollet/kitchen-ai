@@ -61,6 +61,12 @@ body {
 
 .kc {
   box-sizing: border-box;
+  /*
+   * No grey tap highlight on phones: it is drawn where the finger was, and stays there for a
+   * moment after the buttons moved (the next step's text has another length), floating over the
+   * page. Buttons give their own feedback (:active).
+   */
+  -webkit-tap-highlight-color: transparent;
   background: var(--kc-cream);
   color: var(--kc-ink);
   font-family: Inter, system-ui, sans-serif;
@@ -128,6 +134,14 @@ body {
   padding: 18px 20px;
 }
 
+/*
+ * Swipe between steps: the page still scrolls vertically, but a horizontal swipe is left to the
+ * view instead of the browser (or the host app's back gesture).
+ */
+.kc-step {
+  touch-action: pan-y;
+}
+
 .kc-progress {
   display: flex;
   gap: 4px;
@@ -172,26 +186,49 @@ body {
   height: 16px;
 }
 
+/* The clock alone in its frame, centred; its buttons below the frame, centred too. */
 .kc-timer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin-top: 16px;
-  padding: 10px 12px;
-  border: 1px solid var(--kc-line-soft);
+}
+
+/* A retro kitchen timer: white digits on near-black. */
+.kc-clock-frame {
+  padding: 12px;
   border-radius: 11px;
+  background: var(--kc-ink);
+  color: #fff;
+  text-align: center;
+}
+
+/* Three buttons sharing the whole width equally. */
+.kc-timer-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.kc-timer-actions .kc-button {
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.kc-timer-actions svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
 }
 
 .kc-clock {
-  flex: 1;
   font-size: 34px;
+  letter-spacing: 0.04em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .kc-timer-up .kc-clock {
-  color: var(--kc-red);
-  font-size: 24px;
+  /* Past zero. Lighter than the logo's red: it must stay readable on the dark background. */
+  color: #ff6a63;
 }
 
 .kc-icon,
@@ -222,14 +259,17 @@ body {
   white-space: nowrap;
 }
 
-.kc-small {
-  padding: 0 14px;
-  font-size: 14px;
+/* Hover only with a mouse: on a touch screen it sticks to the last button tapped. */
+@media (hover: hover) {
+  .kc-icon:hover,
+  .kc-button:hover {
+    background: #f7f6f1;
+  }
 }
 
-.kc-icon:hover,
-.kc-button:hover {
-  background: #f7f6f1;
+.kc-icon:active,
+.kc-button:active {
+  background: #efeee7;
 }
 
 .kc-icon:focus-visible,
@@ -240,7 +280,8 @@ body {
   outline-offset: 2px;
 }
 
-.kc-icon:disabled {
+.kc-icon:disabled,
+.kc-button:disabled {
   opacity: 0.45;
   cursor: default;
 }
@@ -251,9 +292,16 @@ body {
   color: #fff;
 }
 
-.kc-play:hover {
+.kc-play:active {
   background: var(--kc-green-dark);
   border-color: var(--kc-green-dark);
+}
+
+@media (hover: hover) {
+  .kc-play:hover {
+    background: var(--kc-green-dark);
+    border-color: var(--kc-green-dark);
+  }
 }
 
 .kc-pause {
@@ -262,9 +310,16 @@ body {
   color: #fff;
 }
 
-.kc-pause:hover {
+.kc-pause:active {
   background: var(--kc-orange-dark);
   border-color: var(--kc-orange-dark);
+}
+
+@media (hover: hover) {
+  .kc-pause:hover {
+    background: var(--kc-orange-dark);
+    border-color: var(--kc-orange-dark);
+  }
 }
 
 .kc-primary {
@@ -274,9 +329,16 @@ body {
   font-weight: 600;
 }
 
-.kc-primary:hover {
+.kc-primary:active {
   background: var(--kc-red-dark);
   border-color: var(--kc-red-dark);
+}
+
+@media (hover: hover) {
+  .kc-primary:hover {
+    background: var(--kc-red-dark);
+    border-color: var(--kc-red-dark);
+  }
 }
 
 .kc-nav {

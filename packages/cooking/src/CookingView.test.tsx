@@ -83,6 +83,38 @@ describe('CookingView', () => {
     vi.useRealTimers()
   })
 
+  it('keeps counting past zero (+00:42), in red, to show how long ago the time was up', () => {
+    vi.useFakeTimers()
+    let now = 0
+    renderView(() => now)
+    fireEvent.click(screen.getByRole('button', { name: /Suivante/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lancer le minuteur' }))
+    act(() => {
+      now = 20 * 60_000 + 42_000
+      vi.advanceTimersByTime(500)
+    })
+    expect(screen.getByRole('timer')).toHaveTextContent('+00:42')
+    expect(screen.getByRole('timer')).toHaveAccessibleName('Temps écoulé +00:42')
+    expect(screen.getByRole('timer').closest('.kc-timer')).toHaveClass('kc-timer-up')
+    vi.useRealTimers()
+  })
+
+  it('changes step with a horizontal swipe, not with a vertical scroll', () => {
+    renderView(() => 0)
+    const card = screen.getByText('Étape 1 sur 3').closest('section')!
+    const swipe = (fromX: number, toX: number, toY = 100) => {
+      fireEvent.touchStart(card, { touches: [{ clientX: fromX, clientY: 100 }] })
+      fireEvent.touchEnd(card, { changedTouches: [{ clientX: toX, clientY: toY }] })
+    }
+
+    swipe(300, 100)
+    expect(screen.getByText('Étape 2 sur 3')).toBeInTheDocument()
+    swipe(100, 300)
+    expect(screen.getByText('Étape 1 sur 3')).toBeInTheDocument()
+    swipe(300, 230, 300)
+    expect(screen.getByText('Étape 1 sur 3')).toBeInTheDocument()
+  })
+
   it('ends with an offer to rate the recipe', () => {
     const onRate = renderView(() => 0)
     fireEvent.click(screen.getByRole('button', { name: /Suivante/ }))

@@ -17,6 +17,15 @@ export function remaining(timer: Timer, now: number): number {
   return Math.max(0, Math.ceil((timer.endsAt - now) / 1000))
 }
 
+/**
+ * Seconds since a running timer reached zero: it keeps counting past the end, so a cook who
+ * missed the beep sees how long ago it rang. Zero while time is left or when paused.
+ */
+export function overtime(timer: Timer, now: number): number {
+  if (timer.endsAt == null || now < timer.endsAt) return 0
+  return Math.floor((now - timer.endsAt) / 1000)
+}
+
 export function isRunning(timer: Timer, now: number): boolean {
   return timer.endsAt != null && remaining(timer, now) > 0
 }
@@ -35,6 +44,11 @@ export function addMinute(timer: Timer, now: number): Timer {
   // A timer that already rang starts again from one minute.
   const base = Math.max(timer.endsAt, now)
   return { remainingSec: 0, endsAt: base + 60_000 }
+}
+
+/** Once the time is up, the time since it rang: "00:00" at the very end, then "+00:01". */
+export function overdueClock(seconds: number): string {
+  return seconds > 0 ? `+${clock(seconds)}` : clock(0)
 }
 
 /** "20:00", "1:05:00" past an hour. */
