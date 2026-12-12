@@ -137,7 +137,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "getKitchenTitle": "Keep this recipe with Kitchen",
-    "getKitchenIntro": "Kitchen is your household's recipe book, right in your favourite AI assistant (Claude, ChatGPT…): recipes, menus and shopping lists. Create your account, connect your AI, then come back here to add this recipe.",
+    "getKitchenIntro": "Kitchen is your household's recipe book, right in your favourite AI assistant (Claude, ChatGPT, Muse…): recipes, menus and shopping lists. Create your account, connect your AI, then come back here to add this recipe.",
     "getKitchen": "Add Kitchen to my AI"
   }
 }
