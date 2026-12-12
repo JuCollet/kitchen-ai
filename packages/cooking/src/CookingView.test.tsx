@@ -99,6 +99,28 @@ describe('CookingView', () => {
     vi.useRealTimers()
   })
 
+  it('offers a red Stop past zero, which resets the timer', () => {
+    vi.useFakeTimers()
+    let now = 0
+    renderView(() => now)
+    fireEvent.click(screen.getByRole('button', { name: /Suivante/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lancer le minuteur' }))
+    act(() => {
+      now = 20 * 60_000 + 5_000
+      vi.advanceTimersByTime(500)
+    })
+    expect(screen.queryByRole('button', { name: 'Lancer le minuteur' })).toBeNull()
+    const stop = screen.getByRole('button', { name: 'Arrêter le minuteur' })
+    expect(stop).toHaveClass('kc-stop')
+    expect(stop).toHaveTextContent('Arrêter')
+
+    fireEvent.click(stop)
+    expect(screen.getByRole('timer')).toHaveTextContent('20:00')
+    expect(screen.getByRole('timer').closest('.kc-timer')).not.toHaveClass('kc-timer-up')
+    expect(screen.getByRole('button', { name: 'Lancer le minuteur' })).toBeEnabled()
+    vi.useRealTimers()
+  })
+
   it('changes step with a horizontal swipe, not with a vertical scroll', () => {
     renderView(() => 0)
     const card = screen.getByText('Étape 1 sur 3').closest('section')!

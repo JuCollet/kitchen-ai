@@ -9,10 +9,12 @@ import {
   PauseIcon,
   PlayIcon,
   ResetIcon,
+  StopIcon,
   TimerIcon,
 } from './icons'
 import type { Messages } from './messages'
 import { amount, stepSettings, type CookingRecipe } from './recipe'
+import { ring, unlockSound } from './sound'
 import {
   addMinute,
   clock,
@@ -77,7 +79,7 @@ export function CookingView({
     timers.forEach((timer, i) => {
       if (timer.endsAt != null && remaining(timer, clockNow) === 0 && !rung.has(i)) {
         setRung((before) => new Set(before).add(i))
-        beep()
+        ring()
       }
     })
   }, [timers, clockNow, rung])
@@ -239,16 +241,31 @@ export function CookingView({
                     </span>
                   </div>
                   <div className="kc-timer-actions">
-                    <button
-                      type="button"
-                      className={running ? 'kc-button kc-pause' : 'kc-button kc-play'}
-                      onClick={() => update(index, running ? pause : start)}
-                      disabled={!running && left === 0}
-                      aria-label={running ? t.pause : t.start}
-                    >
-                      {running ? <PauseIcon /> : <PlayIcon />}
-                      {running ? t.pauseLabel : t.startLabel}
-                    </button>
+                    {timeUp ? (
+                      <button
+                        type="button"
+                        className="kc-button kc-stop"
+                        onClick={() => update(index, () => newTimer(step.durationMin ?? 0))}
+                        aria-label={t.stop}
+                      >
+                        <StopIcon />
+                        {t.stopLabel}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className={running ? 'kc-button kc-pause' : 'kc-button kc-play'}
+                        onClick={() => {
+                          if (!running) unlockSound()
+                          update(index, running ? pause : start)
+                        }}
+                        disabled={!running && left === 0}
+                        aria-label={running ? t.pause : t.start}
+                      >
+                        {running ? <PauseIcon /> : <PlayIcon />}
+                        {running ? t.pauseLabel : t.startLabel}
+                      </button>
+                    )}
                     <button
                       type="button"
                       className="kc-button"
@@ -261,7 +278,10 @@ export function CookingView({
                     <button
                       type="button"
                       className="kc-button"
-                      onClick={() => update(index, addMinute)}
+                      onClick={() => {
+                        unlockSound()
+                        update(index, addMinute)
+                      }}
                     >
                       {t.plusMinute}
                     </button>
@@ -346,23 +366,3 @@ export function CookingView({
 
 /** Horizontal distance a finger must travel for a swipe to change step. */
 const SWIPE_MIN_PX = 50
-
-/** A short double beep. Silent when the browser does not allow sound in the frame. */
-function beep() {
-  try {
-    const audio = new AudioContext()
-    for (const offset of [0, 0.35]) {
-      const tone = audio.createOscillator()
-      const gain = audio.createGain()
-      tone.frequency.value = 880
-      gain.gain.setValueAtTime(0.25, audio.currentTime + offset)
-      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + offset + 0.3)
-      tone.connect(gain).connect(audio.destination)
-      tone.start(audio.currentTime + offset)
-      tone.stop(audio.currentTime + offset + 0.3)
-    }
-    setTimeout(() => void audio.close(), 1000)
-  } catch {
-    // No Web Audio (tests, restrictive host): the screen still shows that the time is up.
-  }
-}

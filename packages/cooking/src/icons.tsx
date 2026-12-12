@@ -22,6 +22,7 @@ function Icon({ path }: IconProps) {
 
 export const PlayIcon = () => <Icon path="M7 4v16l13-8z" />
 export const PauseIcon = () => <Icon path="M6 5h4v14H6zM14 5h4v14h-4z" />
+export const StopIcon = () => <Icon path="M6 6h12v12H6z" />
 export const ResetIcon = () => (
   <Icon path="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4" />
 )
