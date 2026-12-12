@@ -27,6 +27,7 @@ import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -136,10 +137,18 @@ public class MenuPdfService {
                 recipe.source());
     }
 
+    /** A spec sheet mode code as people read it: air_fry becomes "Air Fry" (as in the cooking view). */
+    static String modeName(String code) {
+        return Arrays.stream(code.split("_"))
+                .filter(word -> !word.isEmpty())
+                .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
+                .collect(Collectors.joining(" "));
+    }
+
     private StepLine step(RecipeStep step) {
         List<String> settings = new ArrayList<>();
         if (step.applianceMode() != null) {
-            settings.add(step.applianceMode());
+            settings.add(modeName(step.applianceMode()));
         }
         if (step.temperature() != null) {
             settings.add(step.temperature() + " °C");

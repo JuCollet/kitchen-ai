@@ -17,7 +17,7 @@ public final class McpApps {
     /** MIME type hosts look for to recognise an MCP App. */
     public static final String MIME_TYPE = "text/html;profile=mcp-app";
 
-    /** Where the Maven build copies the widgets built by Vite (packages/shopping-list). */
+    /** Where the Maven build copies the widgets built by Vite (packages/shopping-list, packages/cooking). */
     private static final String CLASSPATH_DIR = "mcp/ui/";
 
     private McpApps() {}

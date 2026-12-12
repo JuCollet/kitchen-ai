@@ -1,0 +1,377 @@
+/*
+ * Cooking mode, in Kitchen's own look (the site's cream, ink and red), whatever the host's theme:
+ * it is read from a distance in a kitchen, so it keeps one high-contrast palette. Class names are
+ * prefixed (kc-).
+ */
+/* Inter, latin subset, woff2 only: the widget inlines it, so every byte counts. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+  --kc-cream: #f2f1ea;
+  --kc-ink: #1a1a1a;
+  --kc-muted: #5c5a52;
+  --kc-line: #dcd9cc;
+  --kc-line-soft: #ebe8dd;
+  --kc-button-line: #cfccbf;
+  --kc-red: #e31913;
+  --kc-red-dark: #c8150f;
+  --kc-red-soft: #fcebeb;
+  --kc-red-ink: #791f1f;
+  --kc-green: #5f9e74;
+  --kc-green-dark: #528a65;
+  --kc-orange: #dc9254;
+  --kc-orange-dark: #c98144;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+}
+
+.kc {
+  box-sizing: border-box;
+  background: var(--kc-cream);
+  color: var(--kc-ink);
+  font-family: Inter, system-ui, sans-serif;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 100%;
+}
+
+.kc *,
+.kc *::before,
+.kc *::after {
+  box-sizing: border-box;
+}
+
+.kc-status {
+  margin: 0;
+  color: var(--kc-muted);
+}
+
+.kc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kc-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kc-meta,
+.kc-label {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--kc-muted);
+}
+
+.kc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .kc {
+    padding: 14px;
+  }
+  .kc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kc-clock {
+    font-size: 30px;
+  }
+}
+
+.kc-card {
+  background: #fff;
+  border: 1px solid var(--kc-line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.kc-progress {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0 18px;
+}
+
+.kc-segment {
+  flex: 1;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #e8e6dc;
+  cursor: pointer;
+}
+
+.kc-segment-on {
+  background: var(--kc-red);
+}
+
+.kc-text {
+  margin: 0 0 14px;
+  font-size: 22px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.kc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--kc-red-soft);
+  color: var(--kc-red-ink);
+  font-size: 13px;
+}
+
+.kc-chip svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kc-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--kc-line-soft);
+  border-radius: 11px;
+}
+
+.kc-clock {
+  flex: 1;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-timer-up .kc-clock {
+  color: var(--kc-red);
+  font-size: 24px;
+}
+
+.kc-icon,
+.kc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 1px solid var(--kc-button-line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--kc-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.kc-icon {
+  width: 44px;
+  flex: none;
+  padding: 0;
+}
+
+.kc-button {
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.kc-small {
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.kc-icon:hover,
+.kc-button:hover {
+  background: #f7f6f1;
+}
+
+.kc-icon:focus-visible,
+.kc-button:focus-visible,
+.kc-segment:focus-visible,
+.kc-pill:focus-visible {
+  outline: 2px solid var(--kc-red);
+  outline-offset: 2px;
+}
+
+.kc-icon:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.kc-play {
+  background: var(--kc-green);
+  border-color: var(--kc-green);
+  color: #fff;
+}
+
+.kc-play:hover {
+  background: var(--kc-green-dark);
+  border-color: var(--kc-green-dark);
+}
+
+.kc-pause {
+  background: var(--kc-orange);
+  border-color: var(--kc-orange);
+  color: #fff;
+}
+
+.kc-pause:hover {
+  background: var(--kc-orange-dark);
+  border-color: var(--kc-orange-dark);
+}
+
+.kc-primary {
+  background: var(--kc-red);
+  border-color: var(--kc-red);
+  color: #fff;
+  font-weight: 600;
+}
+
+.kc-primary:hover {
+  background: var(--kc-red-dark);
+  border-color: var(--kc-red-dark);
+}
+
+.kc-nav {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.kc-nav .kc-button {
+  height: 48px;
+}
+
+.kc-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.kc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--kc-line);
+  border-radius: 999px;
+  background: var(--kc-cream);
+  color: var(--kc-ink);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.kc-pill svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kc-pill-up {
+  border-color: var(--kc-red);
+  color: var(--kc-red);
+}
+
+.kc-subtitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.kc-finished-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.kc-ingredients ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.kc-ingredient {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--kc-line-soft);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.kc-ingredients li:last-child .kc-ingredient {
+  border-bottom: 0;
+}
+
+.kc-ingredient input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--kc-red);
+}
+
+.kc-ingredient strong {
+  font-weight: 600;
+}
+
+.kc-ingredient-done {
+  color: var(--kc-muted);
+  text-decoration: line-through;
+}
+
+.kc-note {
+  color: var(--kc-muted);
+}
