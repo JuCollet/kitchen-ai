@@ -137,7 +137,7 @@
     "copy": "Copier",
     "copied": "Copié",
     "getKitchenTitle": "Gardez cette recette avec Kitchen",
-    "getKitchenIntro": "Kitchen est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
+    "getKitchenIntro": "Kitchen est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT, Muse…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
     "getKitchen": "Ajouter Kitchen à mon IA"
   }
 }

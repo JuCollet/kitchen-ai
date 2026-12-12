@@ -9,7 +9,7 @@ import { usePasskeySignIn } from '@/lib/usePasskeySignIn'
  * The landing page: the logo, what Kitchen does, one way in. "Get started" goes straight to
  * Google sign-in (which also creates the account). Passkey sign-in sits at the bottom of the page,
  * only in a browser where a passkey was already added or used (see passkeyUsedOnThisDevice). The
- * "works with" label is translated text; the icons next to it are an image (Claude, ChatGPT).
+ * "works with" label is translated text; the icons next to it are an image (Claude, ChatGPT, Muse).
  */
 export function HomePage() {
   const { t } = useTranslation()
@@ -34,7 +34,7 @@ export function HomePage() {
         </a>
         <div className="mt-8 flex items-center gap-3 font-ui text-xs font-semibold">
           <span>{t('home.worksWith')}</span>
-          <img src={worksWithIcons} alt="Claude, ChatGPT" width={55} height={23} />
+          <img src={worksWithIcons} alt="Claude, ChatGPT, Muse" width={92} height={23} />
         </div>
       </div>
       {offerPasskey && (
