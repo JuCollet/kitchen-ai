@@ -78,13 +78,36 @@
   "connect": {
     "title": "Connect your AI",
     "intro": "Add Kitchen as a connector in your AI assistant. It will then ask you to sign in to Kitchen and to allow access to your household.",
-    "claude": "Add to Claude",
-    "claudeHint": "Claude opens the form already filled in: click Add, then sign in to Kitchen.",
-    "chatgpt": "Add to ChatGPT",
-    "chatgptHint": "The address is copied. On the Plugins page, click +, then “Add custom MCP server”, and paste the address. Only for ChatGPT Business, Enterprise and Edu accounts, on the web.",
-    "muse": "Copy the instruction for Muse",
-    "museHint": "Paste it into a conversation with Muse. When Muse opens Kitchen's page, sign in and accept.",
-    "museInstruction": "Create a custom connector for the remote MCP server {{url}} (Streamable HTTP, OAuth) and save it as a skill.",
-    "copyUrl": "Copy MCP URL"
+    "claude": {
+      "button": "Add to Claude",
+      "title": "Add Kitchen to Claude",
+      "open": "Open Claude",
+      "step1": "Click “Open Claude” below: Claude opens its add connector window, already filled in with the name Kitchen and its address.",
+      "step2": "Check the name and address, then click “Add”.",
+      "step3": "Claude opens Kitchen's page: sign in if needed, then click “Allow”.",
+      "step4": "You're all set. In a conversation, ask for example “What's for dinner tonight?”."
+    },
+    "chatgpt": {
+      "button": "Add to ChatGPT",
+      "title": "Add Kitchen to ChatGPT",
+      "note": "Only for ChatGPT Business, Enterprise and Edu accounts, on chatgpt.com.",
+      "copyAndOpen": "Copy the address and open ChatGPT",
+      "step1": "Click “Copy the address and open ChatGPT” below: Kitchen's address is copied and ChatGPT's Plugins page opens.",
+      "step2": "On that page, click +, then “Add custom MCP server”.",
+      "step3": "Paste the address, then confirm.",
+      "step4": "ChatGPT opens Kitchen's page: sign in if needed, then click “Allow”."
+    },
+    "muse": {
+      "button": "Add to Muse",
+      "title": "Add Kitchen to Muse",
+      "copy": "Copy the instruction",
+      "instruction": "Create a custom connector for the remote MCP server {{url}} (Streamable HTTP, OAuth) and save it as a skill.",
+      "step1": "Click “Copy the instruction” below: it contains Kitchen's address.",
+      "step2": "Open a conversation with Muse, paste the instruction and send it.",
+      "step3": "Muse opens Kitchen's page: sign in if needed, then click “Allow”.",
+      "step4": "You're all set. Ask Muse for example “What's for dinner tonight?”."
+    },
+    "copyUrl": "Copy MCP URL",
+    "close": "Close"
   }
 }
