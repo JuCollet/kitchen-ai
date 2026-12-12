@@ -169,6 +169,7 @@ export function KitchenExplained({ id }: { id: string }) {
             <h2 className="text-balance text-xl leading-snug">{t('about.justAi.title')}</h2>
           </div>
           <p className="text-base leading-relaxed">{t('about.justAi.text')}</p>
+          <p className="text-base leading-relaxed">{t('about.justAi.answer')}</p>
         </section>
 
         <Section title={t('about.uses.title')}>

@@ -219,7 +219,8 @@
     },
     "justAi": {
       "title": "Et pourquoi pas juste votre IA ?",
-      "text": "Une recette donnée par votre IA finit au fond d'une vieille conversation, et vous la perdez en changeant d'IA. Kitchen lui donne une mémoire fiable, et des outils faits pour la cuisine : versions, menus, liste de courses partagée."
+      "text": "Votre IA sait cuisiner, mais elle ne range rien : la recette qu'elle vous a donnée il y a trois semaines est perdue au fond d'une vieille conversation, comme un onglet de plus. Et si vous changez d'IA, toutes ces conversations restent derrière vous.",
+      "answer": "Kitchen lui apporte ce qui lui manque : une mémoire fiable, et des outils faits pour la cuisine. Versions de vos recettes, menus, liste de courses partagée, PDF à imprimer : tout est rangé, et votre IA le retrouve à chaque conversation."
     },
     "uses": {
       "title": "Concrètement, il suffit de demander",
