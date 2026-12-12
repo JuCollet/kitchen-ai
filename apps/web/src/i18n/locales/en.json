@@ -195,10 +195,11 @@
     },
     "problem": {
       "title": "Your recipes are everywhere",
-      "text": "Hardly anyone has a single cookbook anymore: links saved in the browser, tabs left open for weeks, grandma's recipe card in a drawer, a page torn out of a magazine… And the day you look for one, you can't remember where it is.",
+      "text": "Hardly anyone has a single cookbook anymore: links saved in the browser, tabs left open for weeks, grandma's recipe card in a drawer, a page torn out of a magazine, a recipe lost in an old chat with your AI… And the day you look for one, you can't remember where it is.",
       "links": "Links and tabs",
       "cards": "Grandma's recipe card",
-      "clippings": "Magazine pages"
+      "clippings": "Magazine pages",
+      "conversations": "An old conversation"
     },
     "idea": {
       "title": "A memory for your AI",
@@ -215,6 +216,11 @@
         "updates": "Your AI gets better? Kitchen benefits straight away.",
         "learn": "Nothing to learn: you talk as you always do."
       }
+    },
+    "justAi": {
+      "title": "Why not just use your AI?",
+      "text": "Your AI can cook, but it doesn't tidy up: the recipe it gave you three weeks ago is lost deep in an old conversation, like one more tab. And if you switch AI, all those conversations stay behind.",
+      "answer": "Kitchen gives it what it's missing: a reliable memory, and tools made for cooking. Recipe versions, menus, a shared shopping list, a PDF to print: everything is in its place, and your AI finds it again in every conversation."
     },
     "uses": {
       "title": "In practice, just ask",

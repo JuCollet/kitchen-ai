@@ -195,10 +195,11 @@
     },
     "problem": {
       "title": "Je recepten liggen overal",
-      "text": "Bijna niemand heeft nog één kookboek: links bewaard in de browser, tabbladen die al weken openstaan, oma's receptenkaartje in een lade, een pagina uitgeknipt uit een tijdschrift… En op de dag dat je er een zoekt, weet je niet meer waar het ligt.",
+      "text": "Bijna niemand heeft nog één kookboek: links bewaard in de browser, tabbladen die al weken openstaan, oma's receptenkaartje in een lade, een pagina uitgeknipt uit een tijdschrift, een recept verloren in een oud gesprek met je AI… En op de dag dat je er een zoekt, weet je niet meer waar het ligt.",
       "links": "Links en tabbladen",
       "cards": "Oma's receptenkaartje",
-      "clippings": "Tijdschriftpagina's"
+      "clippings": "Tijdschriftpagina's",
+      "conversations": "Een oud gesprek"
     },
     "idea": {
       "title": "Een geheugen voor je AI",
@@ -215,6 +216,11 @@
         "updates": "Wordt je AI beter? Kitchen profiteert er meteen van.",
         "learn": "Niets te leren: je praat zoals altijd."
       }
+    },
+    "justAi": {
+      "title": "En waarom niet gewoon je AI?",
+      "text": "Je AI kan koken, maar hij ruimt niets op: het recept dat hij je drie weken geleden gaf, zit verloren diep in een oud gesprek, zoals een tabblad te veel. En als je van AI wisselt, blijven al die gesprekken achter.",
+      "answer": "Kitchen geeft hem wat hij mist: een betrouwbaar geheugen, en hulpmiddelen gemaakt om te koken. Versies van je recepten, menu's, een gedeelde boodschappenlijst, een pdf om af te drukken: alles staat netjes klaar, en je AI vindt het bij elk gesprek terug."
     },
     "uses": {
       "title": "Concreet: je hoeft het maar te vragen",

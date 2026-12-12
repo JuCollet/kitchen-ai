@@ -39,6 +39,9 @@ describe('AppRoutes', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Une mémoire pour votre IA' })).toBeInTheDocument()
     expect(
+      screen.getByRole('heading', { name: 'Et pourquoi pas juste votre IA\u00a0?' }),
+    ).toBeInTheDocument()
+    expect(
       screen.getByRole('heading', { name: 'Composer les menus de la semaine' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('group', { name: '1 sur 7' })).toHaveTextContent(

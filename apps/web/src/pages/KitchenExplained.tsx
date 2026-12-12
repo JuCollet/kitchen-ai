@@ -8,6 +8,8 @@ import {
   Image,
   Link2,
   ListChecks,
+  MessageCircleQuestion,
+  MessagesSquare,
   NotebookPen,
   Repeat,
   Scissors,
@@ -26,6 +28,7 @@ const SCATTERED: { key: string; icon: LucideIcon }[] = [
   { key: 'links', icon: Bookmark },
   { key: 'cards', icon: NotebookPen },
   { key: 'clippings', icon: Scissors },
+  { key: 'conversations', icon: MessagesSquare },
 ]
 
 /**
@@ -126,8 +129,8 @@ function Idea() {
 /**
  * What Kitchen is, below the home page's first screen, for people who are not at ease with
  * technology. The idea shown first (conversations), then plain words: Kitchen as a memory for
- * one's AI, with no limits of its own, concrete examples of what to say to it, and the same way
- * in as the top of the page.
+ * one's AI, with no limits of its own and more than the AI alone, concrete examples of what to
+ * say to it, and the same way in as the top of the page.
  */
 export function KitchenExplained({ id }: { id: string }) {
   const { t } = useTranslation()
@@ -159,6 +162,15 @@ export function KitchenExplained({ id }: { id: string }) {
         </Section>
 
         <Idea />
+
+        <section className="mt-4 flex flex-col gap-3 rounded-2xl bg-white p-6">
+          <div className="flex items-center gap-3">
+            <IconBadge icon={MessageCircleQuestion} />
+            <h2 className="text-balance text-xl leading-snug">{t('about.justAi.title')}</h2>
+          </div>
+          <p className="text-base leading-relaxed">{t('about.justAi.text')}</p>
+          <p className="text-base leading-relaxed">{t('about.justAi.answer')}</p>
+        </section>
 
         <Section title={t('about.uses.title')}>
           <p>{t('about.uses.intro')}</p>
