@@ -1,7 +1,6 @@
-import { Sparkles } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatGptIcon, ClaudeIcon } from '@/components/AiIcons'
+import { ChatGptIcon, ClaudeIcon, MuseIcon } from '@/components/AiIcons'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -88,7 +87,7 @@ export function ConnectAiCard() {
           <ConnectDialog
             trigger={
               <Button variant="muse" size="sm">
-                <Sparkles className="size-4" aria-hidden="true" />
+                <MuseIcon className="size-4" />
                 {t('connect.muse.button')}
               </Button>
             }
@@ -100,7 +99,7 @@ export function ConnectAiCard() {
               size="sm"
               onClick={() => copy(t('connect.muse.instruction', { url }), 'muse')}
             >
-              <Sparkles className="size-4" aria-hidden="true" />
+              <MuseIcon className="size-4" />
               {copied === 'muse' ? t('account.copied') : t('connect.muse.copy')}
             </Button>
           </ConnectDialog>
