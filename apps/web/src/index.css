@@ -91,6 +91,12 @@
 }
 
 @layer base {
+  /* In-page links (the home page's "scroll to learn more") glide, unless motion is reduced. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   * {
     @apply border-border outline-ring/50;
   }

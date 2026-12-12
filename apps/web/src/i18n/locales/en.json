@@ -1,7 +1,8 @@
 {
   "common": {
     "loading": "Loading…",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "language": "Language"
   },
   "validation": {
     "required": "Required",
@@ -11,7 +12,7 @@
     "tagline": "Your recipes, your menus and your shopping list, shared with the people you love, right from your favourite AI assistant.",
     "start": "Get started",
     "worksWith": "Works with",
-    "learnMore": "Learn more"
+    "scrollMore": "Scroll to learn more"
   },
   "signIn": {
     "title": "Sign in",
@@ -88,27 +89,74 @@
     "copyUrl": "Copy MCP URL"
   },
   "about": {
-    "back": "Back",
     "title": "Your recipe notebook, filled in by your AI",
-    "lead": "Kitchen brings all your recipes together in one place, without retyping anything: the AI assistant you already use does it for you.",
-    "free": "Free",
+    "lead": "Kitchen brings all your recipes together in one place, without retyping anything: your AI assistant does it for you.",
     "demo": {
-      "label": "Example of a conversation with your AI",
-      "you": "Keep grandma's apple pie in Kitchen.",
-      "photo": "Photo of the card",
-      "ai": "Done! \"Grandma's apple pie\" is now in your recipe notebook."
+      "label": "Examples of conversations with your AI",
+      "previous": "Previous example",
+      "next": "Next example",
+      "goTo": "Example {{number}}",
+      "slide": "{{number}} of {{total}}",
+      "slides": {
+        "photo": {
+          "you": "Keep grandma's apple pie in Kitchen.",
+          "attachment": "Photo of the card",
+          "ai": "Done! \"Grandma's apple pie\" is now in your recipe notebook."
+        },
+        "fridge": {
+          "you": "I've got courgettes, feta and eggs left. What should I make tonight?",
+          "ai": "There's the courgette frittata from your notebook, which you rated 5 stars. Or shall I suggest a new idea for a savoury tart?"
+        },
+        "appliance": {
+          "you": "Can I make this chicken in my air fryer?",
+          "ai": "Yes: 20 minutes at 180 °C, with your appliance's \"Air fry\" mode. Shall I save it as a new version?"
+        },
+        "menus": {
+          "you": "We're eating lighter this week. Can you suggest some menus?",
+          "ai": "Here are 5 light dinners, 3 of them from your notebook. Shall I make the shopping list?"
+        },
+        "pdf": {
+          "you": "Make this week's menu as a PDF, for the fridge.",
+          "ai": "Here it is, ready to print, with the shopping list.",
+          "attachment": "weekly-menu.pdf"
+        },
+        "shopping": {
+          "you": "Add milk to the list.",
+          "ai": "Added. The whole family can already see it:",
+          "items": {
+            "courgettes": "Courgettes",
+            "feta": "Feta",
+            "milk": "Milk"
+          }
+        },
+        "share": {
+          "you": "Publish my chocolate mousse, signed \"the Martins\".",
+          "ai": "Published! Your friends will find it by asking their AI for the Martins' recipes."
+        }
+      }
     },
     "problem": {
       "title": "Your recipes are everywhere",
-      "text": "Hardly anyone has a single cookbook anymore: links saved in the browser, tabs left open for weeks, grandma's recipe card in a drawer, a page torn out of a magazine… Recipe apps promise to sort it all out, but you have to retype everything, and then you're tied to their price and to what they can do.",
+      "text": "Hardly anyone has a single cookbook anymore: links saved in the browser, tabs left open for weeks, grandma's recipe card in a drawer, a page torn out of a magazine… And the day you look for one, you can't remember where it is.",
       "links": "Links and tabs",
       "cards": "Grandma's recipe card",
       "clippings": "Magazine pages"
     },
     "idea": {
-      "title": "Kitchen is your recipe notebook",
-      "text": "No app to download, no extra website to bookmark. Kitchen keeps your recipes and menus, and you fill it in simply by talking to your AI assistant: Claude, ChatGPT or Gemini. You ask, it does the rest, and nothing gets lost anymore.",
-      "site": "This website is only for creating your account and your household: after that, everything happens in your AI."
+      "title": "A memory for your AI",
+      "text": "Kitchen is not one more app. It's a memory for the AI you already use: it keeps your recipes and menus there, then does with them whatever it can do.",
+      "app": {
+        "title": "A recipe app",
+        "features": "It only does what was planned.",
+        "updates": "A feature is missing? Wait for an update, or switch apps.",
+        "learn": "One more app to install and learn."
+      },
+      "kitchen": {
+        "title": "Kitchen with your AI",
+        "features": "You ask for whatever you want, in your own words.",
+        "updates": "Your AI gets better? Kitchen benefits straight away.",
+        "learn": "Nothing to learn: you talk as you always do."
+      }
     },
     "uses": {
       "title": "In practice, just ask",
@@ -116,24 +164,24 @@
       "import": {
         "title": "Keep a recipe you found online",
         "say": "Add this recipe to Kitchen:",
-        "attachment": "https://…/apple-pie",
+        "attachment": "https://…/lasagne",
         "text": "Your AI reads the page and files the recipe in your notebook."
       },
       "photo": {
-        "title": "Save grandma's recipe",
+        "title": "Save a paper recipe",
         "say": "Keep this recipe in Kitchen.",
-        "attachment": "Photo of the card",
-        "text": "Take a photo of the old card or the magazine page: your AI copies it out for you."
+        "attachment": "Photo of the page",
+        "text": "A magazine page, an old card: take a photo, and your AI copies it out for you."
       },
       "adapt": {
         "title": "Make it your own",
         "say": "Replace the leeks with mushrooms, and it's for 8 people.",
-        "text": "Your AI adapts the ingredients and the quantities. If you keep the change, it becomes a new version: the old one stays, and you can go back to it whenever you like."
+        "text": "Your AI adapts the ingredients and the quantities. If you keep the change, a new version is created, and the old one stays available."
       },
       "menus": {
         "title": "Plan the week's menus",
         "say": "Plan this week's menus: cheap, healthy, and quick on Tuesday.",
-        "text": "Your AI puts menus together to suit what you fancy and what you need (a tight budget, eating healthier, little time…), taking everyone's tastes and allergies into account."
+        "text": "Your AI puts menus together to suit what you fancy and what you need: a tight budget, eating healthier, little time…"
       },
       "shopping": {
         "title": "Do the shopping",
@@ -142,8 +190,15 @@
       },
       "share": {
         "title": "Share with your friends",
-        "say": "Share my apple pie recipe.",
+        "say": "Share my chocolate mousse recipe.",
         "text": "Your friends can then add it to their own household's Kitchen notebook."
+      },
+      "more": "And anything else that comes to mind:",
+      "examples": {
+        "strawberries": "A dessert with the strawberries from the garden?",
+        "translate": "Translate this recipe for my cousin in Italy.",
+        "wine": "Which wine goes with this dish?",
+        "glutenFree": "Make a gluten-free version for Saturday."
       }
     },
     "household": {
@@ -160,12 +215,11 @@
     },
     "steps": {
       "title": "Getting started",
-      "needs": "Kitchen is free. All you need is a Google account and an AI assistant: Claude, ChatGPT or Gemini.",
       "account": "Create your Kitchen account and your household, then invite your loved ones.",
       "connect": "Add Kitchen to your AI: we guide you step by step.*",
       "talk": "Talk to it about cooking. That's all!",
       "note": "* Adding Kitchen depends on the AI you use: with ChatGPT or Gemini, it may require a specific subscription."
     },
-    "closing": "It's not one more app. It's your own recipe notebook, filled in by your AI."
+    "closing": "All your recipes in one place. And never lost again."
   }
 }

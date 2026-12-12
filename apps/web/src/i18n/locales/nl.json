@@ -1,7 +1,8 @@
 {
   "common": {
     "loading": "Laden…",
-    "error": "Er ging iets mis. Probeer het opnieuw."
+    "error": "Er ging iets mis. Probeer het opnieuw.",
+    "language": "Taal"
   },
   "validation": {
     "required": "Verplicht",
@@ -11,7 +12,7 @@
     "tagline": "Je recepten, je menu's en je boodschappenlijst, gedeeld met je dierbaren, vanuit je favoriete AI-assistent.",
     "start": "Aan de slag",
     "worksWith": "Werkt met",
-    "learnMore": "Meer weten"
+    "scrollMore": "Scroll om meer te weten"
   },
   "signIn": {
     "title": "Aanmelden",
@@ -88,27 +89,74 @@
     "copyUrl": "MCP-URL kopiëren"
   },
   "about": {
-    "back": "Terug",
     "title": "Je receptenschrift, gevuld door je AI",
-    "lead": "Kitchen brengt al je recepten samen op één plek, zonder iets over te typen: de AI-assistent die je al gebruikt, doet dat voor je.",
-    "free": "Gratis",
+    "lead": "Kitchen brengt al je recepten samen op één plek, zonder iets over te typen: je AI-assistent doet dat voor je.",
     "demo": {
-      "label": "Voorbeeld van een gesprek met je AI",
-      "you": "Bewaar oma's appeltaart in Kitchen.",
-      "photo": "Foto van het kaartje",
-      "ai": "Klaar! \"Oma's appeltaart\" staat in je receptenschrift."
+      "label": "Voorbeelden van gesprekken met je AI",
+      "previous": "Vorig voorbeeld",
+      "next": "Volgend voorbeeld",
+      "goTo": "Voorbeeld {{number}}",
+      "slide": "{{number}} van {{total}}",
+      "slides": {
+        "photo": {
+          "you": "Bewaar oma's appeltaart in Kitchen.",
+          "attachment": "Foto van het kaartje",
+          "ai": "Klaar! \"Oma's appeltaart\" staat in je receptenschrift."
+        },
+        "fridge": {
+          "you": "Ik heb nog courgettes, feta en eieren. Wat maak ik vanavond?",
+          "ai": "Er is de courgettefrittata uit je schrift, die jullie 5 sterren gaven. Of zal ik een nieuw idee voor een hartige taart voorstellen?"
+        },
+        "appliance": {
+          "you": "Kan ik deze kip in mijn airfryer maken?",
+          "ai": "Ja: 20 minuten op 180 °C, met de stand \"Air fry\" van je toestel. Zal ik het bewaren als een nieuwe versie?"
+        },
+        "menus": {
+          "you": "Deze week eten we wat lichter. Stel je menu's voor?",
+          "ai": "Hier zijn 5 lichte avondmalen, waarvan 3 recepten uit je schrift. Zal ik de boodschappenlijst maken?"
+        },
+        "pdf": {
+          "you": "Maak het weekmenu als pdf, voor op de koelkast.",
+          "ai": "Hier is het, klaar om af te drukken, met de boodschappenlijst.",
+          "attachment": "weekmenu.pdf"
+        },
+        "shopping": {
+          "you": "Zet melk op de lijst.",
+          "ai": "Toegevoegd. Het hele gezin ziet het al:",
+          "items": {
+            "courgettes": "Courgettes",
+            "feta": "Feta",
+            "milk": "Melk"
+          }
+        },
+        "share": {
+          "you": "Publiceer mijn chocolademousse, ondertekend \"de Martins\".",
+          "ai": "Gepubliceerd! Je vrienden vinden het door hun AI te vragen naar de recepten van de Martins."
+        }
+      }
     },
     "problem": {
       "title": "Je recepten liggen overal",
-      "text": "Bijna niemand heeft nog één kookboek: links bewaard in de browser, tabbladen die al weken openstaan, oma's receptenkaartje in een lade, een pagina uitgeknipt uit een tijdschrift… Recepten-apps beloven alles te ordenen, maar je moet alles overtypen, en daarna zit je vast aan hun prijs en aan wat ze kunnen.",
+      "text": "Bijna niemand heeft nog één kookboek: links bewaard in de browser, tabbladen die al weken openstaan, oma's receptenkaartje in een lade, een pagina uitgeknipt uit een tijdschrift… En op de dag dat je er een zoekt, weet je niet meer waar het ligt.",
       "links": "Links en tabbladen",
       "cards": "Oma's receptenkaartje",
       "clippings": "Tijdschriftpagina's"
     },
     "idea": {
-      "title": "Kitchen is je receptenschrift",
-      "text": "Geen app om te downloaden, geen extra website voor je favorieten. Kitchen bewaart je recepten en menu's, en je vult het door gewoon met je AI-assistent te praten: Claude, ChatGPT of Gemini. Jij vraagt, hij doet de rest, en er gaat niets meer verloren.",
-      "site": "Deze website dient alleen om je account en je huishouden aan te maken: daarna gebeurt alles in je AI."
+      "title": "Een geheugen voor je AI",
+      "text": "Kitchen is niet zomaar een app. Het is een geheugen voor de AI die je al gebruikt: hij bewaart er je recepten en menu's in, en doet er daarna alles mee wat hij kan.",
+      "app": {
+        "title": "Een recepten-app",
+        "features": "Hij doet alleen wat voorzien is.",
+        "updates": "Mis je een functie? Dan wacht je op een update, of zoek je een andere app.",
+        "learn": "Alweer een app om te installeren en te leren gebruiken."
+      },
+      "kitchen": {
+        "title": "Kitchen met je AI",
+        "features": "Je vraagt wat je wilt, in je eigen woorden.",
+        "updates": "Wordt je AI beter? Kitchen profiteert er meteen van.",
+        "learn": "Niets te leren: je praat zoals altijd."
+      }
     },
     "uses": {
       "title": "Concreet: je hoeft het maar te vragen",
@@ -116,24 +164,24 @@
       "import": {
         "title": "Een recept van het internet bewaren",
         "say": "Voeg dit recept toe aan Kitchen:",
-        "attachment": "https://…/appeltaart",
+        "attachment": "https://…/lasagne",
         "text": "Je AI leest de pagina en zet het recept in je schrift."
       },
       "photo": {
-        "title": "Oma's recept redden",
+        "title": "Een papieren recept redden",
         "say": "Bewaar dit recept in Kitchen.",
-        "attachment": "Foto van het kaartje",
-        "text": "Neem een foto van het oude kaartje of de tijdschriftpagina: je AI typt het voor je over."
+        "attachment": "Foto van de pagina",
+        "text": "Een tijdschriftpagina, een oud kaartje: neem er een foto van, je AI typt het voor je over."
       },
       "adapt": {
         "title": "Het naar je smaak aanpassen",
         "say": "Vervang de prei door champignons, en het is voor 8 personen.",
-        "text": "Je AI past de ingrediënten en de hoeveelheden aan. Hou je de wijziging, dan wordt het een nieuwe versie: de oude blijft bestaan, je kunt er altijd naar terug."
+        "text": "Je AI past de ingrediënten en de hoeveelheden aan. Hou je de wijziging, dan komt er een nieuwe versie, en de oude blijft beschikbaar."
       },
       "menus": {
         "title": "De menu's voor de week samenstellen",
         "say": "Maak de menu's voor deze week: goedkoop, gezond, en snel op dinsdag.",
-        "text": "Je AI stelt menu's samen volgens je zin en je noden (klein budget, gezonder eten, weinig tijd…), rekening houdend met de smaak en de allergieën van iedereen."
+        "text": "Je AI stelt menu's samen volgens je zin en je noden: klein budget, gezonder eten, weinig tijd…"
       },
       "shopping": {
         "title": "Boodschappen doen",
@@ -142,8 +190,15 @@
       },
       "share": {
         "title": "Delen met je vrienden",
-        "say": "Deel mijn recept voor appeltaart.",
+        "say": "Deel mijn recept voor chocolademousse.",
         "text": "Je vrienden kunnen het daarna toevoegen aan het Kitchen-schrift van hun eigen huishouden."
+      },
+      "more": "En alles wat er in je opkomt:",
+      "examples": {
+        "strawberries": "Een dessert met de aardbeien uit de tuin?",
+        "translate": "Vertaal dit recept voor mijn nicht in Italië.",
+        "wine": "Welke wijn past bij dit gerecht?",
+        "glutenFree": "Maak er een glutenvrije versie van voor zaterdag."
       }
     },
     "household": {
@@ -160,12 +215,11 @@
     },
     "steps": {
       "title": "Aan de slag",
-      "needs": "Kitchen is gratis. Je hebt alleen een Google-account nodig en een AI-assistent: Claude, ChatGPT of Gemini.",
       "account": "Maak je Kitchen-account en je huishouden aan, en nodig je dierbaren uit.",
       "connect": "Voeg Kitchen toe aan je AI: we begeleiden je stap voor stap.*",
       "talk": "Praat met hem over koken. Meer is het niet!",
       "note": "* Het toevoegen van Kitchen hangt af van de AI die je gebruikt: bij ChatGPT of Gemini kan er een specifiek abonnement nodig zijn."
     },
-    "closing": "Het is niet zomaar een app. Het is je eigen receptenschrift, dat je AI voor je vult."
+    "closing": "Al je recepten op één plek. En nooit meer kwijt."
   }
 }
