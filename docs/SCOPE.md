@@ -8,7 +8,7 @@ Kitchen (kitchen.julco.dev) is a cooking assistant **with no chat interface of i
 
 - **the memory**: profiles, appliances, recipes, ratings, menus, shopping lists and pantry, stored precisely and permanently, shared within the household;
 - **the brain**: behaviour instructions and ready-to-use prompts for common actions;
-- **the AI is the interface**: it presents recipes and menus (text, interactive cards, artifacts…), except for objects shared and edited by several people (the shopping list) and for the printable PDF, which Kitchen provides.
+- **the AI is the interface**: it presents recipes and menus (text, interactive cards, artifacts…), except for objects shared and edited by several people (the shopping list), the cooking mode (a recipe step by step with timers, which must look the same in every AI) and the printable PDF, which Kitchen provides.
 
 ### Value proposition
 
@@ -23,7 +23,7 @@ Kitchen (kitchen.julco.dev) is a cooking assistant **with no chat interface of i
 - **Two goals, equally important**: learn a production-grade backend and infrastructure stack (Java, Spring, Postgres, OAuth, k3s, GitOps) **and** ship a product that is actually used.
 - **v1 audience**: Julien's household and friends. Sign-up is not restricted (decision of 16 November 2026, phase 3): anyone with a Google account can create a household, the service is simply not advertised. Joining an existing household always requires an invitation from one of its members.
 - **AI clients**: any MCP-compatible client, with Claude and ChatGPT tested first.
-- **Languages**: French, Dutch, English (site, instructions, PDF, widget). Recipes stay in the language they were written in.
+- **Languages**: French, Dutch, English (site, instructions, PDF, widget). Recipes stay in the language they were written in; appliance mode codes are shown in English words ("Air Fry").
 
 ## Households and people
 
@@ -62,6 +62,7 @@ Kitchen (kitchen.julco.dev) is a cooking assistant **with no chat interface of i
 
 ### Provided by Kitchen
 
+- **Cooking mode widget (MCP App)**: the recipe being cooked, one step at a time in large text, a timer on each step with a duration (it keeps running on the other steps), checkable ingredients scaled to the servings, the appliance mode and temperature (mode codes shown as words, "Air Fry"). Opened by `start_cooking`; nothing is saved. Without MCP Apps, the AI gives the recipe as a numbered list.
 - **Shopping list widget (MCP App)**: list grouped by aisle, checkable with one tap, **synchronised** between household members and between AIs. For clients without MCP Apps, the tool also returns a link to a **fallback web page** showing the same list.
 - **Menu PDF** to download, nicely laid out, printable in black and white: meal plan, shopping list by aisle with checkboxes, one sheet per recipe (ingredients, steps, appliance settings, times, estimated nutrition) with **benefit labels**. Generated in the language of the person who requests it, served through a signed, temporary link.
 - **Minimal website**: home page, "Connect your AI" guide per client, "My account" page (see your data, manage the household and invitations, export your data, delete your account).

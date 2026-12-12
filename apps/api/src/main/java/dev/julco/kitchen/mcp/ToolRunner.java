@@ -8,6 +8,7 @@ import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -45,13 +46,23 @@ public class ToolRunner {
      *     example "Appliance not found: use list_appliances to get the ids."
      */
     public CallToolResult run(String notFound, Function<CurrentMember, Object> body) {
+        return run(notFound, body, null);
+    }
+
+    /**
+     * Same, for a tool whose result is shown to the person by a widget (MCP App): the model gets
+     * {@code modelText} as text instead of the whole JSON, so that it does not write the content out
+     * again next to the widget. The widget still receives everything as structured content.
+     */
+    public <T> CallToolResult run(String notFound, Function<CurrentMember, T> body, Function<T, String> modelText) {
         CurrentMember member = currentUsers.currentMember().orElse(null);
         if (member == null) {
             return error("This person does not belong to a Kitchen household yet. They can create one, "
                     + "or join one with an invitation link from a member, on the Kitchen website: " + publicUrl);
         }
         try {
-            return success(body.apply(member));
+            T result = body.apply(member);
+            return success(result, modelText == null ? null : modelText.apply(result));
         } catch (NotFoundException e) {
             return error(notFound);
         } catch (ConstraintViolationException e) {
@@ -67,10 +78,11 @@ public class ToolRunner {
 
     /**
      * Structured content for clients that read it, and the same JSON as text for the others (MCP
-     * specification: a tool returning structured content should also return it serialised). The
+     * specification: a tool returning structured content should also return it serialised), unless
+     * a widget shows it and the model gets a short text instead. The
      * structured content must be a JSON object: tools wrap lists in a record.
      */
-    private CallToolResult success(Object data) {
+    private CallToolResult success(Object data, String text) {
         Object structured = json.convertValue(data, Object.class);
         if (!(structured instanceof Map)) {
             // The MCP specification requires an object: clients reject an array or a scalar. A bug
@@ -78,7 +90,7 @@ public class ToolRunner {
             throw new IllegalStateException("Tool result is not a JSON object");
         }
         return CallToolResult.builder()
-                .addTextContent(json.writeValueAsString(data))
+                .addTextContent(text == null ? json.writeValueAsString(data) : text)
                 .structuredContent(structured)
                 .build();
     }
@@ -96,13 +108,16 @@ public class ToolRunner {
     }
 
     private static String field(ConstraintViolation<?> violation) {
-        // Path: method name, parameter name, then the fields inside the parameter.
-        return StreamSupport.stream(violation.getPropertyPath().spliterator(), false)
+        // Path: method name, parameter name, then the fields inside the parameter. A constraint on
+        // the parameter itself (servings: must be at least 1) has no field: the parameter is named.
+        List<Path.Node> nodes = StreamSupport.stream(violation.getPropertyPath().spliterator(), false).toList();
+        String fields = nodes.stream()
                 .skip(2)
                 .map(ToolRunner::node)
                 .filter(part -> !part.isEmpty())
                 .collect(Collectors.joining("."))
                 .replace(".[", "[");
+        return fields.isEmpty() && nodes.size() >= 2 ? nodes.get(1).getName() : fields;
     }
 
     /**

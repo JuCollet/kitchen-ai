@@ -10,6 +10,8 @@ import dev.julco.kitchen.household.CurrentMember;
 import dev.julco.kitchen.household.HouseholdService;
 import dev.julco.kitchen.household.MemberSummary;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
@@ -208,6 +210,37 @@ public class RecipeService {
     @Transactional(readOnly = true)
     public RecipeSearchPage search(@NotNull CurrentMember currentMember, @NotNull @Valid RecipeSearch criteria) {
         return searchQuery.search(currentMember.householdId(), currentMember.userId(), criteria);
+    }
+
+    /**
+     * The recipe ready to cook, for the cooking view: ingredient quantities scaled from the recipe's
+     * servings to {@code servings} (the recipe's own when null).
+     */
+    @Transactional(readOnly = true)
+    public CookingRecipe cooking(
+            @NotNull CurrentMember currentMember, @NotNull UUID recipeId, @Min(1) @Max(50) Integer servings) {
+        RecipeDetail recipe = get(currentMember, recipeId);
+        int cooked = servings == null ? recipe.servings() : servings;
+        BigDecimal factor = BigDecimal.valueOf(cooked)
+                .divide(BigDecimal.valueOf(recipe.servings()), 6, RoundingMode.HALF_UP);
+        return new CookingRecipe(
+                recipe.id(),
+                recipe.version(),
+                recipe.title(),
+                cooked,
+                recipe.activeMinutes(),
+                recipe.totalMinutes(),
+                recipe.appliance() == null ? null : recipe.appliance().name(),
+                recipe.ingredients().stream()
+                        .map(i -> new CookingRecipe.Ingredient(
+                                i.name(),
+                                i.quantity() == null ? null : i.quantity().multiply(factor).setScale(2, RoundingMode.HALF_UP),
+                                i.unit(),
+                                i.note()))
+                        .toList(),
+                recipe.steps().stream()
+                        .map(s -> new CookingRecipe.Step(s.text(), s.durationMin(), s.applianceMode(), s.temperature()))
+                        .toList());
     }
 
     /** Adds a rating to the history: each time the recipe is cooked, the person may rate it again. */

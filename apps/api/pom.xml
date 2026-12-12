@@ -179,6 +179,13 @@
                     <include>*.html</include>
                 </includes>
             </resource>
+            <resource>
+                <directory>${project.basedir}/../../packages/cooking/dist</directory>
+                <targetPath>mcp/ui</targetPath>
+                <includes>
+                    <include>*.html</include>
+                </includes>
+            </resource>
         </resources>
         <plugins>
             <plugin>
