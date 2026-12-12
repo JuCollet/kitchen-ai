@@ -50,7 +50,7 @@ async function send(method: string, path: string, body?: unknown): Promise<Respo
 
 /** Calls the API and validates the response with `schema` (data from the server is checked too). */
 export async function request<T>(
-  method: 'GET' | 'POST' | 'PUT',
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE',
   path: string,
   schema: z.ZodType<T>,
   body?: unknown,

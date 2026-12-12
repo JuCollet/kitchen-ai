@@ -7,6 +7,7 @@ import { HomePage } from './HomePage'
 const passkeys = vi.hoisted(() => ({
   passkeysSupported: vi.fn(() => true),
   passkeyUsedOnThisDevice: vi.fn(() => false),
+  forgetPasskeyOnThisDevice: vi.fn(),
   signInWithPasskey: vi.fn<() => Promise<string | undefined>>(),
 }))
 vi.mock('@/lib/passkeys', () => passkeys)
@@ -30,7 +31,7 @@ describe('HomePage', () => {
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(false)
   })
 
-  it('starts Google sign-in directly, without an intermediate page', () => {
+  it('starts Google sign-in directly in a browser without a passkey', () => {
     renderHome()
     expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
       'href',
@@ -38,26 +39,38 @@ describe('HomePage', () => {
     )
   })
 
-  it('offers no passkey sign-in in a browser where no passkey was used', () => {
-    renderHome()
-    expect(screen.queryByRole('button', { name: 'Sign in with a passkey' })).not.toBeInTheDocument()
-  })
-
-  it('offers no passkey sign-in in a browser without passkey support', () => {
+  it('signs in with the passkey this browser remembers', async () => {
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(true)
-    passkeys.passkeysSupported.mockReturnValue(false)
+    passkeys.signInWithPasskey.mockResolvedValue(undefined)
     renderHome()
-    expect(screen.queryByRole('button', { name: 'Sign in with a passkey' })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Get started' }))
+
+    expect(passkeys.signInWithPasskey).toHaveBeenCalled()
+    await vi.waitFor(() => expect(passkeys.forgetPasskeyOnThisDevice).not.toHaveBeenCalled())
   })
 
-  it('offers passkey sign-in where a passkey was used, and says when it fails', async () => {
+  it('forgets a passkey that fails, and goes on with Google', async () => {
+    const assign = vi.fn()
+    vi.stubGlobal('location', { ...window.location, assign })
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(true)
     passkeys.signInWithPasskey.mockRejectedValue(new Error('cancelled'))
     renderHome()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Get started' }))
 
-    expect(passkeys.signInWithPasskey).toHaveBeenCalled()
-    expect(await screen.findByRole('alert')).toHaveTextContent('Passkey sign-in failed.')
+    await vi.waitFor(() => expect(assign).toHaveBeenCalledWith('/oauth2/authorization/google'))
+    expect(passkeys.forgetPasskeyOnThisDevice).toHaveBeenCalled()
+    vi.unstubAllGlobals()
+  })
+
+  it('goes to Google in a browser without passkey support', () => {
+    passkeys.passkeyUsedOnThisDevice.mockReturnValue(true)
+    passkeys.passkeysSupported.mockReturnValue(false)
+    renderHome()
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
+      'href',
+      '/oauth2/authorization/google',
+    )
   })
 })

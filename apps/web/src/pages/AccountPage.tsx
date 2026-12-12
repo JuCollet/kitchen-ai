@@ -15,6 +15,10 @@ import {
   type Member,
 } from '@/lib/api'
 import {
+  deletePasskey,
+  forgetPasskeyOnThisDevice,
+  listPasskeys,
+  passkeyIdOnThisDevice,
   PasskeyRegistrationError,
   type PasskeyRegistrationOutcome,
   passkeysSupported,
@@ -277,17 +281,57 @@ function HouseholdCard({ name }: { name: string }) {
   )
 }
 
-function PasskeyCard() {
+/**
+ * This browser's passkey: added here when there is none, else removed here. "This browser"
+ * because the home page signs in with the passkey this browser remembers (passkeyIdOnThisDevice);
+ * a passkey of the account that this browser does not know about is not shown.
+ */
+export function PasskeyCard() {
   const { t } = useTranslation()
-  const [status, setStatus] = useState<'idle' | 'added' | PasskeyRegistrationOutcome>('idle')
+  const supported = passkeysSupported()
+  // undefined while checking with the server, null when this browser has no passkey of the account.
+  const [onDevice, setOnDevice] = useState<string | null | undefined>(() =>
+    supported && passkeyIdOnThisDevice() ? undefined : null,
+  )
+  const [status, setStatus] = useState<
+    'idle' | 'added' | 'deleted' | 'deleteFailed' | PasskeyRegistrationOutcome
+  >('idle')
+
+  useEffect(() => {
+    const remembered = passkeyIdOnThisDevice()
+    if (!supported || !remembered) return
+    listPasskeys().then(
+      (passkeys) => {
+        if (passkeys.some((passkey) => passkey.id === remembered)) setOnDevice(remembered)
+        else {
+          // Removed from the account elsewhere: this browser forgets it too.
+          forgetPasskeyOnThisDevice()
+          setOnDevice(null)
+        }
+      },
+      () => setOnDevice(null),
+    )
+  }, [supported])
 
   async function add() {
     setStatus('idle')
     try {
       await registerPasskey(`Kitchen ${new Date().toISOString().slice(0, 10)}`)
       setStatus('added')
+      setOnDevice(passkeyIdOnThisDevice())
     } catch (error) {
       setStatus(error instanceof PasskeyRegistrationError ? error.outcome : 'failed')
+    }
+  }
+
+  async function remove(credentialId: string) {
+    setStatus('idle')
+    try {
+      await deletePasskey(credentialId)
+      setOnDevice(null)
+      setStatus('deleted')
+    } catch {
+      setStatus('deleteFailed')
     }
   }
 
@@ -297,22 +341,34 @@ function PasskeyCard() {
         <CardTitle>{t('account.passkeyTitle')}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <p className="text-sm text-muted-foreground">{t('account.passkeyIntro')}</p>
-        {passkeysSupported() ? (
-          <Button variant="outline" onClick={() => void add()}>
-            {t('account.addPasskey')}
-          </Button>
-        ) : (
-          <p className="text-sm">{t('account.passkeyUnsupported')}</p>
+        {!supported && <p className="text-sm">{t('account.passkeyUnsupported')}</p>}
+        {supported && onDevice && (
+          <>
+            <p className="text-sm text-muted-foreground">{t('account.passkeyOnDevice')}</p>
+            <Button variant="outline" onClick={() => void remove(onDevice)}>
+              {t('account.deletePasskey')}
+            </Button>
+          </>
+        )}
+        {supported && onDevice === null && (
+          <>
+            <p className="text-sm text-muted-foreground">{t('account.passkeyIntro')}</p>
+            <Button variant="outline" onClick={() => void add()}>
+              {t('account.addPasskey')}
+            </Button>
+          </>
         )}
         {status === 'added' && <p className="text-sm">{t('account.passkeyAdded')}</p>}
+        {status === 'deleted' && <p className="text-sm">{t('account.passkeyDeleted')}</p>}
         {status === 'exists' && <p className="text-sm">{t('account.passkeyExists')}</p>}
         {status === 'cancelled' && (
           <p className="text-sm text-muted-foreground">{t('account.passkeyCancelled')}</p>
         )}
-        {status === 'failed' && (
+        {(status === 'failed' || status === 'deleteFailed') && (
           <Alert variant="destructive">
-            <AlertDescription>{t('account.passkeyFailed')}</AlertDescription>
+            <AlertDescription>
+              {t(status === 'failed' ? 'account.passkeyFailed' : 'account.passkeyDeleteFailed')}
+            </AlertDescription>
           </Alert>
         )}
       </CardContent>
