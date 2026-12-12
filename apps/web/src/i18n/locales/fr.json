@@ -1,7 +1,8 @@
 {
   "common": {
     "loading": "Chargement…",
-    "error": "Une erreur est survenue. Réessayez."
+    "error": "Une erreur est survenue. Réessayez.",
+    "language": "Langue"
   },
   "validation": {
     "required": "Obligatoire",
@@ -10,7 +11,8 @@
   "home": {
     "tagline": "Vos recettes, vos menus et votre liste de courses, partagés avec vos proches, depuis votre assistant IA préféré.",
     "start": "Commencer",
-    "worksWith": "Fonctionne avec"
+    "worksWith": "Fonctionne avec",
+    "scrollMore": "Défiler pour en savoir plus"
   },
   "signIn": {
     "title": "Connexion",
@@ -143,5 +145,139 @@
     "getKitchenTitle": "Gardez cette recette avec Kitchen",
     "getKitchenIntro": "Kitchen est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT, Muse…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
     "getKitchen": "Ajouter Kitchen à mon IA"
+  },
+  "about": {
+    "title": "Votre carnet de recettes, rempli par votre IA",
+    "lead": "Kitchen rassemble toutes vos recettes au même endroit, sans rien recopier : votre assistant IA s'en charge pour vous.",
+    "demo": {
+      "label": "Exemples de conversation avec votre IA",
+      "previous": "Exemple précédent",
+      "next": "Exemple suivant",
+      "goTo": "Exemple {{number}}",
+      "slide": "{{number}} sur {{total}}",
+      "slides": {
+        "photo": {
+          "you": "Garde la tarte aux pommes de mamy dans Kitchen.",
+          "attachment": "Photo de la fiche",
+          "ai": "C'est fait ! « La tarte aux pommes de mamy » est rangée dans votre carnet de recettes."
+        },
+        "fridge": {
+          "you": "Il me reste des courgettes, de la feta et des œufs. Qu'est-ce que je fais ce soir ?",
+          "ai": "Il y a la frittata aux courgettes de votre carnet, notée 5 étoiles chez vous. Ou je vous propose une nouvelle idée de tarte salée ?"
+        },
+        "appliance": {
+          "you": "Je peux faire ce poulet dans mon air fryer ?",
+          "ai": "Oui : 20 minutes à 180 °C, avec le mode « Air fry » de votre appareil. Je l'enregistre comme une nouvelle version ?"
+        },
+        "menus": {
+          "you": "Cette semaine, on mange plus léger. Tu me proposes des menus ?",
+          "ai": "Voici 5 dîners légers, dont 3 recettes de votre carnet. Je prépare la liste de courses ?"
+        },
+        "pdf": {
+          "you": "Fais-moi le menu de la semaine en PDF, pour le frigo.",
+          "ai": "Le voici, prêt à imprimer, avec la liste de courses.",
+          "attachment": "menu-de-la-semaine.pdf"
+        },
+        "shopping": {
+          "you": "Ajoute du lait à la liste.",
+          "ai": "C'est ajouté. Toute la famille le voit déjà :",
+          "items": {
+            "courgettes": "Courgettes",
+            "feta": "Feta",
+            "milk": "Lait"
+          }
+        },
+        "share": {
+          "you": "Publie ma mousse au chocolat, signée « les Martin ».",
+          "ai": "C'est publié ! Vos amis la trouveront en demandant à leur IA les recettes des Martin."
+        }
+      }
+    },
+    "problem": {
+      "title": "Vos recettes sont partout",
+      "text": "Plus personne n'a un seul livre de recettes : des liens gardés dans le navigateur, des onglets ouverts depuis des semaines, la fiche de mamy dans un tiroir, une page découpée dans un magazine… Et le jour où on en cherche une, on ne sait plus où elle est.",
+      "links": "Liens et onglets",
+      "cards": "La fiche de mamy",
+      "clippings": "Pages de magazine"
+    },
+    "idea": {
+      "title": "Une mémoire pour votre IA",
+      "text": "Kitchen n'est pas une application de plus. C'est une mémoire pour l'IA que vous utilisez déjà : elle y range vos recettes et vos menus, puis en fait tout ce qu'elle sait faire.",
+      "app": {
+        "title": "Une application de recettes",
+        "features": "Elle ne fait que ce qui a été prévu.",
+        "updates": "Une fonction manque ? Il faut attendre une mise à jour, ou changer d'application.",
+        "learn": "Encore une application à installer et à apprendre."
+      },
+      "kitchen": {
+        "title": "Kitchen avec votre IA",
+        "features": "Vous demandez ce que vous voulez, avec vos mots.",
+        "updates": "Votre IA progresse ? Kitchen en profite aussitôt.",
+        "learn": "Rien à apprendre : vous parlez comme d'habitude."
+      }
+    },
+    "uses": {
+      "title": "Concrètement, il suffit de demander",
+      "intro": "Quelques exemples de ce que vous pouvez dire à votre IA :",
+      "import": {
+        "title": "Garder une recette trouvée en ligne",
+        "say": "Ajoute cette recette à Kitchen :",
+        "attachment": "https://…/lasagnes",
+        "text": "Votre IA lit la page et range la recette dans votre carnet."
+      },
+      "photo": {
+        "title": "Sauver une recette papier",
+        "say": "Garde cette recette dans Kitchen.",
+        "attachment": "Photo de la page",
+        "text": "Une page de magazine, une vieille fiche : prenez-la en photo, votre IA la recopie pour vous."
+      },
+      "adapt": {
+        "title": "L'adapter à votre goût",
+        "say": "Remplace les poireaux par des champignons, et c'est pour 8 personnes.",
+        "text": "Votre IA adapte les ingrédients et les quantités. Si vous gardez le changement, une nouvelle version est créée, et l'ancienne reste disponible."
+      },
+      "menus": {
+        "title": "Composer les menus de la semaine",
+        "say": "Prépare-moi les menus de la semaine : pas cher, équilibré, et rapide le mardi.",
+        "text": "Votre IA compose des menus selon vos envies et vos besoins : petit budget, manger plus sainement, peu de temps…"
+      },
+      "shopping": {
+        "title": "Faire les courses",
+        "say": "Fais-moi la liste de courses pour ces menus.",
+        "text": "Vous recevez une liste à cocher, partagée en direct avec tout votre foyer : ce que l'un coche au magasin, l'autre le voit aussitôt."
+      },
+      "share": {
+        "title": "Partager avec vos amis",
+        "say": "Partage ma recette de mousse au chocolat.",
+        "text": "Vos amis peuvent ensuite l'ajouter au carnet Kitchen de leur propre foyer."
+      },
+      "more": "Et tout ce qui vous passe par la tête :",
+      "examples": {
+        "strawberries": "Un dessert avec les fraises du jardin ?",
+        "translate": "Traduis cette recette pour ma cousine en Italie.",
+        "wine": "Quel vin servir avec ce plat ?",
+        "glutenFree": "Fais-en une version sans gluten pour samedi."
+      }
+    },
+    "household": {
+      "title": "Un carnet pour toute la maison",
+      "text": "Invitez votre conjoint, vos enfants ou vos colocataires dans votre foyer : vous partagez le même carnet, les mêmes menus et la même liste de courses. Chacun parle à sa propre IA, et les menus tiennent compte des goûts et des allergies de tout le monde."
+    },
+    "freedom": {
+      "title": "Vous changez d'IA ? Vos recettes vous suivent",
+      "text": "Vos recettes appartiennent à votre compte Kitchen, pas à votre assistant IA. Si un jour vous passez de Claude à ChatGPT, ou à un autre, il suffit d'y connecter Kitchen : tout est là, comme avant."
+    },
+    "private": {
+      "title": "Privé, et partageable",
+      "text": "Votre carnet n'est visible que par les membres de votre foyer et par les IA que vous y avez vous-même connectées. Vous pouvez retirer Kitchen de votre IA à tout moment. Une recette ne sort de chez vous que si vous décidez de la partager."
+    },
+    "steps": {
+      "title": "Pour commencer",
+      "account": "Créez votre compte Kitchen et votre foyer, puis invitez-y vos proches.",
+      "connect": "Ajoutez Kitchen à votre IA : on vous guide pas à pas.*",
+      "talk": "Parlez-lui de cuisine. C'est tout !",
+      "note": "* L'ajout de Kitchen dépend de l'IA utilisée : avec ChatGPT, il faut un compte Business, Enterprise ou Edu."
+    },
+    "closing": "Toutes vos recettes au même endroit. Et plus jamais perdues."
   }
 }

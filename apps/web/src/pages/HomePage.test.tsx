@@ -33,10 +33,10 @@ describe('HomePage', () => {
 
   it('starts Google sign-in directly in a browser without a passkey', () => {
     renderHome()
-    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
-      'href',
-      '/oauth2/authorization/google',
-    )
+    // "Get started" is at the top of the page and again at the bottom.
+    for (const start of screen.getAllByRole('link', { name: 'Get started' })) {
+      expect(start).toHaveAttribute('href', '/oauth2/authorization/google')
+    }
   })
 
   it('signs in with the passkey this browser remembers', async () => {
@@ -44,7 +44,7 @@ describe('HomePage', () => {
     passkeys.signInWithPasskey.mockResolvedValue(undefined)
     renderHome()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Get started' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'Get started' })[0])
 
     expect(passkeys.signInWithPasskey).toHaveBeenCalled()
     await vi.waitFor(() => expect(passkeys.forgetPasskeyOnThisDevice).not.toHaveBeenCalled())
@@ -57,7 +57,7 @@ describe('HomePage', () => {
     passkeys.signInWithPasskey.mockRejectedValue(new Error('cancelled'))
     renderHome()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Get started' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'Get started' })[0])
 
     await vi.waitFor(() => expect(assign).toHaveBeenCalledWith('/oauth2/authorization/google'))
     expect(passkeys.forgetPasskeyOnThisDevice).toHaveBeenCalled()
@@ -68,9 +68,9 @@ describe('HomePage', () => {
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(true)
     passkeys.passkeysSupported.mockReturnValue(false)
     renderHome()
-    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
-      'href',
-      '/oauth2/authorization/google',
-    )
+    // "Get started" is at the top of the page and again at the bottom.
+    for (const start of screen.getAllByRole('link', { name: 'Get started' })) {
+      expect(start).toHaveAttribute('href', '/oauth2/authorization/google')
+    }
   })
 })
