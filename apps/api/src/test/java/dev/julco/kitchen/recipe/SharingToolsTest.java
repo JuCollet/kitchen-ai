@@ -299,4 +299,74 @@ class SharingToolsTest {
         // Only this one route is public: the rest of the site API still needs a session.
         mvc.perform(get("/api/shared-recipes")).andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void the_households_own_notes_and_ratings_are_never_published() throws Exception {
+        // Alice's book: a summary, tags and source full of household notes, and a rating comment.
+        String recipe = call(a, "save_recipe", """
+                {"title": "Burritos", "servings": 3, "language": "fr",
+                 "summary": "Pas de piment pour Emma ; dernière fois servi le 05/11 (pas noté)",
+                 "tags": ["main", "à tester"],
+                 "source": "Créée par Claude pour Alice, 30/11/2026",
+                 "ingredients": [{"name": "tortillas", "quantity": 8, "aisle": "bakery"}],
+                 "steps": [{"text": "Garnir et rouler."}]}""").read("$.structuredContent.id");
+        call(a, "rate_recipe", """
+                {"recipeId": "%s", "score": 7, "comment": "Emma a tout laissé",
+                 "adjustments": "Moins de sel pour Christelle"}""".formatted(recipe));
+        List<String> private_ = List.of("Emma", "Christelle", "à tester", "05/11", "Créée par Claude",
+                "Moins de sel", "tout laissé");
+
+        // Published without public text: no summary, tag or source at all.
+        String bare = call(a, "publish_recipe", "{\"recipeId\": \"%s\"}".formatted(recipe))
+                .read("$.structuredContent.sharedRecipeId");
+        DocumentContext seen = call(b, "get_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(bare));
+        assertThat(seen.read("$.structuredContent.content.summary", Object.class)).isNull();
+        assertThat(seen.read("$.structuredContent.content.tags", List.class)).isEmpty();
+        assertThat(seen.read("$.structuredContent.content.source", Object.class)).isNull();
+        assertNoneOf(seen.jsonString(), private_);
+
+        // Published with text written for other households: that text, and only it.
+        String shared = call(a, "publish_recipe", """
+                {"recipeId": "%s", "summary": "Burritos au bœuf en une casserole.",
+                 "tags": ["main", " mexicain "], "source": "Livre de cuisine mexicaine"}""".formatted(recipe))
+                .read("$.structuredContent.sharedRecipeId");
+        seen = call(b, "get_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(shared));
+        assertThat(seen.read("$.structuredContent.content.summary", String.class))
+                .isEqualTo("Burritos au bœuf en une casserole.");
+        assertThat(seen.read("$.structuredContent.content.tags", List.class)).containsExactly("main", "mexicain");
+        assertThat(seen.read("$.structuredContent.content.source", String.class)).isEqualTo("Livre de cuisine mexicaine");
+        assertNoneOf(seen.jsonString(), private_);
+        assertNoneOf(call(b, "search_shared_recipes", "{\"text\": \"burritos\"}").jsonString(), private_);
+
+        // Neither on the public page nor in the copy Bob imports.
+        String page = mvc.perform(get("/api/shared-recipes/{id}", shared))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertNoneOf(page, private_);
+        DocumentContext imported = call(b, "import_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(shared));
+        assertThat(imported.read("$.structuredContent.summary", String.class))
+                .isEqualTo("Burritos au bœuf en une casserole.");
+        assertNoneOf(imported.jsonString(), private_);
+
+        // Alice's own book keeps her notes.
+        assertThat(call(a, "get_recipe", "{\"recipeId\": \"%s\"}".formatted(recipe))
+                .read("$.structuredContent.summary", String.class)).contains("Emma");
+    }
+
+    @Test
+    void the_text_written_for_publication_is_bounded() throws Exception {
+        DocumentContext tooLong = call(a, "publish_recipe", """
+                {"recipeId": "%s", "summary": "%s"}""".formatted(a.recipeId(), "x".repeat(1001)));
+        assertThat(tooLong.read("$.isError", Boolean.class)).isTrue();
+        DocumentContext blankTag = call(a, "publish_recipe", """
+                {"recipeId": "%s", "tags": [" "]}""".formatted(a.recipeId()));
+        assertThat(blankTag.read("$.isError", Boolean.class)).isTrue();
+        assertThat(call(b, "search_shared_recipes", "{}").read("$.structuredContent.results", List.class)).isEmpty();
+    }
+
+    private static void assertNoneOf(String json, List<String> fragments) {
+        for (String fragment : fragments) {
+            assertThat(json).as(fragment).doesNotContain(fragment);
+        }
+    }
 }
