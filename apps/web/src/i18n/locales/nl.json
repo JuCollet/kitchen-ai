@@ -10,7 +10,8 @@
   "home": {
     "tagline": "Je recepten, je menu's en je boodschappenlijst, gedeeld met je dierbaren, vanuit je favoriete AI-assistent.",
     "start": "Aan de slag",
-    "worksWith": "Werkt met"
+    "worksWith": "Werkt met",
+    "learnMore": "Meer weten"
   },
   "signIn": {
     "title": "Aanmelden",
@@ -85,5 +86,86 @@
     "gemini": "Toevoegen aan Gemini",
     "geminiHint": "Het adres is gekopieerd. Open in Gemini Instellingen, Verbonden apps, dan Een aangepaste app toevoegen, en plak het adres. Alleen beschikbaar voor sommige Gemini-accounts.",
     "copyUrl": "MCP-URL kopiëren"
+  },
+  "about": {
+    "back": "Terug",
+    "title": "Je receptenschrift, gevuld door je AI",
+    "lead": "Kitchen brengt al je recepten samen op één plek, zonder iets over te typen: de AI-assistent die je al gebruikt, doet dat voor je.",
+    "free": "Gratis",
+    "demo": {
+      "label": "Voorbeeld van een gesprek met je AI",
+      "you": "Bewaar oma's appeltaart in Kitchen.",
+      "photo": "Foto van het kaartje",
+      "ai": "Klaar! \"Oma's appeltaart\" staat in je receptenschrift."
+    },
+    "problem": {
+      "title": "Je recepten liggen overal",
+      "text": "Bijna niemand heeft nog één kookboek: links bewaard in de browser, tabbladen die al weken openstaan, oma's receptenkaartje in een lade, een pagina uitgeknipt uit een tijdschrift… Recepten-apps beloven alles te ordenen, maar je moet alles overtypen, en daarna zit je vast aan hun prijs en aan wat ze kunnen.",
+      "links": "Links en tabbladen",
+      "cards": "Oma's receptenkaartje",
+      "clippings": "Tijdschriftpagina's"
+    },
+    "idea": {
+      "title": "Kitchen is je receptenschrift",
+      "text": "Geen app om te downloaden, geen extra website voor je favorieten. Kitchen bewaart je recepten en menu's, en je vult het door gewoon met je AI-assistent te praten: Claude, ChatGPT of Gemini. Jij vraagt, hij doet de rest, en er gaat niets meer verloren.",
+      "site": "Deze website dient alleen om je account en je huishouden aan te maken: daarna gebeurt alles in je AI."
+    },
+    "uses": {
+      "title": "Concreet: je hoeft het maar te vragen",
+      "intro": "Enkele voorbeelden van wat je tegen je AI kunt zeggen:",
+      "import": {
+        "title": "Een recept van het internet bewaren",
+        "say": "Voeg dit recept toe aan Kitchen:",
+        "attachment": "https://…/appeltaart",
+        "text": "Je AI leest de pagina en zet het recept in je schrift."
+      },
+      "photo": {
+        "title": "Oma's recept redden",
+        "say": "Bewaar dit recept in Kitchen.",
+        "attachment": "Foto van het kaartje",
+        "text": "Neem een foto van het oude kaartje of de tijdschriftpagina: je AI typt het voor je over."
+      },
+      "adapt": {
+        "title": "Het naar je smaak aanpassen",
+        "say": "Vervang de prei door champignons, en het is voor 8 personen.",
+        "text": "Je AI past de ingrediënten en de hoeveelheden aan. Hou je de wijziging, dan wordt het een nieuwe versie: de oude blijft bestaan, je kunt er altijd naar terug."
+      },
+      "menus": {
+        "title": "De menu's voor de week samenstellen",
+        "say": "Maak de menu's voor deze week: goedkoop, gezond, en snel op dinsdag.",
+        "text": "Je AI stelt menu's samen volgens je zin en je noden (klein budget, gezonder eten, weinig tijd…), rekening houdend met de smaak en de allergieën van iedereen."
+      },
+      "shopping": {
+        "title": "Boodschappen doen",
+        "say": "Maak de boodschappenlijst voor deze menu's.",
+        "text": "Je krijgt een afvinklijst, live gedeeld met je hele huishouden: wat de een in de winkel afvinkt, ziet de ander meteen."
+      },
+      "share": {
+        "title": "Delen met je vrienden",
+        "say": "Deel mijn recept voor appeltaart.",
+        "text": "Je vrienden kunnen het daarna toevoegen aan het Kitchen-schrift van hun eigen huishouden."
+      }
+    },
+    "household": {
+      "title": "Eén schrift voor het hele huis",
+      "text": "Nodig je partner, je kinderen of je huisgenoten uit in je huishouden: jullie delen hetzelfde schrift, dezelfde menu's en dezelfde boodschappenlijst. Iedereen praat met zijn eigen AI, en de menu's houden rekening met de smaak en de allergieën van iedereen."
+    },
+    "freedom": {
+      "title": "Andere AI? Je recepten verhuizen mee",
+      "text": "Je recepten horen bij je Kitchen-account, niet bij je AI-assistent. Stap je ooit over van Claude naar ChatGPT, of naar een andere, dan verbind je Kitchen daarmee: alles staat er nog, zoals voorheen."
+    },
+    "private": {
+      "title": "Privé, en deelbaar",
+      "text": "Alleen de leden van je huishouden zien je schrift, en de AI's die je er zelf mee verbonden hebt. Je kunt Kitchen op elk moment uit je AI verwijderen. Een recept gaat pas naar buiten als jij beslist het te delen."
+    },
+    "steps": {
+      "title": "Aan de slag",
+      "needs": "Kitchen is gratis. Je hebt alleen een Google-account nodig en een AI-assistent: Claude, ChatGPT of Gemini.",
+      "account": "Maak je Kitchen-account en je huishouden aan, en nodig je dierbaren uit.",
+      "connect": "Voeg Kitchen toe aan je AI: we begeleiden je stap voor stap.*",
+      "talk": "Praat met hem over koken. Meer is het niet!",
+      "note": "* Het toevoegen van Kitchen hangt af van de AI die je gebruikt: bij ChatGPT of Gemini kan er een specifiek abonnement nodig zijn."
+    },
+    "closing": "Het is niet zomaar een app. Het is je eigen receptenschrift, dat je AI voor je vult."
   }
 }

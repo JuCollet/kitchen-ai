@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { AboutPage } from '@/pages/AboutPage'
 import { AccountPage } from '@/pages/AccountPage'
 import { ConsentPage } from '@/pages/ConsentPage'
 import { HomePage } from '@/pages/HomePage'
@@ -10,6 +11,7 @@ import { SignInPage } from '@/pages/SignInPage'
 export function AppRoutes() {
   return (
     <Routes>
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/sign-in" element={<SignInPage />} />
       <Route path="/account" element={<AccountPage />} />
       <Route path="/join" element={<JoinPage />} />

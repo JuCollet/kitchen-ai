@@ -10,7 +10,8 @@
   "home": {
     "tagline": "Your recipes, your menus and your shopping list, shared with the people you love, right from your favourite AI assistant.",
     "start": "Get started",
-    "worksWith": "Works with"
+    "worksWith": "Works with",
+    "learnMore": "Learn more"
   },
   "signIn": {
     "title": "Sign in",
@@ -85,5 +86,86 @@
     "gemini": "Add to Gemini",
     "geminiHint": "The address is copied. In Gemini, open Settings, Connected apps, then Add a custom app, and paste the address. Only available for some Gemini accounts.",
     "copyUrl": "Copy MCP URL"
+  },
+  "about": {
+    "back": "Back",
+    "title": "Your recipe notebook, filled in by your AI",
+    "lead": "Kitchen brings all your recipes together in one place, without retyping anything: the AI assistant you already use does it for you.",
+    "free": "Free",
+    "demo": {
+      "label": "Example of a conversation with your AI",
+      "you": "Keep grandma's apple pie in Kitchen.",
+      "photo": "Photo of the card",
+      "ai": "Done! \"Grandma's apple pie\" is now in your recipe notebook."
+    },
+    "problem": {
+      "title": "Your recipes are everywhere",
+      "text": "Hardly anyone has a single cookbook anymore: links saved in the browser, tabs left open for weeks, grandma's recipe card in a drawer, a page torn out of a magazine… Recipe apps promise to sort it all out, but you have to retype everything, and then you're tied to their price and to what they can do.",
+      "links": "Links and tabs",
+      "cards": "Grandma's recipe card",
+      "clippings": "Magazine pages"
+    },
+    "idea": {
+      "title": "Kitchen is your recipe notebook",
+      "text": "No app to download, no extra website to bookmark. Kitchen keeps your recipes and menus, and you fill it in simply by talking to your AI assistant: Claude, ChatGPT or Gemini. You ask, it does the rest, and nothing gets lost anymore.",
+      "site": "This website is only for creating your account and your household: after that, everything happens in your AI."
+    },
+    "uses": {
+      "title": "In practice, just ask",
+      "intro": "A few examples of what you can say to your AI:",
+      "import": {
+        "title": "Keep a recipe you found online",
+        "say": "Add this recipe to Kitchen:",
+        "attachment": "https://…/apple-pie",
+        "text": "Your AI reads the page and files the recipe in your notebook."
+      },
+      "photo": {
+        "title": "Save grandma's recipe",
+        "say": "Keep this recipe in Kitchen.",
+        "attachment": "Photo of the card",
+        "text": "Take a photo of the old card or the magazine page: your AI copies it out for you."
+      },
+      "adapt": {
+        "title": "Make it your own",
+        "say": "Replace the leeks with mushrooms, and it's for 8 people.",
+        "text": "Your AI adapts the ingredients and the quantities. If you keep the change, it becomes a new version: the old one stays, and you can go back to it whenever you like."
+      },
+      "menus": {
+        "title": "Plan the week's menus",
+        "say": "Plan this week's menus: cheap, healthy, and quick on Tuesday.",
+        "text": "Your AI puts menus together to suit what you fancy and what you need (a tight budget, eating healthier, little time…), taking everyone's tastes and allergies into account."
+      },
+      "shopping": {
+        "title": "Do the shopping",
+        "say": "Make the shopping list for these menus.",
+        "text": "You get a checklist, shared live with your whole household: what one ticks off in the shop, the other sees straight away."
+      },
+      "share": {
+        "title": "Share with your friends",
+        "say": "Share my apple pie recipe.",
+        "text": "Your friends can then add it to their own household's Kitchen notebook."
+      }
+    },
+    "household": {
+      "title": "One notebook for the whole home",
+      "text": "Invite your partner, your children or your housemates into your household: you share the same notebook, the same menus and the same shopping list. Everyone talks to their own AI, and the menus take everyone's tastes and allergies into account."
+    },
+    "freedom": {
+      "title": "Switching AI? Your recipes come with you",
+      "text": "Your recipes belong to your Kitchen account, not to your AI assistant. If one day you move from Claude to ChatGPT, or another one, just connect Kitchen to it: everything is there, as before."
+    },
+    "private": {
+      "title": "Private, and shareable",
+      "text": "Only the members of your household can see your notebook, along with the AIs you connected to it yourself. You can remove Kitchen from your AI at any time. A recipe only leaves your home if you decide to share it."
+    },
+    "steps": {
+      "title": "Getting started",
+      "needs": "Kitchen is free. All you need is a Google account and an AI assistant: Claude, ChatGPT or Gemini.",
+      "account": "Create your Kitchen account and your household, then invite your loved ones.",
+      "connect": "Add Kitchen to your AI: we guide you step by step.*",
+      "talk": "Talk to it about cooking. That's all!",
+      "note": "* Adding Kitchen depends on the AI you use: with ChatGPT or Gemini, it may require a specific subscription."
+    },
+    "closing": "It's not one more app. It's your own recipe notebook, filled in by your AI."
   }
 }

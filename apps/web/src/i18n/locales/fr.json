@@ -10,7 +10,8 @@
   "home": {
     "tagline": "Vos recettes, vos menus et votre liste de courses, partagés avec vos proches, depuis votre assistant IA préféré.",
     "start": "Commencer",
-    "worksWith": "Fonctionne avec"
+    "worksWith": "Fonctionne avec",
+    "learnMore": "En savoir plus"
   },
   "signIn": {
     "title": "Connexion",
@@ -85,5 +86,86 @@
     "gemini": "Ajouter à Gemini",
     "geminiHint": "L'adresse est copiée. Dans Gemini, ouvrez Paramètres, Applications connectées, puis Ajouter une application personnalisée, et collez l'adresse. Réservé à certains comptes Gemini.",
     "copyUrl": "Copier l'URL MCP"
+  },
+  "about": {
+    "back": "Retour",
+    "title": "Votre carnet de recettes, rempli par votre IA",
+    "lead": "Kitchen rassemble toutes vos recettes au même endroit, sans rien recopier : c'est l'assistant IA que vous utilisez déjà qui s'en charge.",
+    "free": "Gratuit",
+    "demo": {
+      "label": "Exemple de conversation avec votre IA",
+      "you": "Garde la tarte aux pommes de mamy dans Kitchen.",
+      "photo": "Photo de la fiche",
+      "ai": "C'est fait ! « La tarte aux pommes de mamy » est rangée dans votre carnet de recettes."
+    },
+    "problem": {
+      "title": "Vos recettes sont partout",
+      "text": "Plus personne n'a un seul livre de recettes : des liens gardés dans le navigateur, des onglets ouverts depuis des semaines, la fiche de mamy dans un tiroir, une page découpée dans un magazine… Les applications de recettes promettent de tout ranger, mais il faut tout recopier, et on reste ensuite lié à leur prix et à ce qu'elles savent faire.",
+      "links": "Liens et onglets",
+      "cards": "La fiche de mamy",
+      "clippings": "Pages de magazine"
+    },
+    "idea": {
+      "title": "Kitchen, c'est votre carnet de recettes",
+      "text": "Pas d'application à télécharger, pas de site de plus à garder en favori. Kitchen garde vos recettes et vos menus, et vous le remplissez simplement en parlant à votre assistant IA : Claude, ChatGPT ou Gemini. Vous demandez, il s'occupe du reste, et plus rien ne se perd.",
+      "site": "Ce site ne sert qu'à créer votre compte et votre foyer : ensuite, tout se passe dans votre IA."
+    },
+    "uses": {
+      "title": "Concrètement, il suffit de demander",
+      "intro": "Quelques exemples de ce que vous pouvez dire à votre IA :",
+      "import": {
+        "title": "Garder une recette trouvée en ligne",
+        "say": "Ajoute cette recette à Kitchen :",
+        "attachment": "https://…/tarte-aux-pommes",
+        "text": "Votre IA lit la page et range la recette dans votre carnet."
+      },
+      "photo": {
+        "title": "Sauver la recette de mamy",
+        "say": "Garde cette recette dans Kitchen.",
+        "attachment": "Photo de la fiche",
+        "text": "Prenez en photo la vieille fiche ou la page du magazine : votre IA la recopie pour vous."
+      },
+      "adapt": {
+        "title": "L'adapter à votre goût",
+        "say": "Remplace les poireaux par des champignons, et c'est pour 8 personnes.",
+        "text": "Votre IA adapte les ingrédients et les quantités. Si vous gardez la modification, c'est une nouvelle version : l'ancienne reste là, vous pouvez y revenir quand vous voulez."
+      },
+      "menus": {
+        "title": "Composer les menus de la semaine",
+        "say": "Prépare-moi les menus de la semaine : pas cher, équilibré, et rapide le mardi.",
+        "text": "Votre IA compose des menus selon vos envies et vos besoins (petit budget, manger plus sainement, peu de temps…) en tenant compte des goûts et des allergies de chacun."
+      },
+      "shopping": {
+        "title": "Faire les courses",
+        "say": "Fais-moi la liste de courses pour ces menus.",
+        "text": "Vous recevez une liste à cocher, partagée en direct avec tout votre foyer : ce que l'un coche au magasin, l'autre le voit aussitôt."
+      },
+      "share": {
+        "title": "Partager avec vos amis",
+        "say": "Partage ma recette de tarte aux pommes.",
+        "text": "Vos amis peuvent ensuite l'ajouter au carnet Kitchen de leur propre foyer."
+      }
+    },
+    "household": {
+      "title": "Un carnet pour toute la maison",
+      "text": "Invitez votre conjoint, vos enfants ou vos colocataires dans votre foyer : vous partagez le même carnet, les mêmes menus et la même liste de courses. Chacun parle à sa propre IA, et les menus tiennent compte des goûts et des allergies de tout le monde."
+    },
+    "freedom": {
+      "title": "Vous changez d'IA ? Vos recettes vous suivent",
+      "text": "Vos recettes appartiennent à votre compte Kitchen, pas à votre assistant IA. Si un jour vous passez de Claude à ChatGPT, ou à un autre, il suffit d'y connecter Kitchen : tout est là, comme avant."
+    },
+    "private": {
+      "title": "Privé, et partageable",
+      "text": "Votre carnet n'est visible que par les membres de votre foyer et par les IA que vous y avez vous-même connectées. Vous pouvez retirer Kitchen de votre IA à tout moment. Une recette ne sort de chez vous que si vous décidez de la partager."
+    },
+    "steps": {
+      "title": "Pour commencer",
+      "needs": "Kitchen est gratuit. Il vous faut seulement un compte Google et un assistant IA : Claude, ChatGPT ou Gemini.",
+      "account": "Créez votre compte Kitchen et votre foyer, puis invitez-y vos proches.",
+      "connect": "Ajoutez Kitchen à votre IA : on vous guide pas à pas.*",
+      "talk": "Parlez-lui de cuisine. C'est tout !",
+      "note": "* L'ajout de Kitchen dépend de l'IA utilisée : avec ChatGPT ou Gemini, il peut nécessiter un abonnement particulier."
+    },
+    "closing": "Ce n'est pas une application de plus. C'est votre carnet de recettes, que votre IA remplit pour vous."
   }
 }

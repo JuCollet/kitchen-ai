@@ -2,10 +2,12 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import logo from '@/assets/logo-kitchen-ai.svg'
 import worksWithIcons from '@/assets/works-with-icons.svg'
+import { StartLink } from '@/components/StartLink'
 
 /**
- * The landing page: the logo, what Kitchen does, one way in. The "works with" label is translated
- * text; the icons next to it are an image (Claude, ChatGPT, Gemini).
+ * The landing page: the logo, what Kitchen does, a link to the longer explanation, one way in.
+ * The "works with" label is translated text; the icons next to it are an image (Claude, ChatGPT,
+ * Gemini).
  */
 export function HomePage() {
   const { t } = useTranslation()
@@ -19,11 +21,12 @@ export function HomePage() {
         {t('home.tagline')}
       </p>
       <Link
-        to="/sign-in"
-        className="mt-10 inline-flex items-center justify-center rounded-xl border-[3px] border-brand bg-white px-11 py-2 font-ui text-xl font-bold uppercase tracking-[0.1em] text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40"
+        to="/about"
+        className="mt-5 rounded font-ui text-base font-semibold text-brand underline decoration-2 underline-offset-4 hover:decoration-[3px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40"
       >
-        {t('home.start')}
+        {t('home.learnMore')}
       </Link>
+      <StartLink className="mt-10" />
       <div className="mt-8 flex items-center gap-3 font-ui text-xs font-semibold">
         <span>{t('home.worksWith')}</span>
         <img src={worksWithIcons} alt="Claude, ChatGPT, Gemini" width={88} height={23} />
