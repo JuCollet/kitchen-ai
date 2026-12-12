@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -18,6 +18,8 @@ import {
   clock,
   isRunning,
   newTimer,
+  overdueClock,
+  overtime,
   pause,
   remaining,
   start,
@@ -114,6 +116,27 @@ export function CookingView({
     if (index > 0) setIndex(index - 1)
   }
 
+  // Swipe on the step: left for the next one, right for the previous one. Only a clearly
+  // horizontal movement counts, so scrolling the page up and down never changes step.
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+
+  function onTouchStart(event: TouchEvent) {
+    const touch = event.touches[0]
+    touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+  }
+
+  function onTouchEnd(event: TouchEvent) {
+    const from = touchStart.current
+    touchStart.current = null
+    if (!from || finished) return
+    const touch = event.changedTouches[0]
+    const dx = touch.clientX - from.x
+    const dy = touch.clientY - from.y
+    if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < 2 * Math.abs(dy)) return
+    if (dx < 0) next()
+    else previous()
+  }
+
   function toggleIngredient(i: number) {
     setChecked((before) => {
       const after = new Set(before)
@@ -129,6 +152,7 @@ export function CookingView({
   const left = timer ? remaining(timer, clockNow) : 0
   const running = timer ? isRunning(timer, clockNow) : false
   const timeUp = timer != null && timer.endsAt != null && left === 0
+  const overdue = timer ? overdueClock(overtime(timer, clockNow)) : ''
   const elsewhere = [...timers.entries()].filter(
     ([i, other]) => i !== index && other.endsAt != null,
   )
@@ -160,7 +184,12 @@ export function CookingView({
       </header>
 
       <div className="kc-grid">
-        <section className="kc-card kc-step" aria-live="polite">
+        <section
+          className="kc-card kc-step"
+          aria-live="polite"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
           {finished ? (
             <div className="kc-finished">
               <h2 className="kc-finished-title">{t.finishedTitle}</h2>
@@ -200,35 +229,43 @@ export function CookingView({
 
               {timer && (
                 <div className={timeUp ? 'kc-timer kc-timer-up' : 'kc-timer'}>
-                  <span className="kc-clock" role="timer">
-                    {timeUp ? t.timeUp : clock(left)}
-                  </span>
-                  <button
-                    type="button"
-                    className={running ? 'kc-icon kc-pause' : 'kc-icon kc-play'}
-                    onClick={() => update(index, running ? pause : start)}
-                    disabled={!running && left === 0}
-                    aria-label={running ? t.pause : t.start}
-                    title={running ? t.pause : t.start}
-                  >
-                    {running ? <PauseIcon /> : <PlayIcon />}
-                  </button>
-                  <button
-                    type="button"
-                    className="kc-icon"
-                    onClick={() => update(index, () => newTimer(step.durationMin ?? 0))}
-                    aria-label={t.reset}
-                    title={t.reset}
-                  >
-                    <ResetIcon />
-                  </button>
-                  <button
-                    type="button"
-                    className="kc-button kc-small"
-                    onClick={() => update(index, addMinute)}
-                  >
-                    {t.plusMinute}
-                  </button>
+                  <div className="kc-clock-frame">
+                    <span
+                      className="kc-clock"
+                      role="timer"
+                      aria-label={timeUp ? `${t.timeUp} ${overdue}` : undefined}
+                    >
+                      {timeUp ? overdue : clock(left)}
+                    </span>
+                  </div>
+                  <div className="kc-timer-actions">
+                    <button
+                      type="button"
+                      className={running ? 'kc-button kc-pause' : 'kc-button kc-play'}
+                      onClick={() => update(index, running ? pause : start)}
+                      disabled={!running && left === 0}
+                      aria-label={running ? t.pause : t.start}
+                    >
+                      {running ? <PauseIcon /> : <PlayIcon />}
+                      {running ? t.pauseLabel : t.startLabel}
+                    </button>
+                    <button
+                      type="button"
+                      className="kc-button"
+                      onClick={() => update(index, () => newTimer(step.durationMin ?? 0))}
+                      aria-label={t.reset}
+                    >
+                      <ResetIcon />
+                      {t.resetLabel}
+                    </button>
+                    <button
+                      type="button"
+                      className="kc-button"
+                      onClick={() => update(index, addMinute)}
+                    >
+                      {t.plusMinute}
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -236,6 +273,8 @@ export function CookingView({
                 <div className="kc-others">
                   {elsewhere.map(([i, other]) => {
                     const otherLeft = remaining(other, clockNow)
+                    const otherClock =
+                      otherLeft === 0 ? overdueClock(overtime(other, clockNow)) : clock(otherLeft)
                     return (
                       <button
                         key={i}
@@ -244,7 +283,7 @@ export function CookingView({
                         onClick={() => setIndex(i)}
                       >
                         <TimerIcon />
-                        {t.stepShort(i + 1)} · {otherLeft === 0 ? t.timeUp : clock(otherLeft)}
+                        {t.stepShort(i + 1)} · {otherClock}
                       </button>
                     )
                   })}
@@ -304,6 +343,9 @@ export function CookingView({
     </div>
   )
 }
+
+/** Horizontal distance a finger must travel for a swipe to change step. */
+const SWIPE_MIN_PX = 50
 
 /** A short double beep. Silent when the browser does not allow sound in the frame. */
 function beep() {

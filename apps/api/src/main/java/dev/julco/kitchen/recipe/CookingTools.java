@@ -42,8 +42,10 @@ class CookingTools {
                     Shows a recipe of the household's book in Kitchen's cooking view: one step at \
                     a time with large text, a timer on each step that has a duration, checkable \
                     ingredients scaled to the servings cooked, and the appliance settings. Use it \
-                    whenever the person is about to cook a recipe now, and for the recipe of the \
-                    day once it is chosen (save a new recipe with save_recipe first). The view \
+                    whenever the person wants to see or cook a recipe of the book: they start \
+                    cooking, they ask for a recipe ("tomorrow's recipe", "show me the curry", a \
+                    meal of the menu), or the recipe of the day is chosen (save a new recipe with \
+                    save_recipe first). The view \
                     shows the whole recipe: do not write it out again in your answer. When the \
                     person is done, offer to rate it (rate_recipe) and to update the pantry.""",
             metaProvider = WidgetToolMeta.class)
