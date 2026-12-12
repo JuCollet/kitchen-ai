@@ -322,6 +322,25 @@ body {
   }
 }
 
+/* Past zero, the play button becomes a red Stop that resets the timer. */
+.kc-stop {
+  background: var(--kc-red);
+  border-color: var(--kc-red);
+  color: #fff;
+}
+
+.kc-stop:active {
+  background: var(--kc-red-dark);
+  border-color: var(--kc-red-dark);
+}
+
+@media (hover: hover) {
+  .kc-stop:hover {
+    background: var(--kc-red-dark);
+    border-color: var(--kc-red-dark);
+  }
+}
+
 .kc-primary {
   background: var(--kc-red);
   border-color: var(--kc-red);

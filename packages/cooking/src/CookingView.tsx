@@ -9,6 +9,7 @@ import {
   PauseIcon,
   PlayIcon,
   ResetIcon,
+  StopIcon,
   TimerIcon,
 } from './icons'
 import type { Messages } from './messages'
@@ -240,19 +241,31 @@ export function CookingView({
                     </span>
                   </div>
                   <div className="kc-timer-actions">
-                    <button
-                      type="button"
-                      className={running ? 'kc-button kc-pause' : 'kc-button kc-play'}
-                      onClick={() => {
-                        if (!running) unlockSound()
-                        update(index, running ? pause : start)
-                      }}
-                      disabled={!running && left === 0}
-                      aria-label={running ? t.pause : t.start}
-                    >
-                      {running ? <PauseIcon /> : <PlayIcon />}
-                      {running ? t.pauseLabel : t.startLabel}
-                    </button>
+                    {timeUp ? (
+                      <button
+                        type="button"
+                        className="kc-button kc-stop"
+                        onClick={() => update(index, () => newTimer(step.durationMin ?? 0))}
+                        aria-label={t.stop}
+                      >
+                        <StopIcon />
+                        {t.stopLabel}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className={running ? 'kc-button kc-pause' : 'kc-button kc-play'}
+                        onClick={() => {
+                          if (!running) unlockSound()
+                          update(index, running ? pause : start)
+                        }}
+                        disabled={!running && left === 0}
+                        aria-label={running ? t.pause : t.start}
+                      >
+                        {running ? <PauseIcon /> : <PlayIcon />}
+                        {running ? t.pauseLabel : t.startLabel}
+                      </button>
+                    )}
                     <button
                       type="button"
                       className="kc-button"
