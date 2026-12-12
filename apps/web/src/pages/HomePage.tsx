@@ -1,35 +1,18 @@
 import { useTranslation } from 'react-i18next'
 import logo from '@/assets/logo-kitchen-ai.svg'
 import worksWithIcons from '@/assets/works-with-icons.svg'
-import {
-  forgetPasskeyOnThisDevice,
-  passkeysSupported,
-  passkeyUsedOnThisDevice,
-} from '@/lib/passkeys'
-import { usePasskeySignIn } from '@/lib/usePasskeySignIn'
-
-const GOOGLE_SIGN_IN = '/oauth2/authorization/google'
+import { GOOGLE_SIGN_IN, useSignIn } from '@/lib/useSignIn'
 
 const startClassName =
   'mt-10 inline-flex items-center justify-center rounded-xl border-[3px] border-brand bg-white px-11 py-2 font-ui text-xl font-bold uppercase tracking-[0.1em] text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40'
 
 /**
- * The landing page: the logo, what Kitchen does, one way in. "Get started" signs in with this
- * browser's passkey when it has one (see passkeyUsedOnThisDevice), else goes straight to Google
- * sign-in (which also creates the account). A passkey that fails (cancelled, removed from the
- * account or the password manager) is forgotten in this browser, and Google takes over. The
+ * The landing page: the logo, what Kitchen does, one way in: "Get started" (see useSignIn). The
  * "works with" label is translated text; the icons next to it are an image (Claude, ChatGPT, Muse).
  */
 export function HomePage() {
   const { t } = useTranslation()
-  const passkey = usePasskeySignIn()
-  const withPasskey = passkeysSupported() && passkeyUsedOnThisDevice()
-
-  async function start() {
-    if (await passkey.signIn()) return
-    forgetPasskeyOnThisDevice()
-    window.location.assign(GOOGLE_SIGN_IN)
-  }
+  const { withPasskey, start } = useSignIn()
 
   return (
     <main className="flex min-h-svh flex-col items-center bg-cream px-8 py-12 text-center text-ink">
