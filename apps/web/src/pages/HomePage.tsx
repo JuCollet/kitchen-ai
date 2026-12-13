@@ -1,7 +1,7 @@
 import { Trans, useTranslation } from 'react-i18next'
 import logo from '@/assets/logo-mochi.svg'
-import mochiAvif from '@/assets/mochi-hero.avif'
-import mochiPng from '@/assets/mochi-hero.png'
+import mochiAvif from '@/assets/mochi-dance.avif'
+import mochiPng from '@/assets/mochi-dance.png'
 import worksWithIcons from '@/assets/works-with-icons.svg'
 import { HeroSplash } from '@/components/HeroSplash'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
@@ -9,12 +9,9 @@ import { StartLink } from '@/components/StartLink'
 
 /**
  * The landing page (Figma "Mochi", frame "Final"). The first screen: the logo and the language
- * choice, who Mochi is, one way in ("Let's go!", see StartLink), then Mochi in its pocket, rising
- * from a yellow wave. The wave flows into the yellow second screen, which is still empty: its
- * content comes later.
- *
- * Mochi's image carries its own yellow (the pocket): it must stay the theme's `yellow`, or the
- * image's edges show on the page.
+ * choice, who Mochi is, one way in ("Let's go!", see StartLink), then Mochi dancing on a yellow
+ * wave, centred at the bottom of the screen. The wave flows into the yellow second screen, which is
+ * still empty: its content comes later.
  */
 export function HomePage() {
   const { t } = useTranslation()
@@ -27,7 +24,7 @@ export function HomePage() {
           <LanguageSwitcher />
         </header>
 
-        <div className="flex flex-col items-center px-6 pt-12 text-center sm:pt-20">
+        <div className="relative z-10 flex flex-col items-center px-6 pt-12 text-center sm:pt-20">
           <h1 className="max-w-4xl text-balance text-[2rem] leading-tight font-semibold tracking-tight sm:text-5xl">
             <Trans
               i18nKey="home.title"
@@ -44,14 +41,14 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Mochi stands at the bottom of the first screen, its pocket in the wave. The wave
-            overlaps the second screen a little: edge to edge, browsers can leave a hairline of
-            white between them. */}
+        {/* Mochi stands on the wave at the bottom of the first screen, never over the second one.
+            The wave overlaps the second screen a little: edge to edge, browsers can leave a
+            hairline of white between them. */}
         <div className="relative mt-10 flex flex-1 items-end justify-center">
           <HeroSplash className="absolute inset-x-0 -bottom-1 h-[max(36.3vw,15.5rem)] w-full" />
-          <picture className="relative w-[clamp(16rem,38vw,34rem)] translate-y-[3%]">
+          <picture className="relative mb-[max(3vw,1.25rem)] w-[clamp(13rem,26vw,24rem)]">
             <source srcSet={mochiAvif} type="image/avif" />
-            <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
+            <img src={mochiPng} alt="" className="h-auto w-full" width={900} height={836} />
           </picture>
         </div>
       </section>
