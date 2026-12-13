@@ -26,6 +26,7 @@ import {
 } from '@/lib/passkeys'
 import { takePendingInvitation } from '@/lib/pendingInvitation'
 import { takeReturnPath } from '@/lib/returnAfterSignIn'
+import { ActivityCard } from './ActivityCard'
 import { ConnectAiCard } from './ConnectAiCard'
 import { PageShell } from './PageShell'
 
@@ -84,6 +85,7 @@ export function AccountPage() {
       <ConnectAiCard />
       <HealthDataCard />
       <PasskeyCard />
+      <ActivityCard />
       <Button variant="outline" onClick={() => void signOut()}>
         {t('account.signOut')}
       </Button>

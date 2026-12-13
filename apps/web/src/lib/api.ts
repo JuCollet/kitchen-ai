@@ -150,6 +150,21 @@ export const publicSharedRecipeSchema = z.object({
 })
 export type PublicSharedRecipe = z.infer<typeof publicSharedRecipeSchema>
 
+/** Active people and households on one day (UTC), over 1, 7 and 30 days. Counts only. */
+export const dailyActivitySchema = z.object({
+  day: z.iso.date(),
+  users1d: z.number(),
+  users7d: z.number(),
+  users30d: z.number(),
+  households1d: z.number(),
+  households7d: z.number(),
+  households30d: z.number(),
+})
+export type DailyActivity = z.infer<typeof dailyActivitySchema>
+
+/** Most recent day first. Kitchen admins only: anyone else gets 404. */
+export const activityReportSchema = z.object({ days: z.array(dailyActivitySchema) })
+
 const listPath = (listId: string) => `/api/shopping-lists/${encodeURIComponent(listId)}`
 
 export const api = {
@@ -171,6 +186,8 @@ export const api = {
     request('GET', `/api/shared-recipes/${encodeURIComponent(id)}`, publicSharedRecipeSchema),
   healthDataConsent: () =>
     request('GET', '/api/me/health-data-consent', healthDataConsentSchema).then((r) => r.consent),
+  adminActivity: () =>
+    request('GET', '/api/admin/activity', activityReportSchema).then((r) => r.days),
   setHealthDataConsent: (consent: boolean) =>
     request('PUT', '/api/me/health-data-consent', healthDataConsentSchema, { consent }).then(
       (r) => r.consent,

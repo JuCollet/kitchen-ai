@@ -54,7 +54,21 @@
     "healthDataOn": "Kitchen bewaart uw allergieën en intoleranties en deelt ze met de andere leden van uw huishouden en hun AI’s.",
     "allowHealthData": "Opslaan toestaan",
     "withdrawHealthData": "Intrekken en wissen",
-    "signOutFailed": "Afmelden is mislukt: u bent nog steeds aangemeld. Probeer opnieuw."
+    "signOutFailed": "Afmelden is mislukt: u bent nog steeds aangemeld. Probeer opnieuw.",
+    "activity": {
+      "title": "Actieve gebruikers",
+      "intro": "Alleen beheerders van Kitchen zien deze kaart. Mensen die Kitchen via hun AI gebruikten of op de site aanmeldden; alleen aantallen.",
+      "day": "Vandaag",
+      "week": "7 dagen",
+      "month": "30 dagen",
+      "users": "Mensen",
+      "households": "Huishoudens",
+      "chartTitle": "Actieve mensen per dag, laatste {{days}} dagen",
+      "barLabel_one": "{{date}}: {{count}} persoon",
+      "barLabel_other": "{{date}}: {{count}} mensen",
+      "noData": "{{date}}: geen gegevens",
+      "max": "Hoogste: {{value}}"
+    }
   },
   "join": {
     "title": "Lid worden van een huishouden",

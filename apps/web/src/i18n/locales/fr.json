@@ -54,7 +54,21 @@
     "healthDataOn": "Kitchen enregistre vos allergies et intolérances, et les partage avec les autres membres de votre foyer et leurs IA.",
     "allowHealthData": "Autoriser l'enregistrement",
     "withdrawHealthData": "Retirer et effacer",
-    "signOutFailed": "La déconnexion a échoué : vous êtes toujours connecté. Réessayez."
+    "signOutFailed": "La déconnexion a échoué : vous êtes toujours connecté. Réessayez.",
+    "activity": {
+      "title": "Utilisateurs actifs",
+      "intro": "Seuls les admins de Kitchen voient cette carte. Les personnes qui ont utilisé Kitchen depuis leur IA ou se sont connectées au site ; uniquement des nombres.",
+      "day": "Aujourd'hui",
+      "week": "7 jours",
+      "month": "30 jours",
+      "users": "Personnes",
+      "households": "Foyers",
+      "chartTitle": "Personnes actives par jour, {{days}} derniers jours",
+      "barLabel_one": "{{date}} : {{count}} personne",
+      "barLabel_other": "{{date}} : {{count}} personnes",
+      "noData": "{{date}} : pas de données",
+      "max": "Maximum : {{value}}"
+    }
   },
   "join": {
     "title": "Rejoindre un foyer",
