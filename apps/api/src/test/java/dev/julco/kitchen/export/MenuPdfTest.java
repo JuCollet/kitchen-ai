@@ -112,8 +112,16 @@ class MenuPdfTest {
                 // 600 g for 4 servings, 300 g for the menu's 2.
                 .contains("300 g")
                 .contains("Air Fry · 200 °C · 20 min")
-                // The recipe's version, as recipes improve over time.
-                .contains("Version 1");
+                // The fixture recipe was never edited: no "Version 1".
+                .doesNotContain("Version 1");
+    }
+
+    @Test
+    void an_edited_recipe_shows_its_version() throws Exception {
+        jdbc.update("update recipe set version = 3 where id = ?", a.recipeId());
+        mvc.perform(get(linkFor(a, "{}"))).andExpect(status().isOk());
+
+        assertThat(StubPdfService.lastHtml.get()).contains("Version 3");
     }
 
     @Test
