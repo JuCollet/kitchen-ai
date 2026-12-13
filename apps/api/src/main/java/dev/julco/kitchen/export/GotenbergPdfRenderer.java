@@ -31,9 +31,9 @@ class GotenbergPdfRenderer implements PdfRenderer {
 
     private static final Logger log = LoggerFactory.getLogger(GotenbergPdfRenderer.class);
 
-    /** Mochi's font (Figtree, SIL Open Font License, see pdf/FIGTREE-OFL.txt), logo and mascot. */
+    /** Mochi's font (Figtree, SIL Open Font License, see pdf/FIGTREE-OFL.txt) and logo. */
     static final List<String> ASSETS =
-            List.of("figtree-latin.woff2", "figtree-latin-ext.woff2", "logo-mochi.svg", "mochi-wave.avif", "mochi-cook.avif");
+            List.of("figtree-latin.woff2", "figtree-latin-ext.woff2", "logo-mochi.svg");
 
     private final RestClient client;
     private final List<NamedBytes> assets;

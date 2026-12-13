@@ -3,7 +3,7 @@
   The menu PDF, rendered by Gotenberg (Chromium), A4, in Mochi's look (Figma "Charte
   graphique"): white pages, near-black ink, Figtree, and touches of the charter's yellow, sakura,
   matcha, yuzu and mango (pills, dots, markers; no large fills). It uses no URL and no
-  script (Gotenberg has no internet access and runs no JavaScript): its font, logo and mascot are
+  script (Gotenberg has no internet access and runs no JavaScript): its font and logo are
   files sent with it (GotenbergPdfRenderer.ASSETS), referred to by name.
   Every value from the household is inserted with th:text (escaped), never th:utext
   (CLAUDE.md rule 6). Labels come from messages*.properties (pdf.*).
@@ -86,6 +86,7 @@
 
       /* ---- Page 1: the cover and the week ---- */
       .cover {
+        position: relative;
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
@@ -99,9 +100,6 @@
         gap: 4mm;
         margin-bottom: 12mm;
       }
-      .cover-top img {
-        height: 7mm;
-      }
       .period {
         padding: 1mm 3.5mm;
         border-radius: 10mm;
@@ -109,22 +107,20 @@
         font-size: 9pt;
         font-weight: 700;
       }
-      /* A marker stroke under the bottom of a title, line by line. */
+      /* A marker stroke under the bottom of a title, line by line. A thick underline rather than
+         a gradient background: the PDF draws a gradient's hard stop as a dark hairline. */
       .marker {
-        display: inline;
-        background: linear-gradient(transparent 60%, var(--tone, var(--yellow)) 60%, var(--tone, var(--yellow)) 90%, transparent 90%);
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
+        text-decoration: underline;
+        text-decoration-color: var(--tone, var(--yellow));
+        text-decoration-thickness: 0.3em;
+        text-underline-offset: -0.12em;
+        text-decoration-skip-ink: none;
       }
       .cover h1 {
         font-size: 32pt;
         font-weight: 900;
         letter-spacing: -0.03em;
         line-height: 1.12;
-      }
-      .cover .mascot {
-        flex: none;
-        width: 46mm;
       }
       /* Flex rather than grid: Chromium splits wrapped flex lines across pages, a grid not as well. */
       .week {
@@ -190,10 +186,6 @@
         padding-bottom: 5mm;
         border-bottom: 0.8pt solid var(--line);
       }
-      .recipe-header {
-        min-height: 48mm;
-        padding-right: 44mm;
-      }
       .header h2 {
         font-size: 25pt;
         font-weight: 900;
@@ -205,19 +197,12 @@
         font-size: 11pt;
         color: var(--muted);
       }
-      .header .logo {
+      .header .logo,
+      .cover .logo {
         position: absolute;
         top: 1mm;
         right: 0;
         height: 5mm;
-      }
-      .header .mascot {
-        position: absolute;
-        right: 0;
-        bottom: 2mm;
-        /* 36mm wide is 41mm high, under the header's 48mm (padding included): Mochi never goes
-           above the page's top, where Chromium would paint it on the page before. */
-        width: 36mm;
       }
       .facts {
         display: flex;
@@ -434,14 +419,13 @@
   <body>
     <section>
       <div class="cover">
+        <img class="logo" src="logo-mochi.svg" alt="Mochi" />
         <div>
           <div class="cover-top">
-            <img src="logo-mochi.svg" alt="Mochi" />
             <span class="period" th:text="${doc.period}">23 November 2026 – 29 November 2026</span>
           </div>
           <h1><span class="marker" th:text="${doc.title}">Week of 23 November</span></h1>
         </div>
-        <img class="mascot" src="mochi-wave.avif" alt="" />
       </div>
       <div class="week">
         <div
@@ -489,8 +473,8 @@
       th:each="recipe, it : ${doc.recipes}"
       th:classappend="'tone-' + ${it.index % 4}"
     >
-      <div class="header recipe-header">
-        <img class="mascot" src="mochi-cook.avif" alt="" />
+      <div class="header">
+        <img class="logo" src="logo-mochi.svg" alt="" />
         <h2><span class="marker" th:text="${recipe.title}">Chicken curry</span></h2>
         <p class="lead" th:if="${recipe.summary != null}" th:text="${recipe.summary}">Summary</p>
         <div class="facts">
