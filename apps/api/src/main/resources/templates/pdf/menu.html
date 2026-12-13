@@ -140,13 +140,10 @@
         break-inside: avoid;
       }
       .day h2 {
-        display: inline-block;
-        margin-bottom: 2.5mm;
-        padding: 0.5mm 3mm;
-        border-radius: 10mm;
-        background: var(--tone);
-        font-size: 10.5pt;
+        margin-bottom: 2mm;
+        font-size: 12pt;
         font-weight: 800;
+        letter-spacing: -0.01em;
       }
       .meal + .meal {
         margin-top: 2mm;
@@ -428,11 +425,7 @@
         </div>
       </div>
       <div class="week">
-        <div
-          class="day"
-          th:each="day, it : ${doc.days}"
-          th:classappend="'tone-' + ${it.index % 4}"
-        >
+        <div class="day" th:each="day : ${doc.days}">
           <h2 th:text="${day.date}">Monday 23 November</h2>
           <div class="meal" th:each="meal : ${day.meals}">
             <span class="meal-name" th:text="${meal.meal}">Dinner</span>
