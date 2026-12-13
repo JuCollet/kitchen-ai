@@ -93,7 +93,8 @@ The machine is indirectly exposed to the internet: if it were compromised, it mu
 
 ## 8. Cloudflare
 
-- Tunnel named "homelab", cloudflared deployed in the cluster, one route per project (`kitchen.julco.dev` → Traefik).
+- Tunnel named "homelab", cloudflared deployed in the cluster, one route per project (`mochi.julco.dev` → Traefik).
+- Domain: `mochi.julco.dev` since 13 December 2026 (was `kitchen.julco.dev`). The domain is `KITCHEN_PUBLIC_URL`: the OAuth issuer and audience, the host passkeys are bound to, and the base of shared links. Changing it again means: the ingress host and `KITCHEN_PUBLIC_URL` in `homelab-deploy`, the tunnel route, the Google OAuth redirect URI; existing passkeys stop working and AI clients must be connected again.
 - SSL Full, HSTS, WAF rate-limiting rules on `/mcp`, `/oauth2` and `/exports`. **To add** in `homelab`: the same kind of rule on `/api/shared-recipes/` (public read of a published recipe, without a session, since 12 December 2026).
 - DNS, tunnel and WAF rules are declared in Terraform (`homelab` repository), not configured by hand in the dashboard.
 
@@ -108,6 +109,6 @@ Nobody logs into the server to deploy: Git is the source of truth. Flyway migrat
 
 ## 10. Minimal monitoring
 
-- External probe on `https://kitchen.julco.dev/actuator/health` with alerting.
-- Active users and households: `https://kitchen.julco.dev/api/admin/activity` (JSON, last 90 days), signed in as one of the user ids in the API's `KITCHEN_ADMIN_USER_IDS` environment variable (comma-separated, not a secret; your id is `user.id` in `/api/me`). See `PLAN.md` §8.
+- External probe on `https://mochi.julco.dev/actuator/health` with alerting.
+- Active users and households: `https://mochi.julco.dev/api/admin/activity` (JSON, last 90 days), signed in as one of the user ids in the API's `KITCHEN_ADMIN_USER_IDS` environment variable (comma-separated, not a secret; your id is `user.id` in `/api/me`). See `PLAN.md` §8.
 - Later: Prometheus and Grafana (plan for about 1 GB of RAM).

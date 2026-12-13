@@ -40,7 +40,7 @@ const recipe = {
   averageRating: 8.5,
   ratingCount: 2,
   publishedAt: '2026-12-01T10:00:00Z',
-  link: `https://kitchen.julco.dev/r/${id}`,
+  link: `https://mochi.julco.dev/r/${id}`,
 }
 
 function renderPage() {

@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * @param publicUrl the URL people open in their browser (https://kitchen.julco.dev in production,
+ * @param publicUrl the URL people open in their browser (https://mochi.julco.dev in production,
  *     the Vite dev server locally). It is also the OAuth issuer, and passkeys are bound to its host.
  * @param oauth OAuth authorization server settings for AI clients
  * @param mcp MCP endpoint settings

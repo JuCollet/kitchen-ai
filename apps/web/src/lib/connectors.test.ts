@@ -3,7 +3,7 @@ import { claudeConnectorLink, mcpUrl } from './connectors'
 
 describe('connectors', () => {
   it('points to the MCP endpoint of the site itself', () => {
-    expect(mcpUrl('https://kitchen.julco.dev')).toBe('https://kitchen.julco.dev/mcp')
+    expect(mcpUrl('https://mochi.julco.dev')).toBe('https://mochi.julco.dev/mcp')
   })
 
   it('prefills Claude with the name and an encoded URL that cannot leak into other parameters', () => {
