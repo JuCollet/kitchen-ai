@@ -49,7 +49,7 @@ export function HomePage() {
             white between them. */}
         <div className="relative mt-10 flex flex-1 items-end justify-center">
           <HeroSplash className="absolute inset-x-0 -bottom-1 h-[max(36.3vw,15.5rem)] w-full" />
-          <picture className="relative w-[clamp(16rem,38vw,34rem)] translate-y-[3%]">
+          <picture className="relative w-[clamp(16rem,38vw,34rem)] -translate-y-[6%]">
             <source srcSet={mochiAvif} type="image/avif" />
             <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
           </picture>
