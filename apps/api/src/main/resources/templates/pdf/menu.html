@@ -210,7 +210,6 @@
         flex-wrap: wrap;
         gap: 1.6mm;
         margin-top: 4.5mm;
-        max-width: 140mm;
       }
       .facts span {
         padding: 0.9mm 3mm;
@@ -497,6 +496,8 @@
             th:text="#{pdf.appliance(${recipe.appliance})}"
             >Appliance: Speedi</span
           >
+          <!--/* Recipes improve over time: the version says which one this sheet is. */-->
+          <span th:text="#{pdf.version(${recipe.version})}">Version 3</span>
         </div>
       </div>
       <div class="recipe-body">

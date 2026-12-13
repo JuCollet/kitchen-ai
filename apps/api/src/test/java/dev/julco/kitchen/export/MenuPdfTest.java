@@ -111,7 +111,9 @@ class MenuPdfTest {
                 .contains("Liste de courses", "List Alice", "Viande et poisson")
                 // 600 g for 4 servings, 300 g for the menu's 2.
                 .contains("300 g")
-                .contains("Air Fry · 200 °C · 20 min");
+                .contains("Air Fry · 200 °C · 20 min")
+                // The recipe's version, as recipes improve over time.
+                .contains("Version 1");
     }
 
     @Test
