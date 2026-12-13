@@ -34,27 +34,28 @@ export function ActivityCard() {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">{t('account.activity.intro')}</p>
-        <table className="w-full text-sm tabular-nums">
+        <table className="w-full table-fixed text-sm tabular-nums">
           <thead>
             <tr className="text-muted-foreground">
-              <th />
-              <th className="font-normal">{t('account.activity.day')}</th>
-              <th className="font-normal">{t('account.activity.week')}</th>
-              <th className="font-normal">{t('account.activity.month')}</th>
+              {/* Numbers and their headings right-aligned, so each heading sits over its column. */}
+              <th className="w-[34%]" />
+              <th className="text-right font-normal">{t('account.activity.day')}</th>
+              <th className="text-right font-normal">{t('account.activity.week')}</th>
+              <th className="text-right font-normal">{t('account.activity.month')}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th className="text-left font-normal">{t('account.activity.users')}</th>
-              <td className="text-lg font-semibold">{today.users1d}</td>
-              <td className="text-lg font-semibold">{today.users7d}</td>
-              <td className="text-lg font-semibold">{today.users30d}</td>
+              <td className="text-right text-lg font-semibold">{today.users1d}</td>
+              <td className="text-right text-lg font-semibold">{today.users7d}</td>
+              <td className="text-right text-lg font-semibold">{today.users30d}</td>
             </tr>
             <tr>
               <th className="text-left font-normal">{t('account.activity.households')}</th>
-              <td className="text-lg font-semibold">{today.households1d}</td>
-              <td className="text-lg font-semibold">{today.households7d}</td>
-              <td className="text-lg font-semibold">{today.households30d}</td>
+              <td className="text-right text-lg font-semibold">{today.households1d}</td>
+              <td className="text-right text-lg font-semibold">{today.households7d}</td>
+              <td className="text-right text-lg font-semibold">{today.households30d}</td>
             </tr>
           </tbody>
         </table>
