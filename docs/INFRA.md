@@ -108,4 +108,5 @@ Nobody logs into the server to deploy: Git is the source of truth. Flyway migrat
 ## 10. Minimal monitoring
 
 - External probe on `https://kitchen.julco.dev/actuator/health` with alerting.
+- Active users and households: `https://kitchen.julco.dev/api/admin/activity` (JSON, last 90 days), signed in as one of the user ids in the API's `KITCHEN_ADMIN_USER_IDS` environment variable (comma-separated, not a secret; your id is `user.id` in `/api/me`). See `PLAN.md` §8.
 - Later: Prometheus and Grafana (plan for about 1 GB of RAM).

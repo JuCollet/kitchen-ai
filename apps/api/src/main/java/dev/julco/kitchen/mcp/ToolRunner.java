@@ -1,5 +1,6 @@
 package dev.julco.kitchen.mcp;
 
+import dev.julco.kitchen.activity.ActivityService;
 import dev.julco.kitchen.auth.CurrentUsers;
 import dev.julco.kitchen.common.InvalidInputException;
 import dev.julco.kitchen.common.NotFoundException;
@@ -32,11 +33,17 @@ public class ToolRunner {
     private static final Logger log = LoggerFactory.getLogger(ToolRunner.class);
 
     private final CurrentUsers currentUsers;
+    private final ActivityService activity;
     private final JsonMapper json;
     private final String publicUrl;
 
-    ToolRunner(CurrentUsers currentUsers, JsonMapper json, @Value("${kitchen.public-url}") String publicUrl) {
+    ToolRunner(
+            CurrentUsers currentUsers,
+            ActivityService activity,
+            JsonMapper json,
+            @Value("${kitchen.public-url}") String publicUrl) {
         this.currentUsers = currentUsers;
+        this.activity = activity;
         this.json = json;
         this.publicUrl = publicUrl;
     }
@@ -55,6 +62,8 @@ public class ToolRunner {
      * again next to the widget. The widget still receives everything as structured content.
      */
     public <T> CallToolResult run(String notFound, Function<CurrentMember, T> body, Function<T, String> modelText) {
+        // Any tool call counts the person as active, household or not (active users, ActivityService).
+        activity.recordActivity(currentUsers.authenticatedUser());
         CurrentMember member = currentUsers.currentMember().orElse(null);
         if (member == null) {
             return error("This person does not belong to a Kitchen household yet. They can create one, "
