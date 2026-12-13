@@ -31,12 +31,19 @@ describe('HomePage', () => {
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(false)
   })
 
+  it('introduces Mochi', () => {
+    renderHome()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Meet Mochi, your own private chef.',
+    )
+  })
+
   it('starts Google sign-in directly in a browser without a passkey', () => {
     renderHome()
-    // "Get started" is at the top of the page and again at the bottom.
-    for (const start of screen.getAllByRole('link', { name: 'Get started' })) {
-      expect(start).toHaveAttribute('href', '/oauth2/authorization/google')
-    }
+    expect(screen.getByRole('link', { name: "Let's go!" })).toHaveAttribute(
+      'href',
+      '/oauth2/authorization/google',
+    )
   })
 
   it('signs in with the passkey this browser remembers', async () => {
@@ -44,7 +51,7 @@ describe('HomePage', () => {
     passkeys.signInWithPasskey.mockResolvedValue(undefined)
     renderHome()
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Get started' })[0])
+    fireEvent.click(screen.getByRole('button', { name: "Let's go!" }))
 
     expect(passkeys.signInWithPasskey).toHaveBeenCalled()
     await vi.waitFor(() => expect(passkeys.forgetPasskeyOnThisDevice).not.toHaveBeenCalled())
@@ -57,7 +64,7 @@ describe('HomePage', () => {
     passkeys.signInWithPasskey.mockRejectedValue(new Error('cancelled'))
     renderHome()
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Get started' })[0])
+    fireEvent.click(screen.getByRole('button', { name: "Let's go!" }))
 
     await vi.waitFor(() => expect(assign).toHaveBeenCalledWith('/oauth2/authorization/google'))
     expect(passkeys.forgetPasskeyOnThisDevice).toHaveBeenCalled()
@@ -68,9 +75,9 @@ describe('HomePage', () => {
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(true)
     passkeys.passkeysSupported.mockReturnValue(false)
     renderHome()
-    // "Get started" is at the top of the page and again at the bottom.
-    for (const start of screen.getAllByRole('link', { name: 'Get started' })) {
-      expect(start).toHaveAttribute('href', '/oauth2/authorization/google')
-    }
+    expect(screen.getByRole('link', { name: "Let's go!" })).toHaveAttribute(
+      'href',
+      '/oauth2/authorization/google',
+    )
   })
 })

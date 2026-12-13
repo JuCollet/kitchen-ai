@@ -3,14 +3,14 @@ import { GOOGLE_SIGN_IN, useSignIn } from '@/lib/useSignIn'
 import { cn } from '@/lib/utils'
 
 /**
- * The home page's big "Get started", at the top and the bottom: red outline, red on hover. It
- * signs in with this browser's passkey when it has one, else goes to Google (see useSignIn).
+ * The home page's "Let's go!": a black pill, as in the Figma "Charte graphique". It signs in with
+ * this browser's passkey when it has one, else goes to Google (see useSignIn).
  */
 export function StartLink({ className }: { className?: string }) {
   const { t } = useTranslation()
   const { withPasskey, start } = useSignIn()
   const classes = cn(
-    'inline-flex items-center justify-center rounded-xl border-[3px] border-brand bg-white px-11 py-2 font-ui text-xl font-bold uppercase tracking-[0.1em] text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40',
+    'inline-flex items-center justify-center rounded-full bg-ink px-9 py-4 font-ui text-lg font-semibold text-white transition-colors hover:bg-ink-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/30 focus-visible:ring-offset-2',
     className,
   )
 

@@ -1,48 +1,63 @@
-import { ChevronDown } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import logo from '@/assets/logo-kitchen-ai.svg'
+import { Trans, useTranslation } from 'react-i18next'
+import logo from '@/assets/logo-mochi.svg'
+import mochiAvif from '@/assets/mochi-hero.avif'
+import mochiPng from '@/assets/mochi-hero.png'
 import worksWithIcons from '@/assets/works-with-icons.svg'
+import { HeroSplash } from '@/components/HeroSplash'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { StartLink } from '@/components/StartLink'
-import { KitchenExplained } from '@/pages/KitchenExplained'
-
-const EXPLAINED_ID = 'kitchen-explained'
 
 /**
- * The landing page. The first screen: the language choice, the logo, what Kitchen does, one way
- * in ("Get started", see StartLink), and a hint to scroll. Below it, what Kitchen is, at length.
- * The "works with" label is translated text; the icons next to it are an image (Claude, ChatGPT,
- * Muse).
+ * The landing page (Figma "Mochi", frame "Final"). The first screen: the logo and the language
+ * choice, who Mochi is, one way in ("Let's go!", see StartLink), then Mochi in its pocket, rising
+ * from a yellow wave. The wave flows into the yellow second screen, which is still empty: its
+ * content comes later.
+ *
+ * Mochi's image carries its own yellow (the pocket): it must stay the theme's `yellow`, or the
+ * image's edges show on the page.
  */
 export function HomePage() {
   const { t } = useTranslation()
 
   return (
-    <main className="bg-cream text-ink">
-      <div className="relative flex min-h-svh flex-col items-center px-8 text-center">
-        <LanguageSwitcher className="absolute top-4 right-4" />
-        <div className="flex w-full flex-1 flex-col items-center justify-center py-12">
-          <h1 className="w-full max-w-[38rem]">
-            <img src={logo} alt="Kitchen AI" className="h-auto w-full" width={619} height={198} />
+    <main className="text-ink">
+      <section className="flex min-h-svh flex-col">
+        <header className="flex items-center justify-between gap-4 px-6 pt-6 sm:px-12 sm:pt-10">
+          <img src={logo} alt="Mochi" className="h-7 w-auto sm:h-8" width={320} height={83} />
+          <LanguageSwitcher />
+        </header>
+
+        <div className="flex flex-col items-center px-6 pt-12 text-center sm:pt-20">
+          <h1 className="max-w-4xl text-balance text-[2rem] leading-tight font-semibold tracking-tight sm:text-5xl">
+            <Trans
+              i18nKey="home.title"
+              components={{ name: <strong className="font-extrabold" /> }}
+            />
           </h1>
-          <p className="mt-10 max-w-[37rem] text-balance font-display text-lg leading-snug sm:text-xl">
-            {t('home.tagline')}
+          <p className="mt-5 max-w-2xl text-balance text-base leading-relaxed sm:text-xl">
+            {t('home.subtitle')}
           </p>
-          <StartLink className="mt-10" />
-          <div className="mt-8 flex items-center gap-3 font-ui text-xs font-semibold">
+          <StartLink className="mt-8" />
+          <div className="mt-5 flex items-center gap-3 text-sm text-muted-foreground">
             <span>{t('home.worksWith')}</span>
             <img src={worksWithIcons} alt="Claude, ChatGPT, Muse" width={92} height={23} />
           </div>
         </div>
-        <a
-          href={`#${EXPLAINED_ID}`}
-          className="mb-6 flex flex-col items-center gap-1 rounded-lg px-3 py-2 font-ui text-sm font-semibold text-muted-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40"
-        >
-          {t('home.scrollMore')}
-          <ChevronDown aria-hidden className="size-5 motion-safe:animate-bounce" />
-        </a>
-      </div>
-      <KitchenExplained id={EXPLAINED_ID} />
+
+        {/* Mochi stands at the bottom of the first screen, its pocket in the wave. The wave
+            overlaps the second screen a little: edge to edge, browsers can leave a hairline of
+            white between them. */}
+        <div className="relative mt-10 flex flex-1 items-end justify-center">
+          <HeroSplash className="absolute inset-x-0 -bottom-1 h-[max(36vw,16rem)] w-full" />
+          <picture className="relative w-[clamp(18rem,38vw,34rem)] translate-y-[3%]">
+            <source srcSet={mochiAvif} type="image/avif" />
+            <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
+          </picture>
+        </div>
+      </section>
+
+      {/* The second screen, all yellow: its content comes later. */}
+      <section aria-hidden className="min-h-svh bg-yellow" />
     </main>
   )
 }

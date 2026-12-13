@@ -16,36 +16,14 @@ describe('AppRoutes', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('heading', { name: 'Kitchen AI' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Mochi' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      /^Voici Mochi, votre chef particulier\.$/,
+    )
     expect(screen.getByText('Fonctionne avec')).toBeInTheDocument()
-    for (const start of screen.getAllByRole('link', { name: 'Commencer' })) {
-      expect(start).toHaveAttribute('href', '/oauth2/authorization/google')
-    }
-  })
-
-  it('explains Kitchen below the first screen of the home page', () => {
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    )
-
-    expect(screen.getByRole('link', { name: 'Défiler pour en savoir plus' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^C'est parti/ })).toHaveAttribute(
       'href',
-      '#kitchen-explained',
-    )
-    expect(
-      screen.getByRole('heading', { name: 'Votre carnet de recettes, rempli par votre IA' }),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Une mémoire pour votre IA' })).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { name: 'Et pourquoi pas juste votre IA\u00a0?' }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { name: 'Composer les menus de la semaine' }),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('group', { name: '1 sur 7' })).toHaveTextContent(
-      'Garde la tarte aux pommes de mamy dans Kitchen.',
+      '/oauth2/authorization/google',
     )
   })
 

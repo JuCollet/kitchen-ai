@@ -43,67 +43,62 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Brand (logo red, page cream), from the design of the home page. */
-  --color-brand: #e31913;
-  --color-cream: #f2f1ea;
-  --color-ink: #1a1a1a;
-  /* Fonts of the home page design, self-hosted (@fontsource): no request to Google Fonts, which
-     would send visitors' IP addresses to Google. */
-  --font-display: 'Kiwi Maru', ui-serif, Georgia, serif;
-  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* Brand (Figma file "Mochi", page "Charte graphique"): black ink for text and buttons, the
+     yellow of the hero's splash and of Mochi's pocket. The yellow must stay exactly the one of
+     the mascot image (assets/mochi-hero), or the image's edges show on the page. */
+  --color-ink: #141413;
+  --color-ink-hover: #2e2d2b;
+  --color-yellow: #ffcd3f;
+  /* Figtree, self-hosted (@fontsource-variable): no request to Google Fonts, which would send
+     visitors' IP addresses to Google. */
+  --font-ui: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  /* Kitchen's palette (home page design): cream page, ink text, the logo's red for actions.
-     Light only: the cream is part of Kitchen's identity, there is no dark theme. */
+  /* Kitchen's palette (Figma "Charte graphique"): white page, black ink for text and actions.
+     Light only, there is no dark theme. */
   --radius: 0.5rem;
-  --background: #f2f1ea;
-  --foreground: #1a1a1a;
+  --background: #ffffff;
+  --foreground: #141413;
   --card: #ffffff;
-  --card-foreground: #1a1a1a;
+  --card-foreground: #141413;
   --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #e31913;
+  --popover-foreground: #141413;
+  --primary: #141413;
   --primary-foreground: #ffffff;
-  --secondary: #e8e6dc;
-  --secondary-foreground: #1a1a1a;
-  --muted: #e8e6dc;
-  --muted-foreground: #5c5a52;
-  --accent: #ebe8dd;
-  --accent-foreground: #1a1a1a;
+  --secondary: #faf8f5;
+  --secondary-foreground: #141413;
+  --muted: #faf8f5;
+  --muted-foreground: #52504c;
+  --accent: #faf8f5;
+  --accent-foreground: #141413;
   --destructive: #b42318;
-  --border: #dcd9cc;
+  --border: #e8e6e1;
   --input: #cfccbf;
-  --ring: #e31913;
+  --ring: #141413;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: #f2f1ea;
-  --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #e31913;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141413;
+  --sidebar-primary: #141413;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ebe8dd;
-  --sidebar-accent-foreground: #1a1a1a;
-  --sidebar-border: #dcd9cc;
-  --sidebar-ring: #e31913;
+  --sidebar-accent: #faf8f5;
+  --sidebar-accent-foreground: #141413;
+  --sidebar-border: #e8e6e1;
+  --sidebar-ring: #141413;
 }
 
 @layer base {
-  /* In-page links (the home page's "scroll to learn more") glide, unless motion is reduced. */
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background font-ui text-foreground;
   }
-  /* Page titles: Inter bold. Kiwi Maru stays for taglines (font-display, home page). */
+  /* Page titles: Figtree bold. */
   h1,
   h2 {
     @apply font-ui font-bold;
