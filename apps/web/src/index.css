@@ -103,6 +103,11 @@
   h2 {
     @apply font-ui font-bold;
   }
+  /* Tailwind v4 leaves buttons with the default arrow: a hand everywhere, as on links. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
 }
 
 /* The shared shopping list (packages/shopping-list) reads the MCP Apps host variables: on the
