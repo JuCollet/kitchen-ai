@@ -334,7 +334,8 @@ function HouseholdCard({ name }: { name: string }) {
             </p>
             <div className="flex gap-2">
               <Input readOnly value={link} aria-label={t('account.invite')} />
-              <Button onClick={() => void copy()}>
+              {/* Small: as tall as the field beside it. */}
+              <Button size="sm" onClick={() => void copy()}>
                 {copied ? t('account.copied') : t('account.copy')}
               </Button>
             </div>
