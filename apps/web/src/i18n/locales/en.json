@@ -9,10 +9,10 @@
     "tooLong": "Too long"
   },
   "home": {
-    "tagline": "Your recipes, your menus and your shopping list, shared with the people you love, right from your favourite AI assistant.",
-    "start": "Get started",
-    "worksWith": "Works with",
-    "scrollMore": "Scroll to learn more"
+    "title": "Meet <name>Mochi</name>, your own private chef.",
+    "subtitle": "Invite Mochi into your favourite AI: it remembers your recipes, plans your menus, makes your shopping lists and shares your best finds with your loved ones.",
+    "start": "Let's go!",
+    "worksWith": "Works with"
   },
   "signIn": {
     "title": "Sign in",
@@ -159,145 +159,5 @@
     "getKitchenTitle": "Keep this recipe with Kitchen",
     "getKitchenIntro": "Kitchen is your household's recipe book, right in your favourite AI assistant (Claude, ChatGPT, Muse…): recipes, menus and shopping lists. Create your account, connect your AI, then come back here to add this recipe.",
     "getKitchen": "Add Kitchen to my AI"
-  },
-  "about": {
-    "title": "Your recipe notebook, filled in by your AI",
-    "lead": "Kitchen brings all your recipes together in one place, without retyping anything: your AI assistant does it for you.",
-    "demo": {
-      "label": "Examples of conversations with your AI",
-      "previous": "Previous example",
-      "next": "Next example",
-      "goTo": "Example {{number}}",
-      "slide": "{{number}} of {{total}}",
-      "slides": {
-        "photo": {
-          "you": "Keep grandma's apple pie in Kitchen.",
-          "attachment": "Photo of the card",
-          "ai": "Done! \"Grandma's apple pie\" is now in your recipe notebook."
-        },
-        "fridge": {
-          "you": "I've got courgettes, feta and eggs left. What should I make tonight?",
-          "ai": "There's the courgette frittata from your notebook, which you rated 5 stars. Or shall I suggest a new idea for a savoury tart?"
-        },
-        "appliance": {
-          "you": "Can I make this chicken in my air fryer?",
-          "ai": "Yes: 20 minutes at 180 °C, with your appliance's \"Air fry\" mode. Shall I save it as a new version?"
-        },
-        "menus": {
-          "you": "We're eating lighter this week. Can you suggest some menus?",
-          "ai": "Here are 5 light dinners, 3 of them from your notebook. Shall I make the shopping list?"
-        },
-        "pdf": {
-          "you": "Make this week's menu as a PDF, for the fridge.",
-          "ai": "Here it is, ready to print, with the shopping list.",
-          "attachment": "weekly-menu.pdf"
-        },
-        "shopping": {
-          "you": "Add milk to the list.",
-          "ai": "Added. The whole family can already see it:",
-          "items": {
-            "courgettes": "Courgettes",
-            "feta": "Feta",
-            "milk": "Milk"
-          }
-        },
-        "share": {
-          "you": "Publish my chocolate mousse, signed \"the Martins\".",
-          "ai": "Published! Your friends will find it by asking their AI for the Martins' recipes."
-        }
-      }
-    },
-    "problem": {
-      "title": "Your recipes are everywhere",
-      "text": "Hardly anyone has a single cookbook anymore: links saved in the browser, tabs left open for weeks, grandma's recipe card in a drawer, a page torn out of a magazine, a recipe lost in an old chat with your AI… And the day you look for one, you can't remember where it is.",
-      "links": "Links and tabs",
-      "cards": "Grandma's recipe card",
-      "clippings": "Magazine pages",
-      "conversations": "An old conversation"
-    },
-    "idea": {
-      "title": "A memory for your AI",
-      "text": "Kitchen is not one more app. It's a memory for the AI you already use: it keeps your recipes and menus there, then does with them whatever it can do.",
-      "app": {
-        "title": "A recipe app",
-        "features": "It only does what was planned.",
-        "updates": "A feature is missing? Wait for an update, or switch apps.",
-        "learn": "One more app to install and learn."
-      },
-      "kitchen": {
-        "title": "Kitchen with your AI",
-        "features": "You ask for whatever you want, in your own words.",
-        "updates": "Your AI gets better? Kitchen benefits straight away.",
-        "learn": "Nothing to learn: you talk as you always do."
-      }
-    },
-    "justAi": {
-      "title": "Why not just use your AI?",
-      "text": "Your AI can cook, but it doesn't tidy up: the recipe it gave you three weeks ago is lost deep in an old conversation, like one more tab. And if you switch AI, all those conversations stay behind.",
-      "answer": "Kitchen gives it what it's missing: a reliable memory, and tools made for cooking. Recipe versions, menus, a shared shopping list, a PDF to print: everything is in its place, and your AI finds it again in every conversation."
-    },
-    "uses": {
-      "title": "In practice, just ask",
-      "intro": "A few examples of what you can say to your AI:",
-      "import": {
-        "title": "Keep a recipe you found online",
-        "say": "Add this recipe to Kitchen:",
-        "attachment": "https://…/lasagne",
-        "text": "Your AI reads the page and files the recipe in your notebook."
-      },
-      "photo": {
-        "title": "Save a paper recipe",
-        "say": "Keep this recipe in Kitchen.",
-        "attachment": "Photo of the page",
-        "text": "A magazine page, an old card: take a photo, and your AI copies it out for you."
-      },
-      "adapt": {
-        "title": "Make it your own",
-        "say": "Replace the leeks with mushrooms, and it's for 8 people.",
-        "text": "Your AI adapts the ingredients and the quantities. If you keep the change, a new version is created, and the old one stays available."
-      },
-      "menus": {
-        "title": "Plan the week's menus",
-        "say": "Plan this week's menus: cheap, healthy, and quick on Tuesday.",
-        "text": "Your AI puts menus together to suit what you fancy and what you need: a tight budget, eating healthier, little time…"
-      },
-      "shopping": {
-        "title": "Do the shopping",
-        "say": "Make the shopping list for these menus.",
-        "text": "You get a checklist, shared live with your whole household: what one ticks off in the shop, the other sees straight away."
-      },
-      "share": {
-        "title": "Share with your friends",
-        "say": "Share my chocolate mousse recipe.",
-        "text": "Your friends can then add it to their own household's Kitchen notebook."
-      },
-      "more": "And anything else that comes to mind:",
-      "examples": {
-        "strawberries": "A dessert with the strawberries from the garden?",
-        "translate": "Translate this recipe for my cousin in Italy.",
-        "wine": "Which wine goes with this dish?",
-        "glutenFree": "Make a gluten-free version for Saturday."
-      }
-    },
-    "household": {
-      "title": "One notebook for the whole home",
-      "text": "Invite your partner, your children or your housemates into your household: you share the same notebook, the same menus and the same shopping list. Everyone talks to their own AI, and the menus take everyone's tastes and allergies into account."
-    },
-    "freedom": {
-      "title": "Switching AI? Your recipes come with you",
-      "text": "Your recipes belong to your Kitchen account, not to your AI assistant. If one day you move from Claude to ChatGPT, or another one, just connect Kitchen to it: everything is there, as before."
-    },
-    "private": {
-      "title": "Private, and shareable",
-      "text": "Only the members of your household can see your notebook, along with the AIs you connected to it yourself. You can remove Kitchen from your AI at any time. A recipe only leaves your home if you decide to share it."
-    },
-    "steps": {
-      "title": "Getting started",
-      "account": "Create your Kitchen account and your household, then invite your loved ones.",
-      "connect": "Add Kitchen to your AI: we guide you step by step.*",
-      "talk": "Talk to it about cooking. That's all!",
-      "note": "* Adding Kitchen depends on the AI you use: with ChatGPT, it takes a Business, Enterprise or Edu account."
-    },
-    "closing": "All your recipes in one place. And never lost again."
   }
 }
