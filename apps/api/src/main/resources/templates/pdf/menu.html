@@ -180,16 +180,20 @@
       /* ---- Section headers (shopping list, recipes) ---- */
       .header {
         position: relative;
+        break-after: avoid;
         padding-bottom: 5mm;
         border-bottom: 0.8pt solid var(--line);
       }
+      /* Room on the right for the logo, so a long title wraps before reaching it. */
       .header h2 {
+        margin-right: 26mm;
         font-size: 25pt;
         font-weight: 900;
         letter-spacing: -0.025em;
         line-height: 1.15;
       }
       .header .lead {
+        margin-right: 26mm;
         margin-top: 2.5mm;
         font-size: 11pt;
         color: var(--muted);
@@ -296,6 +300,12 @@
         padding: 5mm 5mm 3mm;
         border-radius: 5mm;
         background: var(--paper);
+        /* A long list continues on the next page (its panel closed and reopened there) rather than
+           taking the whole recipe body with it and leaving the title alone. */
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+      .ingredients li {
         break-inside: avoid;
       }
       .label {
