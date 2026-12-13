@@ -60,6 +60,10 @@ kitchen:
   mcp:
     # Browser origins allowed on /mcp besides the site itself (MCP Inspector in development).
     allowed-origins: ${KITCHEN_MCP_ALLOWED_ORIGINS:http://localhost:6274,http://127.0.0.1:6274}
+  admin:
+    # Kitchen user ids (comma-separated) allowed to read the active-user counts at
+    # /api/admin/activity. Not a secret. Empty: nobody.
+    user-ids: ${KITCHEN_ADMIN_USER_IDS:}
 
 server:
   # Trust X-Forwarded-Host/Proto: the API is only reachable through a proxy that sets them
