@@ -23,11 +23,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.authentication.TestingAuthenticationToken;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.session.Session;
+import org.springframework.session.jdbc.JdbcIndexedSessionRepository;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,6 +42,7 @@ class SignInTest {
     @Autowired EntityManager em;
     @Autowired JdbcTemplate jdbc;
     @Autowired UserService users;
+    @Autowired JdbcIndexedSessionRepository sessions;
 
     @Test
     void the_first_google_sign_in_creates_the_account_and_the_next_ones_reuse_it() {
@@ -99,18 +101,22 @@ class SignInTest {
     @Test
     void sign_out_ends_the_session() throws Exception {
         AppUser user = HouseholdFixture.createUser(em, "Nina");
-        // A real server-side session, as after a sign-in: the security context lives in it.
-        MockHttpSession session = new MockHttpSession();
+        // A real stored session, as after a sign-in: the security context lives in it.
+        var row = sessions.createSession();
+        Session stored = row;
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(new TestingAuthenticationToken(user.getId().toString(), null, "ROLE_USER"));
-        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
-        mvc.perform(get("/api/me").session(session)).andExpect(status().isOk());
+        stored.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+        sessions.save(row);
+        SessionCookie browser = SessionCookie.of(stored.getId());
+        mvc.perform(get("/api/me").with(browser)).andExpect(status().isOk());
 
-        mvc.perform(post("/logout").session(session).with(csrf()))
+        mvc.perform(post("/logout").with(browser).with(csrf()))
                 .andExpect(status().isNoContent())
                 .andExpect(cookie().maxAge("KITCHEN_SESSION", 0));
 
-        assertThat(session.isInvalid()).isTrue();
-        mvc.perform(get("/api/me").session(new MockHttpSession())).andExpect(status().isUnauthorized());
+        // Deleted from the database, not only forgotten by the browser: the old cookie is useless.
+        assertThat(sessions.findById(stored.getId())).isNull();
+        mvc.perform(get("/api/me").with(browser)).andExpect(status().isUnauthorized());
     }
 }

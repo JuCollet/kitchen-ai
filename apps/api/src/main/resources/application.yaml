@@ -46,6 +46,15 @@ spring:
   threads:
     virtual:
       enabled: true
+  # Browser sessions live in PostgreSQL (Spring Session JDBC), not in the API's memory: a restart
+  # or a redeploy keeps everyone signed in. The cookie (name, attributes) and the timeout still
+  # come from server.servlet.session below.
+  session:
+    jdbc:
+      # Flyway owns the tables (migration V14); Spring Session never creates them.
+      initialize-schema: never
+      # Expired sessions are already refused when read; this only deletes their rows.
+      cleanup-cron: "0 0 * * * *"
 
 kitchen:
   # URL opened in the browser. Locally: the Vite dev server, which proxies the API.
@@ -72,6 +81,7 @@ server:
   forward-headers-strategy: framework
   servlet:
     session:
+      # Since the last request (sliding), read by Spring Session too.
       timeout: 30d
       cookie:
         name: KITCHEN_SESSION
