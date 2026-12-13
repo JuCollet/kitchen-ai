@@ -21,7 +21,7 @@ export function Widget() {
   const pending = useRef(0)
 
   const { app, isConnected, error } = useApp({
-    appInfo: { name: 'kitchen-shopping-list', version: '0.9.0' },
+    appInfo: { name: 'mochi-shopping-list', version: '0.9.0' },
     capabilities: {},
     // Handlers must be set before the handshake: the host may send the result right after it.
     onAppCreated: (created: App) => {

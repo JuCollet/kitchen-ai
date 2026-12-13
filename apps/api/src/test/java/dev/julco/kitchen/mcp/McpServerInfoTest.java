@@ -37,7 +37,7 @@ class McpServerInfoTest {
                         {"protocolVersion": "2025-11-25", "capabilities": {},
                          "clientInfo": {"name": "test", "version": "1"}}""")
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.result.serverInfo.name").value("kitchen"))
+                .andExpect(jsonPath("$.result.serverInfo.name").value("mochi"))
                 .andExpect(jsonPath("$.result.serverInfo.title").value("Mochi"))
                 .andExpect(jsonPath("$.result.serverInfo.websiteUrl").value(McpTestClient.ISSUER))
                 .andExpect(jsonPath("$.result.serverInfo.icons[0].src").value(endsWith("/favicon.svg")))
