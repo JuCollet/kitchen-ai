@@ -54,7 +54,21 @@
     "healthDataOn": "Kitchen stores your allergies and intolerances, and shares them with the other members of your household and their AIs.",
     "allowHealthData": "Allow storing",
     "withdrawHealthData": "Withdraw and erase",
-    "signOutFailed": "Sign-out failed: you are still signed in. Try again."
+    "signOutFailed": "Sign-out failed: you are still signed in. Try again.",
+    "activity": {
+      "title": "Active users",
+      "intro": "Only Kitchen admins see this card. People who used Kitchen through their AI or signed in on the site; counts only.",
+      "day": "Today",
+      "week": "7 days",
+      "month": "30 days",
+      "users": "People",
+      "households": "Households",
+      "chartTitle": "People active each day, last {{days}} days",
+      "barLabel_one": "{{date}}: {{count}} person",
+      "barLabel_other": "{{date}}: {{count}} people",
+      "noData": "{{date}}: no data",
+      "max": "Highest: {{value}}"
+    }
   },
   "join": {
     "title": "Join a household",
