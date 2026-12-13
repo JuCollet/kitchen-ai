@@ -8,9 +8,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Kitchen's main action, as on the home page: white, red outline, red capitals.
+        // The main action, as on the home page: a black pill (Figma "Charte graphique").
         default:
-          "border-2 border-primary bg-white font-bold uppercase tracking-[0.1em] text-primary hover:bg-primary hover:text-primary-foreground",
+          "bg-primary font-semibold text-primary-foreground hover:bg-ink-hover",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
         outline:
@@ -28,10 +28,10 @@ const buttonVariants = cva(
         link: "text-[15px]! font-normal text-foreground hover:text-primary",
       },
       size: {
-        default: "h-12 rounded-xl px-8 py-2 text-base has-[>svg]:px-6",
+        default: "h-12 rounded-full px-8 py-2 text-base has-[>svg]:px-6",
         xs: "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-9 gap-2 rounded-lg px-4 has-[>svg]:px-3.5",
-        lg: "h-11 rounded-xl px-6 has-[>svg]:px-4",
+        sm: "h-9 gap-2 rounded-full px-4 has-[>svg]:px-3.5",
+        lg: "h-11 rounded-full px-6 has-[>svg]:px-4",
         icon: "size-9",
         "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8",

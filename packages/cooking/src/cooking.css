@@ -1,53 +1,32 @@
 /*
- * Cooking mode, in Kitchen's own look (the site's cream, ink and red), whatever the host's theme:
- * it is read from a distance in a kitchen, so it keeps one high-contrast palette. Class names are
- * prefixed (kc-).
+ * Cooking mode, in Mochi's neutral look (warm white, near-black ink, the site's Figtree), whatever
+ * the host's theme: it is read from a distance in a kitchen, so it keeps one high-contrast palette.
+ * Class names are prefixed (kc-).
  */
-/* Inter, latin subset, woff2 only: the widget inlines it, so every byte counts. */
+/* Figtree, latin subset, one variable woff2: the widget inlines it, so every byte counts. */
 @font-face {
-  font-family: Inter;
+  font-family: Figtree;
   font-style: normal;
   font-display: swap;
-  font-weight: 400;
-  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url('@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
 }
 
 :root {
   color-scheme: light;
-  --kc-cream: #f2f1ea;
-  --kc-ink: #1a1a1a;
-  --kc-muted: #5c5a52;
-  --kc-line: #dcd9cc;
-  --kc-line-soft: #ebe8dd;
+  --kc-paper: #faf8f5;
+  --kc-ink: #141413;
+  --kc-ink-dark: #2e2d2b;
+  --kc-muted: #52504c;
+  --kc-line: #e8e6e1;
+  --kc-line-soft: #f0eee9;
   --kc-button-line: #cfccbf;
-  --kc-red: #e31913;
-  --kc-red-dark: #c8150f;
-  --kc-red-soft: #fcebeb;
-  --kc-red-ink: #791f1f;
+  /* Notes (a step's appliance, temperature…): the brand yellow, softened. */
+  --kc-note: #fff3cc;
+  --kc-note-ink: #141413;
+  /* Only for the timer's Stop, past zero: an alarm, not a brand colour. */
+  --kc-alert: #b42318;
+  --kc-alert-dark: #912018;
   --kc-green: #5f9e74;
   --kc-green-dark: #528a65;
   --kc-orange: #dc9254;
@@ -67,9 +46,9 @@ body {
    * page. Buttons give their own feedback (:active).
    */
   -webkit-tap-highlight-color: transparent;
-  background: var(--kc-cream);
+  background: var(--kc-paper);
   color: var(--kc-ink);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: Figtree, system-ui, sans-serif;
   border-radius: 12px;
   padding: 20px;
   min-height: 100%;
@@ -154,12 +133,12 @@ body {
   padding: 0;
   border: 0;
   border-radius: 3px;
-  background: #e8e6dc;
+  background: var(--kc-line);
   cursor: pointer;
 }
 
 .kc-segment-on {
-  background: var(--kc-red);
+  background: var(--kc-ink);
 }
 
 .kc-text {
@@ -176,8 +155,8 @@ body {
   margin: 0;
   padding: 5px 10px;
   border-radius: 8px;
-  background: var(--kc-red-soft);
-  color: var(--kc-red-ink);
+  background: var(--kc-note);
+  color: var(--kc-note-ink);
   font-size: 13px;
 }
 
@@ -227,7 +206,7 @@ body {
 }
 
 .kc-timer-up .kc-clock {
-  /* Past zero. Lighter than the logo's red: it must stay readable on the dark background. */
+  /* Past zero: a light red, readable on the dark background. */
   color: #ff6a63;
 }
 
@@ -263,20 +242,20 @@ body {
 @media (hover: hover) {
   .kc-icon:hover,
   .kc-button:hover {
-    background: #f7f6f1;
+    background: var(--kc-paper);
   }
 }
 
 .kc-icon:active,
 .kc-button:active {
-  background: #efeee7;
+  background: var(--kc-line-soft);
 }
 
 .kc-icon:focus-visible,
 .kc-button:focus-visible,
 .kc-segment:focus-visible,
 .kc-pill:focus-visible {
-  outline: 2px solid var(--kc-red);
+  outline: 2px solid var(--kc-ink);
   outline-offset: 2px;
 }
 
@@ -324,39 +303,39 @@ body {
 
 /* Past zero, the play button becomes a red Stop that resets the timer. */
 .kc-stop {
-  background: var(--kc-red);
-  border-color: var(--kc-red);
+  background: var(--kc-alert);
+  border-color: var(--kc-alert);
   color: #fff;
 }
 
 .kc-stop:active {
-  background: var(--kc-red-dark);
-  border-color: var(--kc-red-dark);
+  background: var(--kc-alert-dark);
+  border-color: var(--kc-alert-dark);
 }
 
 @media (hover: hover) {
   .kc-stop:hover {
-    background: var(--kc-red-dark);
-    border-color: var(--kc-red-dark);
+    background: var(--kc-alert-dark);
+    border-color: var(--kc-alert-dark);
   }
 }
 
 .kc-primary {
-  background: var(--kc-red);
-  border-color: var(--kc-red);
+  background: var(--kc-ink);
+  border-color: var(--kc-ink);
   color: #fff;
   font-weight: 600;
 }
 
 .kc-primary:active {
-  background: var(--kc-red-dark);
-  border-color: var(--kc-red-dark);
+  background: var(--kc-ink-dark);
+  border-color: var(--kc-ink-dark);
 }
 
 @media (hover: hover) {
   .kc-primary:hover {
-    background: var(--kc-red-dark);
-    border-color: var(--kc-red-dark);
+    background: var(--kc-ink-dark);
+    border-color: var(--kc-ink-dark);
   }
 }
 
@@ -385,7 +364,7 @@ body {
   padding: 5px 10px;
   border: 1px solid var(--kc-line);
   border-radius: 999px;
-  background: var(--kc-cream);
+  background: var(--kc-paper);
   color: var(--kc-ink);
   font: inherit;
   font-size: 13px;
@@ -399,8 +378,8 @@ body {
 }
 
 .kc-pill-up {
-  border-color: var(--kc-red);
-  color: var(--kc-red);
+  border-color: var(--kc-ink);
+  color: var(--kc-ink);
 }
 
 .kc-subtitle {
@@ -441,7 +420,7 @@ body {
   width: 18px;
   height: 18px;
   margin: 1px 0 0;
-  accent-color: var(--kc-red);
+  accent-color: var(--kc-ink);
 }
 
 .kc-ingredient strong {
