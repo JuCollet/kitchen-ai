@@ -33,7 +33,7 @@ export function SharedRecipePage() {
   useEffect(() => {
     if (!recipe.data) return
     const before = document.title
-    document.title = `${recipe.data.title} · Kitchen`
+    document.title = `${recipe.data.title} · Mochi`
     return () => {
       document.title = before
     }

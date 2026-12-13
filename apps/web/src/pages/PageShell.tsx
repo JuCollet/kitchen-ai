@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import logo from '@/assets/logo-kitchen-ai.svg'
+import logo from '@/assets/logo-mochi.svg'
 
-/** The Kitchen logo, linking back to the home page. */
+/** The mochi. logo, linking back to the home page. */
 function LogoLink() {
   return (
     <Link
       to="/"
       className="self-center rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
     >
-      <img src={logo} alt="Kitchen AI" className="h-12 w-auto" width={150} height={48} />
+      <img src={logo} alt="Mochi" className="h-7 w-auto" width={320} height={83} />
     </Link>
   )
 }
