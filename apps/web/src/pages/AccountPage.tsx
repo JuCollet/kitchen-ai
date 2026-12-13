@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import mochiAvif from '@/assets/mochi-hero.avif'
-import mochiPng from '@/assets/mochi-hero.png'
+import mochiAvif from '@/assets/mochi-wave.avif'
+import mochiPng from '@/assets/mochi-wave.png'
 import {
   api,
   ApiError,
@@ -126,12 +126,15 @@ function AccountShell({ action, children }: { action?: ReactNode; children: Reac
   )
 }
 
-/** A yellow welcome, Mochi waving from its pocket in the corner (its yellow is the panel's). */
+/**
+ * A yellow welcome, Mochi standing in the corner and waving, the top of its head over the panel's
+ * edge (the panel leaves it room above).
+ */
 function Greeting({ name, email }: { name: string; email: string }) {
   const { t } = useTranslation()
   const firstName = name.trim().split(/\s+/)[0] || name
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-yellow px-6 py-8 sm:px-10 sm:py-10">
+    <section className="relative mt-6 rounded-3xl bg-yellow px-6 py-8 sm:mt-8 sm:px-10 sm:py-10">
       <div className="relative max-w-[60%]">
         <p className="text-sm font-semibold">{t('account.title')}</p>
         <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -139,9 +142,9 @@ function Greeting({ name, email }: { name: string; email: string }) {
         </h1>
         <p className="mt-2 text-sm break-all text-ink/70">{email}</p>
       </div>
-      <picture className="pointer-events-none absolute right-2 -bottom-6 w-36 sm:right-8 sm:-bottom-10 sm:w-56">
+      <picture className="pointer-events-none absolute right-3 bottom-3 w-40 sm:right-10 sm:bottom-3 sm:w-52">
         <source srcSet={mochiAvif} type="image/avif" />
-        <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
+        <img src={mochiPng} alt="" className="h-auto w-full" width={560} height={496} />
       </picture>
     </section>
   )
