@@ -33,7 +33,7 @@ class GotenbergPdfRenderer implements PdfRenderer {
 
     /** Mochi's font (Figtree, SIL Open Font License, see pdf/FIGTREE-OFL.txt), logo and mascot. */
     static final List<String> ASSETS =
-            List.of("figtree-latin.woff2", "figtree-latin-ext.woff2", "logo-mochi.svg", "mochi-wave.avif");
+            List.of("figtree-latin.woff2", "figtree-latin-ext.woff2", "logo-mochi.svg", "mochi-wave.avif", "mochi-cook.avif");
 
     private final RestClient client;
     private final List<NamedBytes> assets;
