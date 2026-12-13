@@ -134,7 +134,8 @@ public class MenuPdfService {
                 steps,
                 nutrition,
                 recipe.benefits(),
-                recipe.source());
+                recipe.source(),
+                recipe.version());
     }
 
     /** A spec sheet mode code as people read it: air_fry becomes "Air Fry" (as in the cooking view). */

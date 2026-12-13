@@ -31,7 +31,8 @@ record MenuDocument(
             List<StepLine> steps,
             Nutrition nutrition,
             List<String> benefits,
-            String source) {}
+            String source,
+            int version) {}
 
     record IngredientLine(String quantity, String name, String note) {}
 
