@@ -22,7 +22,7 @@
   },
   "account": {
     "title": "My account",
-    "signedInAs": "Signed in as {{name}} ({{email}})",
+    "greeting": "Hello {{name}}!",
     "signOut": "Sign out",
     "noHousehold": "You do not belong to a household yet. Create one, or ask a member for an invitation link.",
     "householdName": "Household name",

@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from 'react'
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import mochiAvif from '@/assets/mochi-hero.avif'
+import mochiPng from '@/assets/mochi-hero.png'
 import {
   api,
   ApiError,
@@ -28,7 +30,7 @@ import { takePendingInvitation } from '@/lib/pendingInvitation'
 import { takeReturnPath } from '@/lib/returnAfterSignIn'
 import { ActivityCard } from './ActivityCard'
 import { ConnectAiCard } from './ConnectAiCard'
-import { PageShell } from './PageShell'
+import { LogoLink } from './PageShell'
 
 export function AccountPage() {
   const { t } = useTranslation()
@@ -70,31 +72,78 @@ export function AccountPage() {
   }
 
   if (failed) return <ErrorPage />
-  if (!me) return <PageShell title={t('account.title')}>{t('common.loading')}</PageShell>
+  if (!me)
+    return (
+      <AccountShell>
+        <p className="text-muted-foreground">{t('common.loading')}</p>
+      </AccountShell>
+    )
 
   return (
-    <PageShell title={t('account.title')}>
-      <p className="text-sm text-muted-foreground">
-        {t('account.signedInAs', { name: me.user.displayName, email: me.user.email })}
-      </p>
+    <AccountShell
+      action={
+        <Button variant="ghost" size="sm" onClick={() => void signOut()}>
+          {t('account.signOut')}
+        </Button>
+      }
+    >
+      {signOutFailed && (
+        <Alert variant="destructive">
+          <AlertDescription>{t('account.signOutFailed')}</AlertDescription>
+        </Alert>
+      )}
+      <Greeting name={me.user.displayName} email={me.user.email} />
       {me.household ? (
         <HouseholdCard name={me.household.name} />
       ) : (
         <CreateHouseholdCard onCreated={() => setVersion((current) => current + 1)} />
       )}
       <ConnectAiCard />
-      <HealthDataCard />
-      <PasskeyCard />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <HealthDataCard />
+        <PasskeyCard />
+      </div>
       <ActivityCard />
-      <Button variant="outline" onClick={() => void signOut()}>
-        {t('account.signOut')}
-      </Button>
-      {signOutFailed && (
-        <Alert variant="destructive">
-          <AlertDescription>{t('account.signOutFailed')}</AlertDescription>
-        </Alert>
-      )}
-    </PageShell>
+    </AccountShell>
+  )
+}
+
+/**
+ * The account page's own frame, wider than the other pages: the logo and an optional action
+ * (signing out) at the top, then the cards, left-aligned.
+ */
+function AccountShell({ action, children }: { action?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="min-h-svh">
+      <header className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 pt-6 sm:px-6 sm:pt-10">
+        <LogoLink />
+        {action}
+      </header>
+      <main className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-8 sm:px-6 sm:py-10">
+        {children}
+      </main>
+    </div>
+  )
+}
+
+/** A yellow welcome, Mochi waving from its pocket in the corner (its yellow is the panel's). */
+function Greeting({ name, email }: { name: string; email: string }) {
+  const { t } = useTranslation()
+  const firstName = name.trim().split(/\s+/)[0] || name
+  return (
+    <section className="relative overflow-hidden rounded-3xl bg-yellow px-6 py-8 sm:px-10 sm:py-10">
+      <div className="relative max-w-[60%]">
+        <p className="text-sm font-semibold">{t('account.title')}</p>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          {t('account.greeting', { name: firstName })}
+        </h1>
+        <p className="mt-2 text-sm break-all text-ink/70">{email}</p>
+      </div>
+      <picture className="pointer-events-none absolute right-2 -bottom-6 w-36 sm:right-8 sm:-bottom-10 sm:w-56">
+        <source srcSet={mochiAvif} type="image/avif" />
+        <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
+      </picture>
+    </section>
   )
 }
 
@@ -128,7 +177,7 @@ function HealthDataCard() {
             <p className="text-sm">
               {t(consent ? 'account.healthDataOn' : 'account.healthDataOff')}
             </p>
-            <Button variant="outline" onClick={() => void change(!consent)}>
+            <Button variant="outline" className="self-start" onClick={() => void change(!consent)}>
               {t(consent ? 'account.withdrawHealthData' : 'account.allowHealthData')}
             </Button>
           </>
@@ -146,11 +195,12 @@ function HealthDataCard() {
 function ErrorPage() {
   const { t } = useTranslation()
   return (
-    <PageShell title={t('account.title')}>
+    <AccountShell>
+      <h1 className="text-3xl font-extrabold tracking-tight">{t('account.title')}</h1>
       <Alert variant="destructive">
         <AlertDescription>{t('common.error')}</AlertDescription>
       </Alert>
-    </PageShell>
+    </AccountShell>
   )
 }
 
@@ -179,7 +229,7 @@ function CreateHouseholdCard({ onCreated }: { onCreated: () => void }) {
   return (
     <Card>
       <CardContent className="flex flex-col gap-4">
-        <p>{t('account.noHousehold')}</p>
+        <p className="text-lg font-semibold">{t('account.noHousehold')}</p>
         <form className="flex flex-col gap-2" onSubmit={(event) => void submit(event)}>
           <Label htmlFor="household-name">{t('account.householdName')}</Label>
           <Input
@@ -192,7 +242,9 @@ function CreateHouseholdCard({ onCreated }: { onCreated: () => void }) {
           {validationError && (
             <p className="text-sm text-destructive">{t(`validation.${validationError}`)}</p>
           )}
-          <Button type="submit">{t('account.createHousehold')}</Button>
+          <Button type="submit" className="mt-2 self-start">
+            {t('account.createHousehold')}
+          </Button>
         </form>
         {failed && (
           <Alert variant="destructive">
@@ -245,17 +297,28 @@ function HouseholdCard({ name }: { name: string }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div>
-          <h2 className="mb-1 text-sm font-medium">{t('account.members')}</h2>
-          <ul className="text-sm">
+          <h2 className="mb-2 text-sm font-semibold text-muted-foreground">
+            {t('account.members')}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
             {members.map((member) => (
-              <li key={member.userId}>
-                {member.displayName}{' '}
+              <li
+                key={member.userId}
+                className="flex items-center gap-2 rounded-full bg-white py-1 pr-4 pl-1 text-sm"
+              >
+                <span
+                  aria-hidden
+                  className="flex size-8 items-center justify-center rounded-full bg-yellow font-bold"
+                >
+                  {member.displayName.trim().charAt(0).toUpperCase()}
+                </span>
+                <span className="font-semibold">{member.displayName}</span>
                 <span className="text-muted-foreground">({t(`account.roles.${member.role}`)})</span>
               </li>
             ))}
           </ul>
         </div>
-        <Button variant="outline" onClick={() => void invite()}>
+        <Button variant="outline" className="self-start" onClick={() => void invite()}>
           {t('account.invite')}
         </Button>
         {invitation && link && (
@@ -347,7 +410,7 @@ export function PasskeyCard() {
         {supported && onDevice && (
           <>
             <p className="text-sm text-muted-foreground">{t('account.passkeyOnDevice')}</p>
-            <Button variant="outline" onClick={() => void remove(onDevice)}>
+            <Button variant="outline" className="self-start" onClick={() => void remove(onDevice)}>
               {t('account.deletePasskey')}
             </Button>
           </>
@@ -355,7 +418,7 @@ export function PasskeyCard() {
         {supported && onDevice === null && (
           <>
             <p className="text-sm text-muted-foreground">{t('account.passkeyIntro')}</p>
-            <Button variant="outline" onClick={() => void add()}>
+            <Button variant="outline" className="self-start" onClick={() => void add()}>
               {t('account.addPasskey')}
             </Button>
           </>
