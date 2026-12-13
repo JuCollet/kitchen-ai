@@ -4,7 +4,7 @@ This document freezes the concept and the framing decisions (brainstorming of 16
 
 ## The concept
 
-Kitchen (kitchen.julco.dev) is a cooking assistant **with no chat interface of its own**. Each person keeps their favourite AI (Claude, ChatGPT or any MCP-compatible client). Kitchen, plugged in as an MCP server, provides:
+Kitchen (mochi.julco.dev) is a cooking assistant **with no chat interface of its own**. Each person keeps their favourite AI (Claude, ChatGPT or any MCP-compatible client). Kitchen, plugged in as an MCP server, provides:
 
 - **the memory**: profiles, appliances, recipes, ratings, menus, shopping lists and pantry, stored precisely and permanently, shared within the household;
 - **the brain**: behaviour instructions and ready-to-use prompts for common actions;
@@ -59,7 +59,7 @@ Kitchen (kitchen.julco.dev) is a cooking assistant **with no chat interface of i
 - **Semi-automatic pantry**: items checked on the shopping list go into the pantry; when a recipe is rated, the AI offers to remove what was used; it can also be corrected in conversation. Following menus reuse what is left.
 - **Nutrition**: an indicative estimate provided by the AI, always presented as such.
 - **Voluntary sharing between households**: a household can publish a recipe; other households can discover it (with its average rating) and import it into their book. A publication is anonymous by default; the person who publishes it may sign it with the household's name or their own, so that friends can look up the recipes of a given household or person (decision of 19 November 2026, phase 11).
-  - **Shareable link** (scope addition, decision of 12 December 2026): publishing returns a link (`kitchen.julco.dev/r/<id>`) the person sends to friends. It opens the recipe on Kitchen's site, **readable without an account** by anyone holding the link (so an anonymous publication becomes readable outside Kitchen too; the id cannot be guessed and the page is not indexed), with a way to add Kitchen to one's AI; a friend who uses Kitchen pastes the link in their own AI, which reads and imports the recipe. Publishing again after an edit keeps the link working; withdrawing the recipe breaks it.
+  - **Shareable link** (scope addition, decision of 12 December 2026): publishing returns a link (`mochi.julco.dev/r/<id>`) the person sends to friends. It opens the recipe on Kitchen's site, **readable without an account** by anyone holding the link (so an anonymous publication becomes readable outside Kitchen too; the id cannot be guessed and the page is not indexed), with a way to add Kitchen to one's AI; a friend who uses Kitchen pastes the link in their own AI, which reads and imports the recipe. Publishing again after an edit keeps the link working; withdrawing the recipe breaks it.
 
 ### Provided by Kitchen
 

@@ -4,7 +4,7 @@ Your recipe book and cooking history, precise and permanent, shared with your ho
 
 Kitchen is an MCP server: each person keeps their AI assistant (Claude, ChatGPT, Muse…), and Kitchen brings the household's memory, the instructions and a few shared interfaces (shopping list, menu PDF).
 
-https://kitchen.julco.dev
+https://mochi.julco.dev
 
 ## Documentation
 
