@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Sign in",
-    "intro": "Your Kitchen account is created with Google. You can then add a passkey to sign in without Google.",
+    "intro": "Your Mochi account is created with Google. You can then add a passkey to sign in without Google.",
     "google": "Sign in",
     "failed": "Sign-in failed. Please try again."
   },
@@ -41,7 +41,7 @@
     "passkeyIntro": "A passkey lets you sign in on this device without Google.",
     "addPasskey": "Add a passkey",
     "passkeyAdded": "Passkey added. You can now sign in with it.",
-    "passkeyExists": "This device or your password manager already has a Kitchen passkey for your account. You can already sign in with it.",
+    "passkeyExists": "This device or your password manager already has a Mochi passkey for your account. You can already sign in with it.",
     "passkeyCancelled": "Adding the passkey was cancelled.",
     "passkeyOnDevice": "This browser has a passkey for your account: “Get started” signs you in without Google.",
     "deletePasskey": "Delete the passkey",
@@ -50,14 +50,14 @@
     "passkeyUnsupported": "This browser does not support passkeys.",
     "passkeyFailed": "The passkey could not be added.",
     "healthDataTitle": "Allergies and intolerances",
-    "healthDataOff": "Kitchen does not store your allergies and intolerances. If you allow it, they are visible to the other members of your household and to their AIs, so that household menus are safe for you.",
-    "healthDataOn": "Kitchen stores your allergies and intolerances, and shares them with the other members of your household and their AIs.",
+    "healthDataOff": "Mochi does not store your allergies and intolerances. If you allow it, they are visible to the other members of your household and to their AIs, so that household menus are safe for you.",
+    "healthDataOn": "Mochi stores your allergies and intolerances, and shares them with the other members of your household and their AIs.",
     "allowHealthData": "Allow storing",
     "withdrawHealthData": "Withdraw and erase",
     "signOutFailed": "Sign-out failed: you are still signed in. Try again.",
     "activity": {
       "title": "Active users",
-      "intro": "Only Kitchen admins see this card. People who used Kitchen through their AI or signed in on the site; counts only.",
+      "intro": "Only Mochi admins see this card. People who used Mochi through their AI or signed in on the site; counts only.",
       "day": "Today",
       "week": "7 days",
       "month": "30 days",
@@ -72,7 +72,7 @@
   },
   "join": {
     "title": "Join a household",
-    "intro": "You have been invited to join a household on Kitchen.",
+    "intro": "You have been invited to join a household on Mochi.",
     "signInFirst": "Sign in to accept",
     "accept": "Join the household",
     "notFound": "This invitation is invalid, already used or expired.",
@@ -80,14 +80,14 @@
   },
   "consent": {
     "title": "Connect an AI",
-    "intro": "{{client}} asks to access your Kitchen household: profiles, appliances, recipes, menus, shopping lists and pantry. It will be able to read and change them on your behalf.",
+    "intro": "{{client}} asks to access your Mochi household: profiles, appliances, recipes, menus, shopping lists and pantry. It will be able to read and change them on your behalf.",
     "destination": "Access will be given to:",
-    "warning": "Only continue if you are adding Kitchen to this AI yourself, right now.",
+    "warning": "Only continue if you are adding Mochi to this AI yourself, right now.",
     "allow": "Allow",
     "deny": "Deny",
     "notFound": "This connection request is invalid or has expired. Start again from your AI.",
-    "healthData": "Allow Kitchen to store my allergies and intolerances. These are health data: they will be visible to the other members of my household and to their AIs, so that household menus are safe for me. I can withdraw this consent at any time on my account page, which erases them.",
-    "healthDataGiven": "You allowed Kitchen to store your allergies and intolerances. You can withdraw this consent on your account page."
+    "healthData": "Allow Mochi to store my allergies and intolerances. These are health data: they will be visible to the other members of my household and to their AIs, so that household menus are safe for me. I can withdraw this consent at any time on my account page, which erases them.",
+    "healthDataGiven": "You allowed Mochi to store your allergies and intolerances. You can withdraw this consent on your account page."
   },
   "shoppingList": {
     "title": "Shopping list",
@@ -97,34 +97,34 @@
   },
   "connect": {
     "title": "Connect your AI",
-    "intro": "Add Kitchen as a connector in your AI assistant. It will then ask you to sign in to Kitchen and to allow access to your household.",
+    "intro": "Add Mochi as a connector in your AI assistant. It will then ask you to sign in to Mochi and to allow access to your household.",
     "claude": {
       "button": "Add to Claude",
-      "title": "Add Kitchen to Claude",
+      "title": "Add Mochi to Claude",
       "open": "Open Claude",
-      "step1": "Click “Open Claude” below: Claude opens its add connector window, already filled in with the name Kitchen and its address.",
+      "step1": "Click “Open Claude” below: Claude opens its add connector window, already filled in with the name Mochi and its address.",
       "step2": "Check the name and address, then click “Add”.",
-      "step3": "Claude opens Kitchen's page: sign in if needed, then click “Allow”.",
+      "step3": "Claude opens Mochi's page: sign in if needed, then click “Allow”.",
       "step4": "You're all set. In a conversation, ask for example “What's for dinner tonight?”."
     },
     "chatgpt": {
       "button": "Add to ChatGPT",
-      "title": "Add Kitchen to ChatGPT",
+      "title": "Add Mochi to ChatGPT",
       "note": "Only for ChatGPT Business, Enterprise and Edu accounts, on chatgpt.com.",
       "copyAndOpen": "Copy the address and open ChatGPT",
-      "step1": "Click “Copy the address and open ChatGPT” below: Kitchen's address is copied and ChatGPT's Plugins page opens.",
+      "step1": "Click “Copy the address and open ChatGPT” below: Mochi's address is copied and ChatGPT's Plugins page opens.",
       "step2": "On that page, click +, then “Add custom MCP server”.",
       "step3": "Paste the address, then confirm.",
-      "step4": "ChatGPT opens Kitchen's page: sign in if needed, then click “Allow”."
+      "step4": "ChatGPT opens Mochi's page: sign in if needed, then click “Allow”."
     },
     "muse": {
       "button": "Add to Muse",
-      "title": "Add Kitchen to Muse",
+      "title": "Add Mochi to Muse",
       "copy": "Copy the instruction",
       "instruction": "Create a custom connector for the remote MCP server {{url}} (Streamable HTTP, OAuth) and save it as a skill.",
-      "step1": "Click “Copy the instruction” below: it contains Kitchen's address.",
+      "step1": "Click “Copy the instruction” below: it contains Mochi's address.",
       "step2": "Open a conversation with Muse, paste the instruction and send it.",
-      "step3": "Muse opens Kitchen's page: sign in if needed, then click “Allow”.",
+      "step3": "Muse opens Mochi's page: sign in if needed, then click “Allow”.",
       "step4": "You're all set. Ask Muse for example “What's for dinner tonight?”."
     },
     "copyUrl": "Copy MCP URL",
@@ -152,12 +152,12 @@
     "fiber": "{{grams}} g fibre",
     "source": "Source:",
     "addTitle": "Add it to your recipe book",
-    "addIntro": "Copy this sentence into your AI assistant: it will add the recipe to your household's Kitchen book.",
-    "prompt": "Add this Kitchen recipe to my book: {{link}}",
+    "addIntro": "Copy this sentence into your AI assistant: it will add the recipe to your household's Mochi book.",
+    "prompt": "Add this Mochi recipe to my book: {{link}}",
     "copy": "Copy",
     "copied": "Copied",
-    "getKitchenTitle": "Keep this recipe with Kitchen",
-    "getKitchenIntro": "Kitchen is your household's recipe book, right in your favourite AI assistant (Claude, ChatGPT, Muse…): recipes, menus and shopping lists. Create your account, connect your AI, then come back here to add this recipe.",
-    "getKitchen": "Add Kitchen to my AI"
+    "getKitchenTitle": "Keep this recipe with Mochi",
+    "getKitchenIntro": "Mochi is your household's recipe book, right in your favourite AI assistant (Claude, ChatGPT, Muse…): recipes, menus and shopping lists. Create your account, connect your AI, then come back here to add this recipe.",
+    "getKitchen": "Add Mochi to my AI"
   }
 }

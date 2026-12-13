@@ -78,7 +78,7 @@ describe('SharedRecipePage', () => {
     document.head.querySelectorAll('meta[name=robots]').forEach((meta) => meta.remove())
   })
 
-  it('shows the recipe as plain text to a visitor, and offers to add Kitchen', async () => {
+  it('shows the recipe as plain text to a visitor, and offers to add Mochi', async () => {
     serve(
       () => jsonResponse(200, recipe),
       () => jsonResponse(401, {}),
@@ -98,7 +98,7 @@ describe('SharedRecipePage', () => {
       'noindex',
     )
 
-    const getKitchen = await screen.findByRole('link', { name: 'Add Kitchen to my AI' })
+    const getKitchen = await screen.findByRole('link', { name: 'Add Mochi to my AI' })
     expect(getKitchen).toHaveAttribute('href', '/oauth2/authorization/google')
     getKitchen.addEventListener('click', (event) => event.preventDefault())
     getKitchen.click()
@@ -118,9 +118,9 @@ describe('SharedRecipePage', () => {
 
     expect(await screen.findByText(/Shared by The Martins/)).toBeInTheDocument()
     expect(
-      await screen.findByText(`Add this Kitchen recipe to my book: ${recipe.link}`),
+      await screen.findByText(`Add this Mochi recipe to my book: ${recipe.link}`),
     ).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Add Kitchen to my AI' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Add Mochi to my AI' })).toBeNull()
   })
 
   it('says so when the recipe is withdrawn or unknown', async () => {

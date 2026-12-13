@@ -53,7 +53,7 @@ class ContextTool {
 
     @McpTool(
             name = "get_context",
-            title = "Get the Kitchen context",
+            title = "Get the Mochi context",
             description = """
                     Call this first in every conversation about cooking, meals, recipes, \
                     groceries or appliances. Returns the connected person's profile and \

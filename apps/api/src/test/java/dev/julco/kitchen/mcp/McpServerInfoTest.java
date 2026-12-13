@@ -38,13 +38,13 @@ class McpServerInfoTest {
                          "clientInfo": {"name": "test", "version": "1"}}""")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.result.serverInfo.name").value("kitchen"))
-                .andExpect(jsonPath("$.result.serverInfo.title").value("Kitchen"))
+                .andExpect(jsonPath("$.result.serverInfo.title").value("Mochi"))
                 .andExpect(jsonPath("$.result.serverInfo.websiteUrl").value(McpTestClient.ISSUER))
                 .andExpect(jsonPath("$.result.serverInfo.icons[0].src").value(endsWith("/favicon.svg")))
                 .andExpect(jsonPath("$.result.serverInfo.icons[1].src").value(endsWith("/icon-512.png")))
                 .andExpect(jsonPath("$.result.serverInfo.icons[1].mimeType").value("image/png"))
                 .andExpect(jsonPath("$.result.serverInfo.icons[0].mimeType").value("image/svg+xml"))
                 // The instructions set from mcp/instructions.md are still there.
-                .andExpect(jsonPath("$.result.instructions").value(containsString("# Kitchen")));
+                .andExpect(jsonPath("$.result.instructions").value(containsString("# Mochi")));
     }
 }

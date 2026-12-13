@@ -70,7 +70,7 @@ class PasskeyTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.user.name").value(user.getEmail()))
                 .andExpect(jsonPath("$.user.displayName").value("Nina"))
-                .andExpect(jsonPath("$.rp.name").value("Kitchen"))
+                .andExpect(jsonPath("$.rp.name").value("Mochi"))
                 .andExpect(jsonPath("$.rp.id").value(RP_ID));
     }
 

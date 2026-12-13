@@ -43,7 +43,7 @@ public final class McpApps {
         ClassPathResource file = new ClassPathResource(CLASSPATH_DIR + fileName);
         if (!file.exists()) {
             return """
-                    <!doctype html><html><body><p>Kitchen widget not built: run pnpm build, \
+                    <!doctype html><html><body><p>Mochi widget not built: run pnpm build, \
                     then restart the API.</p></body></html>""";
         }
         try (InputStream in = file.getInputStream()) {

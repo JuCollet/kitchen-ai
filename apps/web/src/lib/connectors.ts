@@ -15,7 +15,7 @@ export function mcpUrl(origin: string = window.location.origin): string {
   return `${origin}/mcp`
 }
 
-export function claudeConnectorLink(url: string, name = 'Kitchen'): string {
+export function claudeConnectorLink(url: string, name = 'Mochi'): string {
   const params = new URLSearchParams({
     modal: 'add-custom-connector',
     connectorName: name,

@@ -34,7 +34,7 @@ export function HomePage() {
               components={{ name: <strong className="font-extrabold" /> }}
             />
           </h1>
-          <p className="mt-5 max-w-2xl text-balance text-base leading-relaxed sm:text-xl">
+          <p className="mt-5 max-w-3xl text-pretty text-base leading-relaxed sm:text-xl">
             {t('home.subtitle')}
           </p>
           <StartLink className="mt-8" />
@@ -48,8 +48,8 @@ export function HomePage() {
             overlaps the second screen a little: edge to edge, browsers can leave a hairline of
             white between them. */}
         <div className="relative mt-10 flex flex-1 items-end justify-center">
-          <HeroSplash className="absolute inset-x-0 -bottom-1 h-[max(36vw,16rem)] w-full" />
-          <picture className="relative w-[clamp(18rem,38vw,34rem)] translate-y-[3%]">
+          <HeroSplash className="absolute inset-x-0 -bottom-1 h-[max(36.3vw,15.5rem)] w-full" />
+          <picture className="relative w-[clamp(16rem,38vw,34rem)] translate-y-[3%]">
             <source srcSet={mochiAvif} type="image/avif" />
             <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
           </picture>

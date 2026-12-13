@@ -2,14 +2,15 @@ import { cn } from '@/lib/utils'
 
 /**
  * The yellow wave behind Mochi on the home page (Figma "Mochi", frame "Final"). Inline, so that
- * it takes its colour from the theme (`text-yellow`), and stretched to the box it is given: wide
- * screens flatten it, narrow ones make it taller, which keeps Mochi's pocket inside the yellow.
+ * it takes its colour from the theme (`text-yellow`). Never distorted: it covers the box it is
+ * given, anchored at the bottom centre, so a box narrower than the wave crops its sides (phones
+ * keep only its middle).
  */
 export function HeroSplash({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 3944 1430"
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMax slice"
       aria-hidden
       focusable="false"
       className={cn('text-yellow', className)}

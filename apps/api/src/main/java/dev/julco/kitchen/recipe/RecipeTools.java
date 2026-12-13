@@ -70,7 +70,7 @@ class RecipeTools {
                     (latest first, with the recipe version each rating refers to). For your own \
                     work (adapting, comparing, answering a question). When the person wants to \
                     see or cook the recipe ("tomorrow's recipe", "show me the curry"), use \
-                    start_cooking instead: it shows the recipe in Kitchen's cooking view.""")
+                    start_cooking instead: it shows the recipe in Mochi's cooking view.""")
     CallToolResult getRecipe(@McpToolParam(description = "Recipe id, from search_recipes.") UUID recipeId) {
         return runner.run(NOT_FOUND, member -> recipes.get(member, recipeId));
     }

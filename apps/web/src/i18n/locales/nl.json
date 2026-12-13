@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Aanmelden",
-    "intro": "Je Kitchen-account wordt aangemaakt met Google. Daarna kun je een passkey toevoegen om je zonder Google aan te melden.",
+    "intro": "Je Mochi-account wordt aangemaakt met Google. Daarna kun je een passkey toevoegen om je zonder Google aan te melden.",
     "google": "Aanmelden",
     "failed": "Aanmelden is mislukt. Probeer het opnieuw."
   },
@@ -41,7 +41,7 @@
     "passkeyIntro": "Met een passkey meld je je op dit toestel aan zonder Google.",
     "addPasskey": "Passkey toevoegen",
     "passkeyAdded": "Passkey toegevoegd. Je kunt je er nu mee aanmelden.",
-    "passkeyExists": "Dit toestel of je wachtwoordbeheerder heeft al een Kitchen-passkey voor je account. Je kunt je er al mee aanmelden.",
+    "passkeyExists": "Dit toestel of je wachtwoordbeheerder heeft al een Mochi-passkey voor je account. Je kunt je er al mee aanmelden.",
     "passkeyCancelled": "Passkey toevoegen geannuleerd.",
     "passkeyOnDevice": "Deze browser heeft een passkey voor je account: met „Aan de slag” meld je je aan zonder Google.",
     "deletePasskey": "Passkey verwijderen",
@@ -50,14 +50,14 @@
     "passkeyUnsupported": "Deze browser ondersteunt geen passkeys.",
     "passkeyFailed": "De passkey kon niet worden toegevoegd.",
     "healthDataTitle": "Allergieën en intoleranties",
-    "healthDataOff": "Kitchen bewaart uw allergieën en intoleranties niet. Als u het toestaat, zijn ze zichtbaar voor de andere leden van uw huishouden en hun AI’s, zodat de menu’s van het huishouden veilig zijn voor u.",
-    "healthDataOn": "Kitchen bewaart uw allergieën en intoleranties en deelt ze met de andere leden van uw huishouden en hun AI’s.",
+    "healthDataOff": "Mochi bewaart uw allergieën en intoleranties niet. Als u het toestaat, zijn ze zichtbaar voor de andere leden van uw huishouden en hun AI’s, zodat de menu’s van het huishouden veilig zijn voor u.",
+    "healthDataOn": "Mochi bewaart uw allergieën en intoleranties en deelt ze met de andere leden van uw huishouden en hun AI’s.",
     "allowHealthData": "Opslaan toestaan",
     "withdrawHealthData": "Intrekken en wissen",
     "signOutFailed": "Afmelden is mislukt: u bent nog steeds aangemeld. Probeer opnieuw.",
     "activity": {
       "title": "Actieve gebruikers",
-      "intro": "Alleen beheerders van Kitchen zien deze kaart. Mensen die Kitchen via hun AI gebruikten of op de site aanmeldden; alleen aantallen.",
+      "intro": "Alleen beheerders van Mochi zien deze kaart. Mensen die Mochi via hun AI gebruikten of op de site aanmeldden; alleen aantallen.",
       "day": "Vandaag",
       "week": "7 dagen",
       "month": "30 dagen",
@@ -72,7 +72,7 @@
   },
   "join": {
     "title": "Lid worden van een huishouden",
-    "intro": "Je bent uitgenodigd om lid te worden van een huishouden op Kitchen.",
+    "intro": "Je bent uitgenodigd om lid te worden van een huishouden op Mochi.",
     "signInFirst": "Aanmelden om te aanvaarden",
     "accept": "Lid worden",
     "notFound": "Deze uitnodiging is ongeldig, al gebruikt of verlopen.",
@@ -80,14 +80,14 @@
   },
   "consent": {
     "title": "Een AI verbinden",
-    "intro": "{{client}} vraagt toegang tot je Kitchen-huishouden: profielen, toestellen, recepten, menu's, boodschappenlijsten en voorraadkast. Het kan ze in jouw naam lezen en wijzigen.",
+    "intro": "{{client}} vraagt toegang tot je Mochi-huishouden: profielen, toestellen, recepten, menu's, boodschappenlijsten en voorraadkast. Het kan ze in jouw naam lezen en wijzigen.",
     "destination": "Toegang wordt gegeven aan:",
-    "warning": "Ga alleen verder als jij Kitchen nu zelf aan deze AI toevoegt.",
+    "warning": "Ga alleen verder als jij Mochi nu zelf aan deze AI toevoegt.",
     "allow": "Toestaan",
     "deny": "Weigeren",
     "notFound": "Dit verbindingsverzoek is ongeldig of verlopen. Begin opnieuw vanuit je AI.",
-    "healthData": "Ik sta Kitchen toe mijn allergieën en intoleranties te bewaren. Dit zijn gezondheidsgegevens: ze zijn zichtbaar voor de andere leden van mijn huishouden en hun AI’s, zodat de menu’s van het huishouden veilig zijn voor mij. Ik kan deze toestemming altijd intrekken op mijn accountpagina, waardoor ze gewist worden.",
-    "healthDataGiven": "U heeft Kitchen toegestaan uw allergieën en intoleranties te bewaren. U kunt deze toestemming intrekken op uw accountpagina."
+    "healthData": "Ik sta Mochi toe mijn allergieën en intoleranties te bewaren. Dit zijn gezondheidsgegevens: ze zijn zichtbaar voor de andere leden van mijn huishouden en hun AI’s, zodat de menu’s van het huishouden veilig zijn voor mij. Ik kan deze toestemming altijd intrekken op mijn accountpagina, waardoor ze gewist worden.",
+    "healthDataGiven": "U heeft Mochi toegestaan uw allergieën en intoleranties te bewaren. U kunt deze toestemming intrekken op uw accountpagina."
   },
   "shoppingList": {
     "title": "Boodschappenlijst",
@@ -97,34 +97,34 @@
   },
   "connect": {
     "title": "Verbind je AI",
-    "intro": "Voeg Kitchen toe als connector in je AI-assistent. Die vraagt je daarna om je aan te melden bij Kitchen en toegang tot je huishouden te geven.",
+    "intro": "Voeg Mochi toe als connector in je AI-assistent. Die vraagt je daarna om je aan te melden bij Mochi en toegang tot je huishouden te geven.",
     "claude": {
       "button": "Toevoegen aan Claude",
-      "title": "Kitchen toevoegen aan Claude",
+      "title": "Mochi toevoegen aan Claude",
       "open": "Claude openen",
-      "step1": "Klik hieronder op “Claude openen”: Claude opent het venster om een connector toe te voegen, al ingevuld met de naam Kitchen en het adres.",
+      "step1": "Klik hieronder op “Claude openen”: Claude opent het venster om een connector toe te voegen, al ingevuld met de naam Mochi en het adres.",
       "step2": "Controleer de naam en het adres en klik dan op “Toevoegen”.",
-      "step3": "Claude opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”.",
+      "step3": "Claude opent de pagina van Mochi: meld je aan indien nodig en klik dan op “Toestaan”.",
       "step4": "Klaar. Vraag in een gesprek bijvoorbeeld “Wat eten we vanavond?”."
     },
     "chatgpt": {
       "button": "Toevoegen aan ChatGPT",
-      "title": "Kitchen toevoegen aan ChatGPT",
+      "title": "Mochi toevoegen aan ChatGPT",
       "note": "Alleen voor ChatGPT Business-, Enterprise- en Edu-accounts, op chatgpt.com.",
       "copyAndOpen": "Adres kopiëren en ChatGPT openen",
-      "step1": "Klik hieronder op “Adres kopiëren en ChatGPT openen”: het adres van Kitchen wordt gekopieerd en de pagina Plugins van ChatGPT opent.",
+      "step1": "Klik hieronder op “Adres kopiëren en ChatGPT openen”: het adres van Mochi wordt gekopieerd en de pagina Plugins van ChatGPT opent.",
       "step2": "Klik op die pagina op + en dan op “Aangepaste MCP-server toevoegen”.",
       "step3": "Plak het adres en bevestig.",
-      "step4": "ChatGPT opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”."
+      "step4": "ChatGPT opent de pagina van Mochi: meld je aan indien nodig en klik dan op “Toestaan”."
     },
     "muse": {
       "button": "Toevoegen aan Muse",
-      "title": "Kitchen toevoegen aan Muse",
+      "title": "Mochi toevoegen aan Muse",
       "copy": "Instructie kopiëren",
       "instruction": "Maak een aangepaste connector voor de externe MCP-server {{url}} (Streamable HTTP, OAuth) en bewaar die als skill.",
-      "step1": "Klik hieronder op “Instructie kopiëren”: ze bevat het adres van Kitchen.",
+      "step1": "Klik hieronder op “Instructie kopiëren”: ze bevat het adres van Mochi.",
       "step2": "Open een gesprek met Muse, plak de instructie en verstuur ze.",
-      "step3": "Muse opent de pagina van Kitchen: meld je aan indien nodig en klik dan op “Toestaan”.",
+      "step3": "Muse opent de pagina van Mochi: meld je aan indien nodig en klik dan op “Toestaan”.",
       "step4": "Klaar. Vraag Muse bijvoorbeeld “Wat eten we vanavond?”."
     },
     "copyUrl": "MCP-URL kopiëren",
@@ -152,12 +152,12 @@
     "fiber": "{{grams}} g vezels",
     "source": "Bron:",
     "addTitle": "Voeg het toe aan je receptenboek",
-    "addIntro": "Kopieer deze zin in je AI-assistent: die voegt het recept toe aan het Kitchen-receptenboek van je huishouden.",
-    "prompt": "Voeg dit Kitchen-recept toe aan mijn receptenboek: {{link}}",
+    "addIntro": "Kopieer deze zin in je AI-assistent: die voegt het recept toe aan het Mochi-receptenboek van je huishouden.",
+    "prompt": "Voeg dit Mochi-recept toe aan mijn receptenboek: {{link}}",
     "copy": "Kopiëren",
     "copied": "Gekopieerd",
-    "getKitchenTitle": "Bewaar dit recept met Kitchen",
-    "getKitchenIntro": "Kitchen is het receptenboek van je huishouden, rechtstreeks in je favoriete AI-assistent (Claude, ChatGPT, Muse…): recepten, menu's en boodschappenlijsten. Maak je account aan, verbind je AI en kom dan hier terug om dit recept toe te voegen.",
-    "getKitchen": "Kitchen toevoegen aan mijn AI"
+    "getKitchenTitle": "Bewaar dit recept met Mochi",
+    "getKitchenIntro": "Mochi is het receptenboek van je huishouden, rechtstreeks in je favoriete AI-assistent (Claude, ChatGPT, Muse…): recepten, menu's en boodschappenlijsten. Maak je account aan, verbind je AI en kom dan hier terug om dit recept toe te voegen.",
+    "getKitchen": "Mochi toevoegen aan mijn AI"
   }
 }

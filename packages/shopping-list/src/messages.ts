@@ -4,8 +4,8 @@
 
 const messages = {
   en: {
-    connecting: 'Connecting to Kitchen…',
-    error: 'Kitchen could not be reached.',
+    connecting: 'Connecting to Mochi…',
+    error: 'Mochi could not be reached.',
     saveFailed: 'That change was not saved. Try again.',
     remaining: (count: number) => (count === 1 ? '1 item left' : `${count} items left`),
     allDone: 'Everything is bought.',
@@ -25,8 +25,8 @@ const messages = {
     },
   },
   fr: {
-    connecting: 'Connexion à Kitchen…',
-    error: 'Impossible de joindre Kitchen.',
+    connecting: 'Connexion à Mochi…',
+    error: 'Impossible de joindre Mochi.',
     saveFailed: "La modification n'a pas été enregistrée. Réessayez.",
     remaining: (count: number) =>
       count === 1 ? '1 article restant' : `${count} articles restants`,
@@ -47,8 +47,8 @@ const messages = {
     },
   },
   nl: {
-    connecting: 'Verbinden met Kitchen…',
-    error: 'Kitchen is niet bereikbaar.',
+    connecting: 'Verbinden met Mochi…',
+    error: 'Mochi is niet bereikbaar.',
     saveFailed: 'Die wijziging is niet bewaard. Probeer opnieuw.',
     remaining: (count: number) => (count === 1 ? 'nog 1 artikel' : `nog ${count} artikelen`),
     allDone: 'Alles is gekocht.',

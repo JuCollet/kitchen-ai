@@ -318,7 +318,7 @@ export function PasskeyCard() {
   async function add() {
     setStatus('idle')
     try {
-      await registerPasskey(`Kitchen ${new Date().toISOString().slice(0, 10)}`)
+      await registerPasskey(`Mochi ${new Date().toISOString().slice(0, 10)}`)
       setStatus('added')
       setOnDevice(passkeyIdOnThisDevice())
     } catch (error) {

@@ -28,7 +28,7 @@ class McpServerInfo {
                 new Icon(publicUrl + "/icon-512.png", "image/png", List.of("512x512"), null),
                 new Icon(publicUrl + "/icon-192.png", "image/png", List.of("192x192"), null));
         Implementation info = new Implementation(
-                name, "Kitchen", version, "The cooking memory of your household.", icons, publicUrl);
+                name, "Mochi", version, "The cooking memory of your household.", icons, publicUrl);
         return specification -> specification.serverInfo(info);
     }
 }

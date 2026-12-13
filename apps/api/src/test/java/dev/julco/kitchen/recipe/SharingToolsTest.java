@@ -253,7 +253,7 @@ class SharingToolsTest {
                 "chicken", "")) {
             DocumentContext refused = call(b, "get_shared_recipe", "{\"sharedRecipeId\": \"%s\"}".formatted(other));
             assertThat(refused.read("$.isError", Boolean.class)).as(other).isTrue();
-            assertThat(refused.read("$.content[0].text", String.class)).as(other).contains("Kitchen recipe link");
+            assertThat(refused.read("$.content[0].text", String.class)).as(other).contains("Mochi recipe link");
         }
     }
 

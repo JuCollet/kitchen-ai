@@ -22,13 +22,13 @@ class ProfileTools {
 
     @McpTool(
             name = "update_my_profile",
-            title = "Update my Kitchen profile",
+            title = "Update my Mochi profile",
             description = """
-                    Updates the connected person's own profile in Kitchen: diet, allergies, \
+                    Updates the connected person's own profile in Mochi: diet, allergies, \
                     dislikes, notes, language. Only pass the fields to change; an empty text or \
                     list clears a field. Lists replace the previous ones, so send the complete \
                     list. Allergies are health data: they are refused unless the person allowed \
-                    Kitchen to store them on the Kitchen website, and they are shared with the \
+                    Mochi to store them on the Mochi website, and they are shared with the \
                     other household members so that household menus are safe. Set \
                     onboardingComplete to true once the personal onboarding questions have all \
                     been answered or skipped. Returns the updated profile.""")
@@ -52,7 +52,7 @@ class ProfileTools {
             name = "update_household_profile",
             title = "Update the household profile",
             description = """
-                    Updates the profile shared by the whole household in Kitchen: table size, \
+                    Updates the profile shared by the whole household in Mochi: table size, \
                     cooking goals, budget, maximum hands-on cooking time on weekdays, staples \
                     always at home (never put on shopping lists), notes. Only pass the fields to \
                     change; an empty text or list clears a field, and lists replace the previous \

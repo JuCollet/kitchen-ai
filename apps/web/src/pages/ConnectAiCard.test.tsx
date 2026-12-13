@@ -29,16 +29,16 @@ describe('ConnectAiCard', () => {
     expect(screen.queryByText(/Gemini/)).not.toBeInTheDocument()
   })
 
-  it('opens the Claude steps, with a link that prefills Kitchen, in a new tab', () => {
+  it('opens the Claude steps, with a link that prefills Mochi, in a new tab', () => {
     render(<ConnectAiCard />)
     fireEvent.click(screen.getByRole('button', { name: 'Add to Claude' }))
 
-    const dialog = screen.getByRole('dialog', { name: 'Add Kitchen to Claude' })
+    const dialog = screen.getByRole('dialog', { name: 'Add Mochi to Claude' })
     expect(within(dialog).getAllByRole('listitem')).toHaveLength(4)
     const link = within(dialog).getByRole('link', { name: 'Open Claude' })
     const href = new URL(link.getAttribute('href')!)
     expect(href.hostname).toBe('claude.ai')
-    expect(href.searchParams.get('connectorName')).toBe('Kitchen')
+    expect(href.searchParams.get('connectorName')).toBe('Mochi')
     expect(href.searchParams.get('connectorUrl')).toBe(`${window.location.origin}/mcp`)
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
@@ -48,7 +48,7 @@ describe('ConnectAiCard', () => {
     render(<ConnectAiCard />)
     fireEvent.click(screen.getByRole('button', { name: 'Add to ChatGPT' }))
 
-    const dialog = screen.getByRole('dialog', { name: 'Add Kitchen to ChatGPT' })
+    const dialog = screen.getByRole('dialog', { name: 'Add Mochi to ChatGPT' })
     expect(dialog).toHaveAccessibleDescription(/Business, Enterprise and Edu/)
     fireEvent.click(
       within(dialog).getByRole('button', { name: 'Copy the address and open ChatGPT' }),
@@ -68,7 +68,7 @@ describe('ConnectAiCard', () => {
     render(<ConnectAiCard />)
     fireEvent.click(screen.getByRole('button', { name: 'Add to Muse' }))
 
-    const dialog = screen.getByRole('dialog', { name: 'Add Kitchen to Muse' })
+    const dialog = screen.getByRole('dialog', { name: 'Add Mochi to Muse' })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Copy the instruction' }))
     expect(writeText).toHaveBeenCalledWith(
       `Create a custom connector for the remote MCP server ${window.location.origin}/mcp (Streamable HTTP, OAuth) and save it as a skill.`,
