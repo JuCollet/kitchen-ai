@@ -30,7 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 class McpAppsTest {
 
-    private static final String WIDGET = "ui://kitchen/shopping-list.html";
+    private static final String WIDGET = "ui://mochi/shopping-list.html";
 
     @Autowired MockMvc mvc;
     @Autowired EntityManager em;

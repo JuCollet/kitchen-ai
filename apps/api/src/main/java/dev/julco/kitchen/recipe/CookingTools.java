@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 @Component
 class CookingTools {
 
-    static final String WIDGET_URI = "ui://kitchen/cooking.html";
+    static final String WIDGET_URI = "ui://mochi/cooking.html";
 
     private static final String NOT_FOUND =
             "Recipe not found in this household's book: use search_recipes to get the ids.";

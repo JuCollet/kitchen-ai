@@ -24,7 +24,7 @@ import org.springframework.stereotype.Component;
 @Component
 class ShoppingListTools {
 
-    static final String WIDGET_URI = "ui://kitchen/shopping-list.html";
+    static final String WIDGET_URI = "ui://mochi/shopping-list.html";
 
     private static final String NOT_FOUND = "Shopping list not found in this household: get_context gives the "
             + "latest one; create one with create_shopping_list.";

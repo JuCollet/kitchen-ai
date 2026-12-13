@@ -43,7 +43,7 @@ describe('ConsentPage', () => {
 
   function renderPage() {
     return render(
-      <MemoryRouter initialEntries={['/consent?client_id=abc&state=xyz&scope=kitchen']}>
+      <MemoryRouter initialEntries={['/consent?client_id=abc&state=xyz&scope=mochi']}>
         <ConsentPage />
       </MemoryRouter>,
     )
@@ -59,7 +59,7 @@ describe('ConsentPage', () => {
     expect(screen.getByText('claude.ai')).toBeInTheDocument()
     const [allow, deny] = container.querySelectorAll('form')
     expect(allow).toHaveAttribute('action', '/oauth2/authorize')
-    expect(allow?.querySelector('input[name="scope"]')).toHaveValue('kitchen')
+    expect(allow?.querySelector('input[name="scope"]')).toHaveValue('mochi')
     expect(deny?.querySelector('input[name="scope"]')).toBeNull()
     expect(await screen.findByText(/You allowed Mochi to store your allergies/)).toBeInTheDocument()
   })

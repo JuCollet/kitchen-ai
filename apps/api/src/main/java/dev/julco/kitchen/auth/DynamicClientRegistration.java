@@ -26,7 +26,7 @@ import org.springframework.core.convert.converter.Converter;
 final class DynamicClientRegistration {
 
     /** The only scope: full access to the person's household, through the MCP tools. */
-    static final String SCOPE = "kitchen";
+    static final String SCOPE = "mochi";
 
     static final Duration ACCESS_TOKEN_TTL = Duration.ofHours(1);
     static final Duration REFRESH_TOKEN_TTL = Duration.ofDays(30);

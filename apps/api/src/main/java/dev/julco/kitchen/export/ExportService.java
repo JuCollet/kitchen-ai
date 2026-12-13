@@ -106,7 +106,7 @@ public class ExportService {
             return Optional.empty();
         }
         // Outside any transaction: the database connection is not held while Chromium works.
-        return Optional.of(new RenderedPdf(renderer.htmlToPdf(html), "kitchen-menu.pdf"));
+        return Optional.of(new RenderedPdf(renderer.htmlToPdf(html), "mochi-menu.pdf"));
     }
 
     /** Expired links are useless; their rows go away every hour. */
