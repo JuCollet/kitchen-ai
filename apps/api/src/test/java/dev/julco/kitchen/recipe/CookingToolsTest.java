@@ -28,7 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 class CookingToolsTest {
 
-    private static final String WIDGET = "ui://kitchen/cooking.html";
+    private static final String WIDGET = "ui://mochi/cooking.html";
 
     @Autowired MockMvc mvc;
     @Autowired EntityManager em;

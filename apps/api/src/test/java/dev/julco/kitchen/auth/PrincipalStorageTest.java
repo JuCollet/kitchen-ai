@@ -86,7 +86,7 @@ class PrincipalStorageTest {
                 .clientAuthenticationMethod(ClientAuthenticationMethod.NONE)
                 .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
                 .redirectUri("https://ai.example/callback")
-                .scopes(scopes -> scopes.addAll(List.of("kitchen")))
+                .scopes(scopes -> scopes.addAll(List.of("mochi")))
                 .build();
         clients.save(client);
         OAuth2Authorization authorization = OAuth2Authorization.withRegisteredClient(client)

@@ -87,7 +87,7 @@ class McpOAuthFlowTest {
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.resource").value(RESOURCE))
                     .andExpect(jsonPath("$.authorization_servers[0]").value(ISSUER))
-                    .andExpect(jsonPath("$.scopes_supported", hasItem("kitchen")))
+                    .andExpect(jsonPath("$.scopes_supported", hasItem("mochi")))
                     .andExpect(jsonPath("$.tls_client_certificate_bound_access_tokens").value(false));
         }
     }
@@ -110,7 +110,7 @@ class McpOAuthFlowTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.client_id").exists())
                 .andExpect(jsonPath("$.grant_types", not(hasItem("client_credentials"))))
-                .andExpect(jsonPath("$.scope").value("kitchen"));
+                .andExpect(jsonPath("$.scope").value("mochi"));
     }
 
     @Test
@@ -307,7 +307,7 @@ class McpOAuthFlowTest {
         String callback = mvc.perform(post("/oauth2/authorize").with(person)
                         .param("client_id", clientId)
                         .param("state", consent.get("state"))
-                        .param("scope", "kitchen"))
+                        .param("scope", "mochi"))
                 .andExpect(status().is3xxRedirection())
                 .andReturn().getResponse().getHeader(HttpHeaders.LOCATION);
         assertThat(callback).startsWith(REDIRECT_URI);
@@ -366,7 +366,7 @@ class McpOAuthFlowTest {
                 .queryParam("response_type", "code")
                 .queryParam("client_id", clientId)
                 .queryParam("redirect_uri", REDIRECT_URI)
-                .queryParam("scope", "kitchen")
+                .queryParam("scope", "mochi")
                 .queryParam("state", "client-state")
                 .queryParam("resource", RESOURCE)
                 .queryParam("code_challenge", pkce.challenge())

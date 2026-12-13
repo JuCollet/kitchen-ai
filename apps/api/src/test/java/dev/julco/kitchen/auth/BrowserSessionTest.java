@@ -159,7 +159,7 @@ class BrowserSessionTest {
                 .queryParam("response_type", "code")
                 .queryParam("client_id", registeredAiClient())
                 .queryParam("redirect_uri", "https://claude.ai/api/mcp/auth_callback")
-                .queryParam("scope", "kitchen")
+                .queryParam("scope", "mochi")
                 .queryParam("state", "client-state")
                 .queryParam("resource", "http://localhost:5173/mcp")
                 .queryParam("code_challenge", "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
