@@ -34,7 +34,7 @@ export function HomePage() {
               components={{ name: <strong className="font-extrabold" /> }}
             />
           </h1>
-          <p className="mt-5 max-w-2xl text-balance text-base leading-relaxed sm:text-xl">
+          <p className="mt-5 max-w-3xl text-pretty text-base leading-relaxed sm:text-xl">
             {t('home.subtitle')}
           </p>
           <StartLink className="mt-8" />
