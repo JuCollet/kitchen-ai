@@ -13,6 +13,7 @@ import dev.julco.kitchen.HouseholdFixture;
 import dev.julco.kitchen.TestcontainersConfiguration;
 import dev.julco.kitchen.user.AppUser;
 import jakarta.persistence.EntityManager;
+import jakarta.servlet.http.Cookie;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -99,6 +100,24 @@ class BrowserSessionTest {
     void an_unknown_session_cookie_is_not_signed_in() throws Exception {
         mvc.perform(get("/api/me").with(SessionCookie.of("00000000-0000-0000-0000-000000000000")))
                 .andExpect(status().isUnauthorized());
+    }
+
+    /**
+     * A KITCHEN_SESSION cookie left by the in-memory sessions of before: Tomcat's 32 hexadecimal
+     * characters are valid base64, and "AAAA" decodes to three zero bytes, which PostgreSQL refuses
+     * in a query parameter. Such a cookie is ignored: no 500, and sign-in starts a new session.
+     */
+    @Test
+    void a_cookie_from_the_in_memory_sessions_is_ignored_instead_of_failing() throws Exception {
+        Cookie legacy = new Cookie(SessionCookie.NAME, "AAAA0123456789ABCDEF0123456789AB");
+
+        mvc.perform(get("/api/me").cookie(legacy)).andExpect(status().isUnauthorized());
+
+        SessionCookie browser = new SessionCookie();
+        browser.keep(mvc.perform(get("/oauth2/authorization/google").cookie(legacy)))
+                .andExpect(status().is3xxRedirection());
+        assertThat(BrowserSessions.isSessionId(browser.sessionId())).isTrue();
+        assertThat(count(browser.sessionId())).isEqualTo(1);
     }
 
     @Test

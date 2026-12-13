@@ -1,6 +1,9 @@
 package dev.julco.kitchen.auth;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.time.Duration;
+import java.util.List;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.BeanClassLoaderAware;
@@ -43,6 +46,9 @@ class BrowserSessions implements BeanClassLoaderAware {
 
     private static final Logger log = LoggerFactory.getLogger(BrowserSessions.class);
 
+    private static final Pattern SESSION_ID =
+            Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");
+
     private ClassLoader classLoader = BrowserSessions.class.getClassLoader();
 
     @Override
@@ -50,11 +56,25 @@ class BrowserSessions implements BeanClassLoaderAware {
         this.classLoader = classLoader;
     }
 
-    /** KITCHEN_SESSION, HttpOnly, Secure, SameSite=Lax: see server.servlet.session.cookie. */
+    /**
+     * KITCHEN_SESSION, HttpOnly, Secure, SameSite=Lax: see server.servlet.session.cookie.
+     *
+     * <p>Only a value that decodes to a Spring Session id (a UUID) is looked up in the database.
+     * The cookie holds the id in base64, and any other value is ignored as if there were no
+     * cookie: the browser gets a new session. Without this check, a cookie of the same name from
+     * before sessions moved to PostgreSQL (Tomcat's 32 hexadecimal characters, which are also valid
+     * base64) decodes to random bytes. When those bytes contain a zero byte, PostgreSQL rejects the
+     * query and every request from that browser fails with a 500, sign-in included.
+     */
     @Bean
     DefaultCookieSerializer cookieSerializer(ServerProperties server) {
         Cookie cookie = server.getServlet().getSession().getCookie();
-        DefaultCookieSerializer serializer = new DefaultCookieSerializer();
+        DefaultCookieSerializer serializer = new DefaultCookieSerializer() {
+            @Override
+            public List<String> readCookieValues(HttpServletRequest request) {
+                return super.readCookieValues(request).stream().filter(BrowserSessions::isSessionId).toList();
+            }
+        };
         PropertyMapper map = PropertyMapper.get();
         map.from(cookie::getName).to(serializer::setCookieName);
         map.from(cookie::getDomain).to(serializer::setDomainName);
@@ -64,6 +84,11 @@ class BrowserSessions implements BeanClassLoaderAware {
         map.from(cookie::getMaxAge).asInt(Duration::getSeconds).to(serializer::setCookieMaxAge);
         map.from(cookie::getSameSite).to(sameSite -> serializer.setSameSite(sameSite.attributeValue()));
         return serializer;
+    }
+
+    /** Spring Session JDBC ids are random UUIDs, in lowercase. */
+    static boolean isSessionId(String value) {
+        return SESSION_ID.matcher(value).matches();
     }
 
     /** 30 days since the last request: see server.servlet.session.timeout. */
