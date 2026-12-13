@@ -22,7 +22,7 @@
   },
   "account": {
     "title": "Mon compte",
-    "signedInAs": "Connecté en tant que {{name}} ({{email}})",
+    "greeting": "Bonjour {{name}} !",
     "signOut": "Se déconnecter",
     "noHousehold": "Vous ne faites encore partie d'aucun foyer. Créez-en un, ou demandez un lien d'invitation à un membre.",
     "householdName": "Nom du foyer",

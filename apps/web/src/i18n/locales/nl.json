@@ -22,7 +22,7 @@
   },
   "account": {
     "title": "Mijn account",
-    "signedInAs": "Aangemeld als {{name}} ({{email}})",
+    "greeting": "Hallo {{name}}!",
     "signOut": "Afmelden",
     "noHousehold": "Je hoort nog bij geen enkel huishouden. Maak er een aan, of vraag een lid om een uitnodigingslink.",
     "householdName": "Naam van het huishouden",

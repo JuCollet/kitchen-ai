@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import logo from '@/assets/logo-mochi.svg'
 
 /** The mochi. logo, linking back to the home page. */
-function LogoLink() {
+export function LogoLink() {
   return (
     <Link
       to="/"

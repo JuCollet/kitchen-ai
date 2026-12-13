@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { useLayoutEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { AccountPage } from '@/pages/AccountPage'
 import { ConsentPage } from '@/pages/ConsentPage'
 import { HomePage } from '@/pages/HomePage'
@@ -24,10 +25,23 @@ export function AppRoutes() {
 
 const queryClient = new QueryClient()
 
+/**
+ * Every new page opens at its top. The browser keeps the scroll position on in-app navigation
+ * (e.g. signing out from the bottom of the account page landed at the bottom of the home page).
+ */
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <ScrollToTop />
         <AppRoutes />
       </BrowserRouter>
     </QueryClientProvider>

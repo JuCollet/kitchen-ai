@@ -49,7 +49,7 @@ export function ConnectAiCard() {
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <p className="text-sm text-muted-foreground">{t('connect.intro')}</p>
-        <div className="flex flex-col items-center gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <ConnectDialog
             trigger={
               <Button variant="claude" size="sm">
@@ -104,12 +104,7 @@ export function ConnectAiCard() {
             </Button>
           </ConnectDialog>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => copy(url, 'url')}
-          className="self-center"
-        >
+        <Button variant="outline" size="sm" onClick={() => copy(url, 'url')} className="self-start">
           {copied === 'url' ? t('account.copied') : t('connect.copyUrl')}
         </Button>
       </CardContent>

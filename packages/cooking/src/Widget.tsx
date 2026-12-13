@@ -15,7 +15,7 @@ export function Widget() {
   const [context, setContext] = useState<McpUiHostContext | undefined>()
 
   const { app, isConnected, error } = useApp({
-    appInfo: { name: 'kitchen-cooking', version: '1.0.0' },
+    appInfo: { name: 'mochi-cooking', version: '1.0.0' },
     capabilities: {},
     // Handlers must be set before the handshake: the host may send the result right after it.
     onAppCreated: (created: App) => {
