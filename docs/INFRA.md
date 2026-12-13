@@ -89,6 +89,7 @@ The machine is indirectly exposed to the internet: if it were compromised, it mu
 - Retention: 30 days of daily backups, to be stated in the privacy policy.
 - **Mandatory restore test** before opening to testers, then every quarter, into a temporary database.
 - Also back up: the manifests (already in Git) and the keys needed to decrypt secrets (outside the cluster, in a password manager).
+- The dumps include the browser sessions (`spring_session`, since 13 December 2026): a session id is a credential for 30 days, one more reason the dumps are encrypted. A restore into the real database brings back the sessions of that day; the restore test uses a temporary database, never the live one.
 
 ## 8. Cloudflare
 

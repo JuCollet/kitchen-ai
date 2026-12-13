@@ -37,7 +37,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.mock.web.MockHttpSession;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -60,6 +60,7 @@ class PasskeyTest {
 
     @Autowired MockMvc mvc;
     @Autowired EntityManager em;
+    @Autowired JdbcTemplate jdbc;
 
     @Test
     void the_phone_shows_the_persons_email_and_name_and_kitchen_never_the_user_id() throws Exception {
@@ -77,8 +78,8 @@ class PasskeyTest {
     void the_user_handle_stays_the_same_across_registrations() throws Exception {
         AppUser user = HouseholdFixture.createUser(em, "Nina");
 
-        String first = registrationOptions(user, new MockHttpSession());
-        String second = registrationOptions(user, new MockHttpSession());
+        String first = registrationOptions(user, new SessionCookie());
+        String second = registrationOptions(user, new SessionCookie());
 
         assertThat(JsonPath.<String>read(second, "$.user.id")).isEqualTo(JsonPath.read(first, "$.user.id"));
     }
@@ -88,31 +89,36 @@ class PasskeyTest {
         AppUser user = HouseholdFixture.createUser(em, "Nina");
         SoftwareAuthenticator phone = new SoftwareAuthenticator();
 
-        MockHttpSession registration = new MockHttpSession();
+        // The challenges are kept in the session between the two requests of each ceremony.
+        SessionCookie registration = new SessionCookie();
         String creationOptions = registrationOptions(user, registration);
-        mvc.perform(post("/webauthn/register").session(registration).with(csrf()).with(signedIn(user))
+        registration.keep(mvc.perform(post("/webauthn/register").with(registration).with(csrf()).with(signedIn(user))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(phone.register(creationOptions, "Kitchen 2026-12-12")))
+                        .content(phone.register(creationOptions, "Kitchen 2026-12-12"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true));
 
-        MockHttpSession signIn = new MockHttpSession();
-        String requestOptions = mvc.perform(post("/webauthn/authenticate/options").session(signIn).with(csrf()))
+        SessionCookie signIn = new SessionCookie();
+        String requestOptions = signIn.keep(mvc.perform(post("/webauthn/authenticate/options").with(signIn).with(csrf())))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        mvc.perform(post("/login/webauthn").session(signIn).with(csrf())
+        signIn.keep(mvc.perform(post("/login/webauthn").with(signIn).with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(phone.signIn(requestOptions)))
+                        .content(phone.signIn(requestOptions))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.authenticated").value(true));
 
-        mvc.perform(get("/api/me").session(signIn))
+        mvc.perform(get("/api/me").with(signIn))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.user.email").value(user.getEmail()));
+        // The session is stored in PostgreSQL under the Kitchen user id, never the email.
+        assertThat(jdbc.queryForObject(
+                        "select principal_name from spring_session where session_id = ?", String.class, signIn.sessionId()))
+                .isEqualTo(user.getId().toString());
     }
 
-    private String registrationOptions(AppUser user, MockHttpSession session) throws Exception {
-        return mvc.perform(post("/webauthn/register/options").session(session).with(csrf()).with(signedIn(user)))
+    private String registrationOptions(AppUser user, SessionCookie session) throws Exception {
+        return session.keep(mvc.perform(post("/webauthn/register/options").with(session).with(csrf()).with(signedIn(user))))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
     }
