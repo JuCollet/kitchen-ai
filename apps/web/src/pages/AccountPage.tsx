@@ -127,8 +127,9 @@ function AccountShell({ action, children }: { action?: ReactNode; children: Reac
 }
 
 /**
- * A yellow welcome, Mochi standing in the corner and waving, the top of its head over the panel's
- * edge (the panel leaves it room above).
+ * A yellow welcome, Mochi waving on the right: centred in the panel on phones; on wide screens
+ * standing at the bottom, the top of its head a little over the panel's edge (the panel leaves it
+ * room above).
  */
 function Greeting({ name, email }: { name: string; email: string }) {
   const { t } = useTranslation()
@@ -142,7 +143,7 @@ function Greeting({ name, email }: { name: string; email: string }) {
         </h1>
         <p className="mt-2 text-sm break-all text-ink/70">{email}</p>
       </div>
-      <picture className="pointer-events-none absolute right-3 bottom-3 w-40 sm:right-10 sm:bottom-3 sm:w-52">
+      <picture className="pointer-events-none absolute top-1/2 right-4 w-32 -translate-y-1/2 sm:top-auto sm:right-10 sm:bottom-4 sm:w-48 sm:translate-y-0">
         <source srcSet={mochiAvif} type="image/avif" />
         <img src={mochiPng} alt="" className="h-auto w-full" width={560} height={496} />
       </picture>
