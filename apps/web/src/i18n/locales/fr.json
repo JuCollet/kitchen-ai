@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Connexion",
-    "intro": "Votre compte Kitchen se crée avec Google. Vous pourrez ensuite ajouter une passkey pour vous connecter sans Google.",
+    "intro": "Votre compte Mochi se crée avec Google. Vous pourrez ensuite ajouter une passkey pour vous connecter sans Google.",
     "google": "Se connecter",
     "failed": "La connexion a échoué. Réessayez."
   },
@@ -41,7 +41,7 @@
     "passkeyIntro": "Une passkey vous permet de vous connecter sur cet appareil sans Google.",
     "addPasskey": "Ajouter une passkey",
     "passkeyAdded": "Passkey ajoutée. Vous pouvez maintenant vous connecter avec.",
-    "passkeyExists": "Cet appareil ou votre gestionnaire de mots de passe a déjà une passkey Kitchen pour votre compte. Vous pouvez déjà vous connecter avec.",
+    "passkeyExists": "Cet appareil ou votre gestionnaire de mots de passe a déjà une passkey Mochi pour votre compte. Vous pouvez déjà vous connecter avec.",
     "passkeyCancelled": "Ajout de la passkey annulé.",
     "passkeyOnDevice": "Ce navigateur a une passkey pour votre compte : « Commencer » vous connecte sans Google.",
     "deletePasskey": "Supprimer la passkey",
@@ -50,14 +50,14 @@
     "passkeyUnsupported": "Ce navigateur ne gère pas les passkeys.",
     "passkeyFailed": "La passkey n'a pas pu être ajoutée.",
     "healthDataTitle": "Allergies et intolérances",
-    "healthDataOff": "Kitchen n'enregistre pas vos allergies et intolérances. Si vous l'autorisez, elles sont visibles par les autres membres de votre foyer et par leurs IA, pour que les menus du foyer soient sans risque pour vous.",
-    "healthDataOn": "Kitchen enregistre vos allergies et intolérances, et les partage avec les autres membres de votre foyer et leurs IA.",
+    "healthDataOff": "Mochi n'enregistre pas vos allergies et intolérances. Si vous l'autorisez, elles sont visibles par les autres membres de votre foyer et par leurs IA, pour que les menus du foyer soient sans risque pour vous.",
+    "healthDataOn": "Mochi enregistre vos allergies et intolérances, et les partage avec les autres membres de votre foyer et leurs IA.",
     "allowHealthData": "Autoriser l'enregistrement",
     "withdrawHealthData": "Retirer et effacer",
     "signOutFailed": "La déconnexion a échoué : vous êtes toujours connecté. Réessayez.",
     "activity": {
       "title": "Utilisateurs actifs",
-      "intro": "Seuls les admins de Kitchen voient cette carte. Les personnes qui ont utilisé Kitchen depuis leur IA ou se sont connectées au site ; uniquement des nombres.",
+      "intro": "Seuls les admins de Mochi voient cette carte. Les personnes qui ont utilisé Mochi depuis leur IA ou se sont connectées au site ; uniquement des nombres.",
       "day": "Aujourd'hui",
       "week": "7 jours",
       "month": "30 jours",
@@ -72,7 +72,7 @@
   },
   "join": {
     "title": "Rejoindre un foyer",
-    "intro": "Vous avez été invité à rejoindre un foyer sur Kitchen.",
+    "intro": "Vous avez été invité à rejoindre un foyer sur Mochi.",
     "signInFirst": "Se connecter pour accepter",
     "accept": "Rejoindre le foyer",
     "notFound": "Cette invitation est invalide, déjà utilisée ou expirée.",
@@ -80,14 +80,14 @@
   },
   "consent": {
     "title": "Connecter une IA",
-    "intro": "{{client}} demande l'accès à votre foyer Kitchen : profils, appareils, recettes, menus, listes de courses et garde-manger. Elle pourra les lire et les modifier en votre nom.",
+    "intro": "{{client}} demande l'accès à votre foyer Mochi : profils, appareils, recettes, menus, listes de courses et garde-manger. Elle pourra les lire et les modifier en votre nom.",
     "destination": "L'accès sera donné à :",
-    "warning": "Continuez uniquement si c'est vous qui ajoutez Kitchen à cette IA, maintenant.",
+    "warning": "Continuez uniquement si c'est vous qui ajoutez Mochi à cette IA, maintenant.",
     "allow": "Autoriser",
     "deny": "Refuser",
     "notFound": "Cette demande de connexion est invalide ou a expiré. Recommencez depuis votre IA.",
-    "healthData": "J'autorise Kitchen à enregistrer mes allergies et intolérances. Ce sont des données de santé : elles seront visibles par les autres membres de mon foyer et par leurs IA, pour que les menus du foyer soient sans risque pour moi. Je peux retirer ce consentement à tout moment sur la page de mon compte, ce qui les efface.",
-    "healthDataGiven": "Vous avez autorisé Kitchen à enregistrer vos allergies et intolérances. Vous pouvez retirer ce consentement sur la page de votre compte."
+    "healthData": "J'autorise Mochi à enregistrer mes allergies et intolérances. Ce sont des données de santé : elles seront visibles par les autres membres de mon foyer et par leurs IA, pour que les menus du foyer soient sans risque pour moi. Je peux retirer ce consentement à tout moment sur la page de mon compte, ce qui les efface.",
+    "healthDataGiven": "Vous avez autorisé Mochi à enregistrer vos allergies et intolérances. Vous pouvez retirer ce consentement sur la page de votre compte."
   },
   "shoppingList": {
     "title": "Liste de courses",
@@ -97,34 +97,34 @@
   },
   "connect": {
     "title": "Connecter votre IA",
-    "intro": "Ajoutez Kitchen comme connecteur dans votre assistant IA. Il vous demandera ensuite de vous connecter à Kitchen et d'autoriser l'accès à votre foyer.",
+    "intro": "Ajoutez Mochi comme connecteur dans votre assistant IA. Il vous demandera ensuite de vous connecter à Mochi et d'autoriser l'accès à votre foyer.",
     "claude": {
       "button": "Ajouter à Claude",
-      "title": "Ajouter Kitchen à Claude",
+      "title": "Ajouter Mochi à Claude",
       "open": "Ouvrir Claude",
-      "step1": "Cliquez sur « Ouvrir Claude » ci-dessous : Claude ouvre la fenêtre d'ajout d'un connecteur, déjà remplie avec le nom Kitchen et son adresse.",
+      "step1": "Cliquez sur « Ouvrir Claude » ci-dessous : Claude ouvre la fenêtre d'ajout d'un connecteur, déjà remplie avec le nom Mochi et son adresse.",
       "step2": "Vérifiez le nom et l'adresse, puis cliquez sur « Ajouter ».",
-      "step3": "Claude ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step3": "Claude ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
       "step4": "C'est prêt. Dans une conversation, demandez par exemple « Qu'est-ce qu'on mange ce soir ? »."
     },
     "chatgpt": {
       "button": "Ajouter à ChatGPT",
-      "title": "Ajouter Kitchen à ChatGPT",
+      "title": "Ajouter Mochi à ChatGPT",
       "note": "Réservé aux comptes ChatGPT Business, Enterprise et Edu, sur chatgpt.com.",
       "copyAndOpen": "Copier l'adresse et ouvrir ChatGPT",
-      "step1": "Cliquez sur « Copier l'adresse et ouvrir ChatGPT » ci-dessous : l'adresse de Kitchen est copiée et la page Plugins de ChatGPT s'ouvre.",
+      "step1": "Cliquez sur « Copier l'adresse et ouvrir ChatGPT » ci-dessous : l'adresse de Mochi est copiée et la page Plugins de ChatGPT s'ouvre.",
       "step2": "Sur cette page, cliquez sur +, puis sur « Ajouter un serveur MCP personnalisé ».",
       "step3": "Collez l'adresse, puis validez.",
-      "step4": "ChatGPT ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser »."
+      "step4": "ChatGPT ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser »."
     },
     "muse": {
       "button": "Ajouter à Muse",
-      "title": "Ajouter Kitchen à Muse",
+      "title": "Ajouter Mochi à Muse",
       "copy": "Copier l'instruction",
       "instruction": "Crée un connecteur personnalisé pour le serveur MCP distant {{url}} (Streamable HTTP, OAuth) et enregistre-le comme skill.",
-      "step1": "Cliquez sur « Copier l'instruction » ci-dessous : elle contient l'adresse de Kitchen.",
+      "step1": "Cliquez sur « Copier l'instruction » ci-dessous : elle contient l'adresse de Mochi.",
       "step2": "Ouvrez une conversation avec Muse, collez l'instruction et envoyez-la.",
-      "step3": "Muse ouvre la page de Kitchen : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step3": "Muse ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
       "step4": "C'est prêt. Demandez par exemple à Muse « Qu'est-ce qu'on mange ce soir ? »."
     },
     "copyUrl": "Copier l'URL MCP",
@@ -152,12 +152,12 @@
     "fiber": "{{grams}} g de fibres",
     "source": "Source :",
     "addTitle": "Ajoutez-la à votre carnet de recettes",
-    "addIntro": "Copiez cette phrase dans votre assistant IA : il ajoutera la recette au carnet Kitchen de votre foyer.",
-    "prompt": "Ajoute cette recette Kitchen à mon carnet : {{link}}",
+    "addIntro": "Copiez cette phrase dans votre assistant IA : il ajoutera la recette au carnet Mochi de votre foyer.",
+    "prompt": "Ajoute cette recette Mochi à mon carnet : {{link}}",
     "copy": "Copier",
     "copied": "Copié",
-    "getKitchenTitle": "Gardez cette recette avec Kitchen",
-    "getKitchenIntro": "Kitchen est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT, Muse…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
-    "getKitchen": "Ajouter Kitchen à mon IA"
+    "getKitchenTitle": "Gardez cette recette avec Mochi",
+    "getKitchenIntro": "Mochi est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT, Muse…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
+    "getKitchen": "Ajouter Mochi à mon IA"
   }
 }

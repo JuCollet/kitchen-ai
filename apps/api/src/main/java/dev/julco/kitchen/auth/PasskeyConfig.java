@@ -38,7 +38,7 @@ import org.springframework.security.web.webauthn.management.Webauthn4JRelyingPar
 class PasskeyConfig {
 
     /** Shown by the phone or password manager as the site the passkey belongs to. */
-    static final String RELYING_PARTY_NAME = "Kitchen";
+    static final String RELYING_PARTY_NAME = "Mochi";
 
     /** Passkeys stored in PostgreSQL (tables from migration V3) instead of in memory. */
     @Bean

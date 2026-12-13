@@ -46,7 +46,7 @@ class McpSecurityConfig {
                                         .resource(kitchen.mcpResource())
                                         .authorizationServer(kitchen.issuer())
                                         .scope(DynamicClientRegistration.SCOPE)
-                                        .resourceName("Kitchen")
+                                        .resourceName("Mochi")
                                         // Spring announces certificate-bound tokens by default; ours
                                         // are plain bearer tokens.
                                         .tlsClientCertificateBoundAccessTokens(false))))

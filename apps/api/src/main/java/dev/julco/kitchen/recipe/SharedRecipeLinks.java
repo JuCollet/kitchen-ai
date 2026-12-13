@@ -69,7 +69,7 @@ public class SharedRecipeLinks {
     }
 
     private InvalidInputException invalid() {
-        return new InvalidInputException("Expected a shared recipe id (from search_shared_recipes) or a Kitchen "
+        return new InvalidInputException("Expected a shared recipe id (from search_shared_recipes) or a Mochi "
                 + "recipe link like " + publicUrl + "/r/<id>.");
     }
 }

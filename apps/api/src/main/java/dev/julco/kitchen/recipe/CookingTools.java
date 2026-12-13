@@ -39,7 +39,7 @@ class CookingTools {
             name = "start_cooking",
             title = "Show a recipe in cooking mode",
             description = """
-                    Shows a recipe of the household's book in Kitchen's cooking view: one step at \
+                    Shows a recipe of the household's book in Mochi's cooking view: one step at \
                     a time with large text, a timer on each step that has a duration, checkable \
                     ingredients scaled to the servings cooked, and the appliance settings. Use it \
                     whenever the person wants to see or cook a recipe of the book: they start \
@@ -54,7 +54,7 @@ class CookingTools {
             @McpToolParam(required = false, description = "Number of servings cooked, 1 to 50; omit for the recipe's own.")
                     Integer servings) {
         return runner.run(NOT_FOUND, member -> new CookingResult(recipes.cooking(member, recipeId, servings)),
-                result -> "Kitchen's cooking view now shows \"" + result.recipe().title() + "\" for "
+                result -> "Mochi's cooking view now shows \"" + result.recipe().title() + "\" for "
                         + result.recipe().servings() + " servings, step by step with timers. Do not write the "
                         + "recipe out again; answer the person's questions about it if they ask (get_recipe has "
                         + "the details). When they are done, offer to rate it and to update the pantry.");
@@ -63,7 +63,7 @@ class CookingTools {
     @McpResource(
             uri = WIDGET_URI,
             name = "cooking_widget",
-            title = "Kitchen cooking mode",
+            title = "Mochi cooking mode",
             description = "A recipe step by step, with timers (MCP App).",
             mimeType = McpApps.MIME_TYPE,
             metaProvider = WidgetResourceMeta.class)

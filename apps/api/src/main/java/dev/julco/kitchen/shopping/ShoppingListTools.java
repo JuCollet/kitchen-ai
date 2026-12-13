@@ -121,7 +121,7 @@ class ShoppingListTools {
     @McpResource(
             uri = WIDGET_URI,
             name = "shopping_list_widget",
-            title = "Kitchen shopping list",
+            title = "Mochi shopping list",
             description = "Interactive shopping list of the household (MCP App).",
             mimeType = McpApps.MIME_TYPE,
             metaProvider = WidgetResourceMeta.class)

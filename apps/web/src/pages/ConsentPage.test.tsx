@@ -54,16 +54,14 @@ describe('ConsentPage', () => {
     const { container } = renderPage()
 
     expect(
-      await screen.findByText(/Claude asks to access your Kitchen household/),
+      await screen.findByText(/Claude asks to access your Mochi household/),
     ).toBeInTheDocument()
     expect(screen.getByText('claude.ai')).toBeInTheDocument()
     const [allow, deny] = container.querySelectorAll('form')
     expect(allow).toHaveAttribute('action', '/oauth2/authorize')
     expect(allow?.querySelector('input[name="scope"]')).toHaveValue('kitchen')
     expect(deny?.querySelector('input[name="scope"]')).toBeNull()
-    expect(
-      await screen.findByText(/You allowed Kitchen to store your allergies/),
-    ).toBeInTheDocument()
+    expect(await screen.findByText(/You allowed Mochi to store your allergies/)).toBeInTheDocument()
   })
 
   it('asks for health data consent unticked, and saves it before allowing the AI', async () => {

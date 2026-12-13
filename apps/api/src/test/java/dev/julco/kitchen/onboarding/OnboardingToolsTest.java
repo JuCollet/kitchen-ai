@@ -130,6 +130,6 @@ class OnboardingToolsTest {
         DocumentContext result = mcp.call(loner.getId(), "get_context", "{}");
 
         assertThat(result.read("$.isError", Boolean.class)).isTrue();
-        assertThat(result.read("$.content[0].text", String.class)).contains("does not belong to a Kitchen household");
+        assertThat(result.read("$.content[0].text", String.class)).contains("does not belong to a Mochi household");
     }
 }

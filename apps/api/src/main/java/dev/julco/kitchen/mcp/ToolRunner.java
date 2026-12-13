@@ -66,8 +66,8 @@ public class ToolRunner {
         activity.recordActivity(currentUsers.authenticatedUser());
         CurrentMember member = currentUsers.currentMember().orElse(null);
         if (member == null) {
-            return error("This person does not belong to a Kitchen household yet. They can create one, "
-                    + "or join one with an invitation link from a member, on the Kitchen website: " + publicUrl);
+            return error("This person does not belong to a Mochi household yet. They can create one, "
+                    + "or join one with an invitation link from a member, on the Mochi website: " + publicUrl);
         }
         try {
             T result = body.apply(member);
@@ -81,7 +81,7 @@ public class ToolRunner {
         } catch (RuntimeException e) {
             // The type only: the message could contain personal data.
             log.error("MCP tool failed with {}", e.getClass().getName());
-            return error("Kitchen had an internal error. Nothing was saved; try again later.");
+            return error("Mochi had an internal error. Nothing was saved; try again later.");
         }
     }
 

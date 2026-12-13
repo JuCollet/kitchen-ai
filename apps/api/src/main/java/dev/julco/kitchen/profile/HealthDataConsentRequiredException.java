@@ -9,7 +9,7 @@ import dev.julco.kitchen.common.InvalidInputException;
 public class HealthDataConsentRequiredException extends InvalidInputException {
 
     public HealthDataConsentRequiredException() {
-        super("Allergies are health data: the person must first allow Kitchen to store them, on their "
-                + "account page of the Kitchen website. Do not store them anywhere else.");
+        super("Allergies are health data: the person must first allow Mochi to store them, on their "
+                + "account page of the Mochi website. Do not store them anywhere else.");
     }
 }

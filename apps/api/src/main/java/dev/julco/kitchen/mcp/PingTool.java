@@ -28,19 +28,19 @@ class PingTool {
 
     @McpTool(
             name = "ping",
-            description = "Checks the connection to Kitchen, the household's cooking memory. "
+            description = "Checks the connection to Mochi, the household's cooking memory. "
                     + "Returns the name of the connected person's household. Takes no arguments.")
     String ping() {
         // The only tool that does not go through ToolRunner, which records the others.
         activity.recordActivity(currentUsers.authenticatedUser());
         return currentUsers.currentMember()
                 .map(this::connected)
-                .orElse("Kitchen is connected, but this person does not belong to a household yet. "
-                        + "They can create one or join one with an invitation link on the Kitchen website.");
+                .orElse("Mochi is connected, but this person does not belong to a household yet. "
+                        + "They can create one or join one with an invitation link on the Mochi website.");
     }
 
     private String connected(CurrentMember member) {
         HouseholdSummary household = households.getHousehold(member);
-        return "Kitchen is connected. Household: " + household.name() + ".";
+        return "Mochi is connected. Household: " + household.name() + ".";
     }
 }
