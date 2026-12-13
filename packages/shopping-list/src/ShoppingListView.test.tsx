@@ -64,7 +64,7 @@ describe('withChecked', () => {
 
 describe('listOf', () => {
   it('reads a tool result and refuses anything else', () => {
-    expect(listOf({ list, pageUrl: 'https://kitchen.julco.dev/list/x' })?.title).toBe(list.title)
+    expect(listOf({ list, pageUrl: 'https://mochi.julco.dev/list/x' })?.title).toBe(list.title)
     expect(listOf({ household: 'x' })).toBeNull()
     expect(listOf(null)).toBeNull()
   })

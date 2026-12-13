@@ -4,7 +4,7 @@ Context and rules for Claude Code on this repository. Read `docs/SCOPE.md`, `doc
 
 ## The project
 
-Kitchen (kitchen.julco.dev) is a cooking assistant with no chat interface of its own: each person keeps their AI (Claude, ChatGPT, any MCP client), and Kitchen provides, through an MCP server, the household's memory (profiles, appliances, recipes, ratings, menus, lists, pantry), the instructions and prompts. The AI generates the interface, except for the shopping list widget (MCP App) and the menu PDF.
+Kitchen (mochi.julco.dev) is a cooking assistant with no chat interface of its own: each person keeps their AI (Claude, ChatGPT, any MCP client), and Kitchen provides, through an MCP server, the household's memory (profiles, appliances, recipes, ratings, menus, lists, pantry), the instructions and prompts. The AI generates the interface, except for the shopping list widget (MCP App) and the menu PDF.
 
 Developer: Julien, React/TypeScript expert, ramping up on backend, security and infrastructure. He does not want to learn to write Java, but to understand the architecture: **briefly explain non-obvious backend and infrastructure choices**, and have him review first the migrations, the services (isolation filters), the Spring Security configuration and the isolation tests. He can write the front end himself.
 
