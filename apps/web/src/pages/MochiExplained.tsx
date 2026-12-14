@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react'
+import type { Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StartLink } from '@/components/StartLink'
 import { ConversationCarousel } from '@/pages/ConversationCarousel'
@@ -26,25 +27,27 @@ const STEPS = ['account', 'connect', 'talk'] as const
 /**
  * What Mochi is, below the home page's first screen. Sober, as the account page: text in black
  * (or white), warm-white cards, and the brand yellow only as a touch (icon badges, step numbers).
- * First the conversations on the mango band, then why Mochi, how to start, and the same way in as
+ * First the conversations on the yellow second screen, then why Mochi, how to start, and the same way in as
  * the top of the page.
  */
-export function MochiExplained() {
+export function MochiExplained({ screenRef }: { screenRef?: Ref<HTMLElement> }) {
   const { t } = useTranslation()
 
   return (
     <>
-      <section className="bg-mango px-6 py-20 sm:py-28">
-        <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
-          <h2 className="text-balance text-3xl leading-tight sm:text-5xl">
-            {t('home.demo.title')}
-          </h2>
-          <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed sm:text-xl">
-            {t('home.demo.lead')}
-          </p>
-          <div className="mt-10 w-full">
-            <ConversationCarousel />
+      {/* A whole screen, where scrolling settles: the title and the conversations face each
+          other on wide screens, one above the other on phones. */}
+      <section ref={screenRef} className="flex min-h-svh items-center bg-yellow px-6 py-20">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="text-center lg:text-left">
+            <h2 className="text-balance text-3xl leading-tight sm:text-5xl">
+              {t('home.demo.title')}
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed sm:text-xl lg:mx-0">
+              {t('home.demo.lead')}
+            </p>
           </div>
+          <ConversationCarousel />
         </div>
       </section>
 

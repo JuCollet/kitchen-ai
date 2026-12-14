@@ -78,7 +78,7 @@ export function ConversationCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label={t('home.demo.label')}
-      className="mx-auto w-full max-w-xl rounded-3xl bg-white p-5 text-left sm:p-7"
+      className="mx-auto w-full max-w-xl min-w-0 rounded-3xl bg-white p-5 text-left sm:p-7"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setStopped(true)}
