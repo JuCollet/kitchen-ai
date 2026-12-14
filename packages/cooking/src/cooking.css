@@ -596,9 +596,133 @@ body {
   font-weight: 700;
 }
 
-.kc-ingredient-done {
+/*
+ * Ticking an ingredient, as on the shopping list: the box pops like a soap bubble (a quick squash
+ * and bounce, a yellow ring that swells and vanishes, a few droplets flying off), the tick draws
+ * itself, and a line runs through the ingredient, in about half a second. Nothing is ticked when
+ * the view opens, so the pop only ever plays for a tap. The line and the tick are transitions: they
+ * run backwards when an ingredient is unticked.
+ */
+.kc-ingredient-text {
+  /* The strike-through is a line drawn as a background, so it can grow from left to right, line
+     after line on a long ingredient. */
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 55%;
+  background-size: 0% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-size 0.28s cubic-bezier(0.65, 0, 0.35, 1),
+    color 0.28s ease;
+}
+
+.kc-ingredient-done .kc-ingredient-text {
+  background-size: 100% 1.5px;
   color: var(--kc-muted);
-  text-decoration: line-through;
+  transition-delay: 0.08s;
+}
+
+.kc-box {
+  position: relative;
+}
+
+.kc-box path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.22s ease-out 0.06s;
+}
+
+.kc-checkbox:checked + .kc-box path {
+  stroke-dashoffset: 0;
+}
+
+/* The ring that swells and vanishes, and the droplets. */
+.kc-box::before,
+.kc-box::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.kc-box::after {
+  inset: -2px;
+  border: 2px solid var(--kc-yellow);
+  border-radius: 50%;
+}
+
+.kc-box::before {
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+}
+
+.kc-ingredient-done .kc-box {
+  animation: kc-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.kc-ingredient-done .kc-box::after {
+  animation: kc-ring 0.45s ease-out;
+}
+
+.kc-ingredient-done .kc-box::before {
+  animation: kc-droplets 0.5s ease-out;
+}
+
+@keyframes kc-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.78);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kc-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.9);
+    border-width: 3px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+    border-width: 0.5px;
+  }
+}
+
+/* Six droplets, from the centre outwards, shrinking as they go. */
+@keyframes kc-droplets {
+  0% {
+    opacity: 1;
+    box-shadow:
+      0 0 0 1px var(--kc-yellow),
+      0 0 0 1px var(--kc-yellow),
+      0 0 0 1px var(--kc-yellow),
+      0 0 0 1px var(--kc-yellow),
+      0 0 0 1px var(--kc-yellow),
+      0 0 0 1px var(--kc-yellow);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    box-shadow:
+      0 -21px 0 -1px var(--kc-yellow),
+      18px -10.5px 0 -1px var(--kc-yellow),
+      18px 10.5px 0 -1px var(--kc-yellow),
+      0 21px 0 -1px var(--kc-yellow),
+      -18px 10.5px 0 -1px var(--kc-yellow),
+      -18px -10.5px 0 -1px var(--kc-yellow);
+  }
 }
 
 .kc-note {
@@ -643,7 +767,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .kc *,
-  .kc *::before {
+  .kc *::before,
+  .kc *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
