@@ -12,7 +12,88 @@
     "title": "Meet <name>Mochi</name>, your own private chef.",
     "subtitle": "Invite Mochi into your favourite AI: it remembers your recipes, plans your menus, makes your shopping lists and shares your best finds with your loved ones.",
     "start": "Let's go!",
-    "worksWith": "Works with"
+    "worksWith": "Works with",
+    "demo": {
+      "title": "Just ask Mochi",
+      "lead": "In your favourite AI, talk to Mochi as you would to a friend in the kitchen.",
+      "label": "Example conversations",
+      "previous": "Previous example",
+      "next": "Next example",
+      "goTo": "Example {{number}}",
+      "slide": "{{number}} of {{total}}",
+      "slides": {
+        "menus": {
+          "you": "Mochi, plan this week’s menu. Light, and quick on Tuesday.",
+          "ai": "Here are 5 light dinners, 3 of them from your cookbook. Shall I make the shopping list?"
+        },
+        "shopping": {
+          "you": "Mochi, add milk to the list.",
+          "ai": "Done. The whole family already sees it:",
+          "items": {
+            "courgettes": "Courgettes",
+            "feta": "Feta",
+            "milk": "Milk"
+          }
+        },
+        "fridge": {
+          "you": "Mochi, I have courgettes, feta and eggs left. What do we eat tonight?",
+          "ai": "There’s the courgette frittata from your cookbook, rated 5 stars at home. Or a new idea for a savoury tart?"
+        },
+        "photo": {
+          "you": "Mochi, keep Grandma’s apple pie.",
+          "attachment": "Photo of the recipe card",
+          "ai": "Done! “Grandma’s apple pie” is in your cookbook."
+        },
+        "appliance": {
+          "you": "Mochi, can I make this chicken in my air fryer?",
+          "ai": "Yes: 20 minutes at 180 °C, in “Air fry” mode. Shall I save it as a new version of the recipe?"
+        },
+        "pdf": {
+          "you": "Mochi, put the menu in a PDF, for the fridge.",
+          "ai": "Here it is, ready to print, with the shopping list.",
+          "attachment": "mochi-menu.pdf"
+        },
+        "share": {
+          "you": "Mochi, publish my chocolate mousse, signed “the Martins”.",
+          "ai": "Published! Your friends will find it by asking Mochi for the Martins’ recipes."
+        }
+      }
+    },
+    "why": {
+      "title": "Why Mochi?",
+      "scattered": {
+        "title": "All your recipes in one place",
+        "text": "Links, tabs, Grandma’s card in a drawer, a recipe lost in an old conversation… Mochi keeps everything in one cookbook, with nothing to copy out."
+      },
+      "memory": {
+        "title": "More than your AI alone",
+        "text": "Your AI can cook, but it forgets. Mochi gives it a reliable memory and cooking tools: versions of your recipes, menus, a shared shopping list, PDFs to print."
+      },
+      "nothingToLearn": {
+        "title": "Nothing to install, nothing to learn",
+        "text": "Mochi is not one more app: you talk to your AI as usual, in your own words. And when your AI gets better, so does Mochi."
+      },
+      "household": {
+        "title": "One cookbook for the whole home",
+        "text": "Invite your family into your household: the same cookbook, the same menus, the same shopping list. Menus take everyone’s tastes and allergies into account."
+      },
+      "freedom": {
+        "title": "Switching AI? Mochi comes along",
+        "text": "Your recipes belong to your Mochi account, not to your AI. Move from Claude to ChatGPT: just invite Mochi there, and everything is waiting."
+      },
+      "private": {
+        "title": "Private, and shareable",
+        "text": "Your cookbook is only visible to your household and to the AIs you connected to it. A recipe leaves your home only if you share it."
+      }
+    },
+    "steps": {
+      "title": "Getting started",
+      "account": "Create your account and your household, then invite your family.",
+      "connect": "Invite Mochi into your AI: we guide you step by step.*",
+      "talk": "Talk to it about cooking. That’s all!",
+      "note": "* Adding Mochi depends on your AI: with ChatGPT, you need a Business, Enterprise or Edu account."
+    },
+    "closing": "Lose neither your recipes nor your time: Mochi takes care of it all."
   },
   "signIn": {
     "title": "Sign in",

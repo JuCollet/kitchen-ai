@@ -12,7 +12,88 @@
     "title": "Maak kennis met <name>Mochi</name>, je eigen privékok.",
     "subtitle": "Nodig Mochi uit in je favoriete AI: hij onthoudt je recepten, stelt je menu's samen, maakt je boodschappenlijstjes en deelt je beste vondsten met je dierbaren.",
     "start": "Aan de slag!",
-    "worksWith": "Werkt met"
+    "worksWith": "Werkt met",
+    "demo": {
+      "title": "Vraag het gewoon aan Mochi",
+      "lead": "Praat in je favoriete AI met Mochi zoals met een vriend in de keuken.",
+      "label": "Voorbeeldgesprekken",
+      "previous": "Vorig voorbeeld",
+      "next": "Volgend voorbeeld",
+      "goTo": "Voorbeeld {{number}}",
+      "slide": "{{number}} van {{total}}",
+      "slides": {
+        "menus": {
+          "you": "Mochi, maak het menu van de week. Licht, en snel op dinsdag.",
+          "ai": "Hier zijn 5 lichte avondmaaltijden, waarvan 3 recepten uit je receptenboek. Zal ik de boodschappenlijst maken?"
+        },
+        "shopping": {
+          "you": "Mochi, zet melk op de lijst.",
+          "ai": "Toegevoegd. Het hele gezin ziet het al:",
+          "items": {
+            "courgettes": "Courgettes",
+            "feta": "Feta",
+            "milk": "Melk"
+          }
+        },
+        "fridge": {
+          "you": "Mochi, ik heb nog courgettes, feta en eieren. Wat eten we vanavond?",
+          "ai": "Er is de courgettefrittata uit je receptenboek, bij jullie 5 sterren gegeven. Of een nieuw idee voor een hartige taart?"
+        },
+        "photo": {
+          "you": "Mochi, bewaar oma’s appeltaart.",
+          "attachment": "Foto van de receptkaart",
+          "ai": "Gedaan! “Oma’s appeltaart” staat in je receptenboek."
+        },
+        "appliance": {
+          "you": "Mochi, kan ik deze kip in mijn airfryer maken?",
+          "ai": "Ja: 20 minuten op 180 °C, in de stand “Air fry”. Zal ik het bewaren als nieuwe versie van het recept?"
+        },
+        "pdf": {
+          "you": "Mochi, zet het menu in een pdf, voor op de koelkast.",
+          "ai": "Hier is het, klaar om af te drukken, met de boodschappenlijst.",
+          "attachment": "mochi-menu.pdf"
+        },
+        "share": {
+          "you": "Mochi, publiceer mijn chocolademousse, ondertekend “de Martins”.",
+          "ai": "Gepubliceerd! Je vrienden vinden het door Mochi te vragen naar de recepten van de Martins."
+        }
+      }
+    },
+    "why": {
+      "title": "Waarom Mochi?",
+      "scattered": {
+        "title": "Al je recepten op één plek",
+        "text": "Links, tabbladen, oma’s kaartje in een la, een recept verloren in een oud gesprek… Mochi bewaart alles in één receptenboek, zonder iets over te typen."
+      },
+      "memory": {
+        "title": "Meer dan je AI alleen",
+        "text": "Je AI kan koken, maar vergeet. Mochi geeft hem een betrouwbaar geheugen en kooktools: versies van je recepten, menu’s, een gedeelde boodschappenlijst, pdf’s om af te drukken."
+      },
+      "nothingToLearn": {
+        "title": "Niets te installeren, niets te leren",
+        "text": "Mochi is geen app erbij: je praat met je AI zoals altijd, in je eigen woorden. En wordt je AI beter, dan Mochi ook."
+      },
+      "household": {
+        "title": "Eén receptenboek voor het hele huis",
+        "text": "Nodig je huisgenoten uit in je huishouden: hetzelfde receptenboek, dezelfde menu’s, dezelfde boodschappenlijst. De menu’s houden rekening met ieders smaak en allergieën."
+      },
+      "freedom": {
+        "title": "Andere AI? Mochi gaat mee",
+        "text": "Je recepten horen bij je Mochi-account, niet bij je AI. Stap over van Claude naar ChatGPT: nodig Mochi daar uit, en alles staat klaar."
+      },
+      "private": {
+        "title": "Privé, en deelbaar",
+        "text": "Je receptenboek is alleen zichtbaar voor je huishouden en de AI’s die je eraan koppelde. Een recept verlaat je huis alleen als je het deelt."
+      }
+    },
+    "steps": {
+      "title": "Zo begin je",
+      "account": "Maak je account en je huishouden aan, en nodig je huisgenoten uit.",
+      "connect": "Nodig Mochi uit in je AI: we begeleiden je stap voor stap.*",
+      "talk": "Praat met hem over koken. Meer is het niet!",
+      "note": "* Mochi toevoegen hangt af van je AI: met ChatGPT heb je een Business-, Enterprise- of Edu-account nodig."
+    },
+    "closing": "Verlies je recepten noch je tijd: Mochi regelt alles."
   },
   "signIn": {
     "title": "Aanmelden",

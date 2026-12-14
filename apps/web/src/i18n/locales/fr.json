@@ -10,9 +10,90 @@
   },
   "home": {
     "title": "Voici <name>Mochi</name>, votre chef particulier.",
-    "subtitle": "Invitez-le dans votre IA préférée : il retient vos recettes, prépare vos menus, fait vos listes de courses et partage vos trouvailles avec vos proches.",
-    "start": "C'est parti !",
-    "worksWith": "Fonctionne avec"
+    "subtitle": "Invitez-le dans votre IA préférée : il retient vos recettes, prépare vos menus, fait vos listes de courses et partage vos trouvailles avec vos proches.",
+    "start": "C'est parti !",
+    "worksWith": "Fonctionne avec",
+    "demo": {
+      "title": "Il suffit de demander à Mochi",
+      "lead": "Dans votre IA préférée, parlez à Mochi comme à un ami en cuisine.",
+      "label": "Exemples de conversation",
+      "previous": "Exemple précédent",
+      "next": "Exemple suivant",
+      "goTo": "Exemple {{number}}",
+      "slide": "{{number}} sur {{total}}",
+      "slides": {
+        "menus": {
+          "you": "Mochi, fais le menu de la semaine. Léger, et rapide le mardi.",
+          "ai": "Voici 5 dîners légers, dont 3 recettes de votre carnet. Je prépare la liste de courses ?"
+        },
+        "shopping": {
+          "you": "Mochi, ajoute du lait à la liste.",
+          "ai": "C’est ajouté. Toute la famille le voit déjà :",
+          "items": {
+            "courgettes": "Courgettes",
+            "feta": "Feta",
+            "milk": "Lait"
+          }
+        },
+        "fridge": {
+          "you": "Mochi, il me reste des courgettes, de la feta et des œufs. On mange quoi ce soir ?",
+          "ai": "Il y a la frittata aux courgettes de votre carnet, notée 5 étoiles chez vous. Ou une nouvelle idée de tarte salée ?"
+        },
+        "photo": {
+          "you": "Mochi, garde la tarte aux pommes de mamy.",
+          "attachment": "Photo de la fiche",
+          "ai": "C’est fait ! « La tarte aux pommes de mamy » est rangée dans votre carnet."
+        },
+        "appliance": {
+          "you": "Mochi, je peux faire ce poulet dans mon air fryer ?",
+          "ai": "Oui : 20 minutes à 180 °C, en mode « Air fry ». Je l’enregistre comme nouvelle version de la recette ?"
+        },
+        "pdf": {
+          "you": "Mochi, mets le menu en PDF, pour le frigo.",
+          "ai": "Le voici, prêt à imprimer, avec la liste de courses.",
+          "attachment": "mochi-menu.pdf"
+        },
+        "share": {
+          "you": "Mochi, publie ma mousse au chocolat, signée « les Martin ».",
+          "ai": "C’est publié ! Vos amis la trouveront en demandant à Mochi les recettes des Martin."
+        }
+      }
+    },
+    "why": {
+      "title": "Pourquoi Mochi ?",
+      "scattered": {
+        "title": "Toutes vos recettes au même endroit",
+        "text": "Des liens, des onglets, la fiche de mamy dans un tiroir, une recette perdue dans une vieille conversation… Mochi range tout dans un seul carnet, sans rien recopier."
+      },
+      "memory": {
+        "title": "Plus que votre IA seule",
+        "text": "Votre IA sait cuisiner, mais elle oublie. Mochi lui apporte une mémoire fiable et des outils de cuisine : versions de vos recettes, menus, liste de courses partagée, PDF à imprimer."
+      },
+      "nothingToLearn": {
+        "title": "Rien à installer, rien à apprendre",
+        "text": "Mochi n’est pas une application de plus : vous parlez à votre IA comme d’habitude, avec vos mots. Et quand votre IA progresse, Mochi en profite aussitôt."
+      },
+      "household": {
+        "title": "Un carnet pour toute la maison",
+        "text": "Invitez vos proches dans votre foyer : même carnet, mêmes menus, même liste de courses. Les menus tiennent compte des goûts et des allergies de chacun."
+      },
+      "freedom": {
+        "title": "Vous changez d’IA ? Mochi vous suit",
+        "text": "Vos recettes appartiennent à votre compte Mochi, pas à votre IA. Passez de Claude à ChatGPT : il suffit d’y inviter Mochi, tout est là."
+      },
+      "private": {
+        "title": "Privé, et partageable",
+        "text": "Votre carnet n’est visible que par votre foyer et par les IA que vous y avez connectées. Une recette ne sort de chez vous que si vous la partagez."
+      }
+    },
+    "steps": {
+      "title": "Pour commencer",
+      "account": "Créez votre compte et votre foyer, puis invitez-y vos proches.",
+      "connect": "Invitez Mochi dans votre IA : on vous guide pas à pas.*",
+      "talk": "Parlez-lui de cuisine. C’est tout !",
+      "note": "* L’ajout de Mochi dépend de l’IA utilisée : avec ChatGPT, il faut un compte Business, Enterprise ou Edu."
+    },
+    "closing": "Ne perdez plus ni vos recettes ni votre temps : Mochi s’occupe de tout."
   },
   "signIn": {
     "title": "Connexion",
@@ -22,12 +103,12 @@
   },
   "account": {
     "title": "Mon compte",
-    "greeting": "Bonjour {{name}} !",
+    "greeting": "Bonjour {{name}} !",
     "signOut": "Se déconnecter",
     "noHousehold": "Vous ne faites encore partie d'aucun foyer. Créez-en un, ou demandez un lien d'invitation à un membre.",
     "householdName": "Nom du foyer",
     "createHousehold": "Créer le foyer",
-    "household": "Foyer : {{name}}",
+    "household": "Foyer : {{name}}",
     "members": "Membres",
     "roles": {
       "owner": "propriétaire",
@@ -43,7 +124,7 @@
     "passkeyAdded": "Passkey ajoutée. Vous pouvez maintenant vous connecter avec.",
     "passkeyExists": "Cet appareil ou votre gestionnaire de mots de passe a déjà une passkey Mochi pour votre compte. Vous pouvez déjà vous connecter avec.",
     "passkeyCancelled": "Ajout de la passkey annulé.",
-    "passkeyOnDevice": "Ce navigateur a une passkey pour votre compte : « Commencer » vous connecte sans Google.",
+    "passkeyOnDevice": "Ce navigateur a une passkey pour votre compte : « Commencer » vous connecte sans Google.",
     "deletePasskey": "Supprimer la passkey",
     "passkeyDeleted": "Passkey supprimée de votre compte.",
     "passkeyDeleteFailed": "La passkey n'a pas pu être supprimée.",
@@ -54,20 +135,20 @@
     "healthDataOn": "Mochi enregistre vos allergies et intolérances, et les partage avec les autres membres de votre foyer et leurs IA.",
     "allowHealthData": "Autoriser l'enregistrement",
     "withdrawHealthData": "Retirer et effacer",
-    "signOutFailed": "La déconnexion a échoué : vous êtes toujours connecté. Réessayez.",
+    "signOutFailed": "La déconnexion a échoué : vous êtes toujours connecté. Réessayez.",
     "activity": {
       "title": "Utilisateurs actifs",
-      "intro": "Seuls les admins de Mochi voient cette carte. Les personnes qui ont utilisé Mochi depuis leur IA ou se sont connectées au site ; uniquement des nombres.",
+      "intro": "Seuls les admins de Mochi voient cette carte. Les personnes qui ont utilisé Mochi depuis leur IA ou se sont connectées au site ; uniquement des nombres.",
       "day": "Aujourd'hui",
       "week": "7 jours",
       "month": "30 jours",
       "users": "Personnes",
       "households": "Foyers",
       "chartTitle": "Personnes actives par jour, {{days}} derniers jours",
-      "barLabel_one": "{{date}} : {{count}} personne",
-      "barLabel_other": "{{date}} : {{count}} personnes",
-      "noData": "{{date}} : pas de données",
-      "max": "Maximum : {{value}}"
+      "barLabel_one": "{{date}} : {{count}} personne",
+      "barLabel_other": "{{date}} : {{count}} personnes",
+      "noData": "{{date}} : pas de données",
+      "max": "Maximum : {{value}}"
     }
   },
   "join": {
@@ -80,13 +161,13 @@
   },
   "consent": {
     "title": "Connecter une IA",
-    "intro": "{{client}} demande l'accès à votre foyer Mochi : profils, appareils, recettes, menus, listes de courses et garde-manger. Elle pourra les lire et les modifier en votre nom.",
-    "destination": "L'accès sera donné à :",
+    "intro": "{{client}} demande l'accès à votre foyer Mochi : profils, appareils, recettes, menus, listes de courses et garde-manger. Elle pourra les lire et les modifier en votre nom.",
+    "destination": "L'accès sera donné à :",
     "warning": "Continuez uniquement si c'est vous qui ajoutez Mochi à cette IA, maintenant.",
     "allow": "Autoriser",
     "deny": "Refuser",
     "notFound": "Cette demande de connexion est invalide ou a expiré. Recommencez depuis votre IA.",
-    "healthData": "J'autorise Mochi à enregistrer mes allergies et intolérances. Ce sont des données de santé : elles seront visibles par les autres membres de mon foyer et par leurs IA, pour que les menus du foyer soient sans risque pour moi. Je peux retirer ce consentement à tout moment sur la page de mon compte, ce qui les efface.",
+    "healthData": "J'autorise Mochi à enregistrer mes allergies et intolérances. Ce sont des données de santé : elles seront visibles par les autres membres de mon foyer et par leurs IA, pour que les menus du foyer soient sans risque pour moi. Je peux retirer ce consentement à tout moment sur la page de mon compte, ce qui les efface.",
     "healthDataGiven": "Vous avez autorisé Mochi à enregistrer vos allergies et intolérances. Vous pouvez retirer ce consentement sur la page de votre compte."
   },
   "shoppingList": {
@@ -102,30 +183,30 @@
       "button": "Ajouter à Claude",
       "title": "Ajouter Mochi à Claude",
       "open": "Ouvrir Claude",
-      "step1": "Cliquez sur « Ouvrir Claude » ci-dessous : Claude ouvre la fenêtre d'ajout d'un connecteur, déjà remplie avec le nom Mochi et son adresse.",
-      "step2": "Vérifiez le nom et l'adresse, puis cliquez sur « Ajouter ».",
-      "step3": "Claude ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
-      "step4": "C'est prêt. Dans une conversation, demandez par exemple « Qu'est-ce qu'on mange ce soir ? »."
+      "step1": "Cliquez sur « Ouvrir Claude » ci-dessous : Claude ouvre la fenêtre d'ajout d'un connecteur, déjà remplie avec le nom Mochi et son adresse.",
+      "step2": "Vérifiez le nom et l'adresse, puis cliquez sur « Ajouter ».",
+      "step3": "Claude ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step4": "C'est prêt. Dans une conversation, demandez par exemple « Qu'est-ce qu'on mange ce soir ? »."
     },
     "chatgpt": {
       "button": "Ajouter à ChatGPT",
       "title": "Ajouter Mochi à ChatGPT",
       "note": "Réservé aux comptes ChatGPT Business, Enterprise et Edu, sur chatgpt.com.",
       "copyAndOpen": "Copier l'adresse et ouvrir ChatGPT",
-      "step1": "Cliquez sur « Copier l'adresse et ouvrir ChatGPT » ci-dessous : l'adresse de Mochi est copiée et la page Plugins de ChatGPT s'ouvre.",
-      "step2": "Sur cette page, cliquez sur +, puis sur « Ajouter un serveur MCP personnalisé ».",
+      "step1": "Cliquez sur « Copier l'adresse et ouvrir ChatGPT » ci-dessous : l'adresse de Mochi est copiée et la page Plugins de ChatGPT s'ouvre.",
+      "step2": "Sur cette page, cliquez sur +, puis sur « Ajouter un serveur MCP personnalisé ».",
       "step3": "Collez l'adresse, puis validez.",
-      "step4": "ChatGPT ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser »."
+      "step4": "ChatGPT ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser »."
     },
     "muse": {
       "button": "Ajouter à Muse",
       "title": "Ajouter Mochi à Muse",
       "copy": "Copier l'instruction",
       "instruction": "Crée un connecteur personnalisé pour le serveur MCP distant {{url}} (Streamable HTTP, OAuth) et enregistre-le comme skill.",
-      "step1": "Cliquez sur « Copier l'instruction » ci-dessous : elle contient l'adresse de Mochi.",
+      "step1": "Cliquez sur « Copier l'instruction » ci-dessous : elle contient l'adresse de Mochi.",
       "step2": "Ouvrez une conversation avec Muse, collez l'instruction et envoyez-la.",
-      "step3": "Muse ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
-      "step4": "C'est prêt. Demandez par exemple à Muse « Qu'est-ce qu'on mange ce soir ? »."
+      "step3": "Muse ouvre la page de Mochi : connectez-vous si besoin, puis cliquez sur « Autoriser ».",
+      "step4": "C'est prêt. Demandez par exemple à Muse « Qu'est-ce qu'on mange ce soir ? »."
     },
     "copyUrl": "Copier l'URL MCP",
     "close": "Fermer"
@@ -145,19 +226,19 @@
     "ingredients": "Ingrédients",
     "steps": "Étapes",
     "minutes": "{{minutes}} min",
-    "nutrition": "Estimation par portion :",
+    "nutrition": "Estimation par portion :",
     "protein": "{{grams}} g de protéines",
     "carbs": "{{grams}} g de glucides",
     "fat": "{{grams}} g de lipides",
     "fiber": "{{grams}} g de fibres",
-    "source": "Source :",
+    "source": "Source :",
     "addTitle": "Ajoutez-la à votre carnet de recettes",
-    "addIntro": "Copiez cette phrase dans votre assistant IA : il ajoutera la recette au carnet Mochi de votre foyer.",
-    "prompt": "Ajoute cette recette Mochi à mon carnet : {{link}}",
+    "addIntro": "Copiez cette phrase dans votre assistant IA : il ajoutera la recette au carnet Mochi de votre foyer.",
+    "prompt": "Ajoute cette recette Mochi à mon carnet : {{link}}",
     "copy": "Copier",
     "copied": "Copié",
     "getKitchenTitle": "Gardez cette recette avec Mochi",
-    "getKitchenIntro": "Mochi est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT, Muse…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
+    "getKitchenIntro": "Mochi est le carnet de recettes de votre foyer, directement dans votre assistant IA préféré (Claude, ChatGPT, Muse…) : recettes, menus et listes de courses. Créez votre compte, connectez votre IA, puis revenez ici pour ajouter cette recette.",
     "getKitchen": "Ajouter Mochi à mon IA"
   }
 }

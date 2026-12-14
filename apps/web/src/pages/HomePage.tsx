@@ -6,24 +6,28 @@ import worksWithIcons from '@/assets/works-with-icons.svg'
 import { HeroSplash } from '@/components/HeroSplash'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { StartLink } from '@/components/StartLink'
+import { MochiExplained } from '@/pages/MochiExplained'
+import { useSettleOnSecondScreen } from '@/pages/useSettleOnSecondScreen'
 
 /**
  * The landing page (Figma "Mochi", frame "Final"). The first screen: the logo and the language
  * choice, who Mochi is, one way in ("Let's go!", see StartLink), then Mochi in its pocket, rising
- * from a yellow wave. The wave flows into the yellow second screen, which is still empty: its
- * content comes later.
+ * from a yellow wave. The wave flows into the yellow second screen, where Mochi is explained
+ * (MochiExplained): example conversations, then on white why Mochi, how to start, and the same
+ * way in. Scrolling settles on the first and the second screen (useSettleOnSecondScreen).
  *
  * Mochi's image carries its own yellow (the pocket): it must stay the theme's `yellow`, or the
  * image's edges show on the page.
  */
 export function HomePage() {
   const { t } = useTranslation()
+  const second = useSettleOnSecondScreen()
 
   return (
     <main className="text-ink">
       <section className="flex min-h-svh flex-col">
         <header className="flex items-center justify-between gap-4 px-6 pt-6 sm:px-12 sm:pt-10">
-          <img src={logo} alt="Mochi" className="h-7 w-auto sm:h-8" width={320} height={83} />
+          <img src={logo} alt="Mochi" className="h-6 w-auto sm:h-8" width={320} height={83} />
           <LanguageSwitcher />
         </header>
 
@@ -56,8 +60,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* The second screen, all yellow: its content comes later. */}
-      <section aria-hidden className="min-h-svh bg-yellow" />
+      <MochiExplained screenRef={second} />
     </main>
   )
 }
