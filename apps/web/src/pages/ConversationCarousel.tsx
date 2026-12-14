@@ -1,19 +1,11 @@
-import {
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  FileText,
-  Image,
-  Link,
-  type LucideIcon,
-} from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, FileText, Image, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 
 /**
  * The conversations: the person talks to Mochi in their AI ("Mochi, …"). They may attach
- * something (a photo, a link); the reply may come with a file (the menu PDF) or show the shared shopping
+ * something (a photo); the reply may come with a file (the menu PDF) or show the shared shopping
  * list, as the real widget does in the AI's window.
  */
 const SLIDES: { key: string; attachment?: LucideIcon; reply?: 'file' | 'list' }[] = [
@@ -21,8 +13,6 @@ const SLIDES: { key: string; attachment?: LucideIcon; reply?: 'file' | 'list' }[
   { key: 'shopping', reply: 'list' },
   { key: 'fridge' },
   { key: 'photo', attachment: Image },
-  { key: 'import', attachment: Link },
-  { key: 'adapt' },
   { key: 'appliance' },
   { key: 'pdf', reply: 'file' },
   { key: 'share' },

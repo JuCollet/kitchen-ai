@@ -56,16 +56,34 @@
         "share": {
           "you": "Mochi, publiceer mijn chocolademousse, ondertekend “de Martins”.",
           "ai": "Gepubliceerd! Je vrienden vinden het door Mochi te vragen naar de recepten van de Martins."
-        },
-        "import": {
-          "you": "Mochi, bewaar dit recept:",
-          "attachment": "https://…/lasagne",
-          "ai": "Het staat in je receptenboek: “Groentelasagne”, voor 6 personen."
-        },
-        "adapt": {
-          "you": "Mochi, vervang de prei door champignons, en het is voor 8 personen.",
-          "ai": "Klaar, ingrediënten en hoeveelheden aangepast. Zal ik er een nieuwe versie van maken? De oude blijft beschikbaar."
         }
+      }
+    },
+    "why": {
+      "title": "Waarom Mochi?",
+      "scattered": {
+        "title": "Al je recepten op één plek",
+        "text": "Links, tabbladen, oma’s kaartje in een la, een recept verloren in een oud gesprek… Mochi bewaart alles in één receptenboek, zonder iets over te typen."
+      },
+      "memory": {
+        "title": "Meer dan je AI alleen",
+        "text": "Je AI kan koken, maar vergeet. Mochi geeft hem een betrouwbaar geheugen en kooktools: versies van je recepten, menu’s, een gedeelde boodschappenlijst, pdf’s om af te drukken."
+      },
+      "nothingToLearn": {
+        "title": "Niets te installeren, niets te leren",
+        "text": "Mochi is geen app erbij: je praat met je AI zoals altijd, in je eigen woorden. En wordt je AI beter, dan Mochi ook."
+      },
+      "household": {
+        "title": "Eén receptenboek voor het hele huis",
+        "text": "Nodig je huisgenoten uit in je huishouden: hetzelfde receptenboek, dezelfde menu’s, dezelfde boodschappenlijst. De menu’s houden rekening met ieders smaak en allergieën."
+      },
+      "freedom": {
+        "title": "Andere AI? Mochi gaat mee",
+        "text": "Je recepten horen bij je Mochi-account, niet bij je AI. Stap over van Claude naar ChatGPT: nodig Mochi daar uit, en alles staat klaar."
+      },
+      "private": {
+        "title": "Privé, en deelbaar",
+        "text": "Je receptenboek is alleen zichtbaar voor je huishouden en de AI’s die je eraan koppelde. Een recept verlaat je huis alleen als je het deelt."
       }
     },
     "steps": {
@@ -75,57 +93,7 @@
       "talk": "Praat met hem over koken. Meer is het niet!",
       "note": "* Mochi toevoegen hangt af van je AI: met ChatGPT heb je een Business-, Enterprise- of Edu-account nodig."
     },
-    "closing": "Verlies je recepten noch je tijd: Mochi regelt alles.",
-    "problem": {
-      "title": "Je recepten liggen overal",
-      "text": "Bijna niemand heeft nog één kookboek: links bewaard in de browser, tabbladen die al weken openstaan, oma's receptenkaartje in een lade, een pagina uitgeknipt uit een tijdschrift, een recept verloren in een oud gesprek met je AI… En op de dag dat je er een zoekt, weet je niet meer waar het ligt.",
-      "links": "Links en tabbladen",
-      "cards": "Oma's receptenkaartje",
-      "clippings": "Tijdschriftpagina's",
-      "conversations": "Een oud gesprek"
-    },
-    "idea": {
-      "title": "Een geheugen voor je AI",
-      "text": "Mochi is niet zomaar een app. Het is een geheugen voor de AI die je al gebruikt: hij bewaart er je recepten en menu's in, en doet er daarna alles mee wat hij kan.",
-      "app": {
-        "title": "Een recepten-app",
-        "features": "Hij doet alleen wat voorzien is.",
-        "updates": "Mis je een functie? Dan wacht je op een update, of zoek je een andere app.",
-        "learn": "Alweer een app om te installeren en te leren gebruiken."
-      },
-      "mochi": {
-        "title": "Mochi met je AI",
-        "features": "Je vraagt wat je wilt, in je eigen woorden.",
-        "updates": "Wordt je AI beter? Mochi profiteert er meteen van.",
-        "learn": "Niets te leren: je praat zoals altijd."
-      }
-    },
-    "justAi": {
-      "title": "En waarom niet gewoon je AI?",
-      "text": "Je AI kan koken, maar hij ruimt niets op: het recept dat hij je drie weken geleden gaf, zit verloren diep in een oud gesprek, zoals een tabblad te veel. En als je van AI wisselt, blijven al die gesprekken achter.",
-      "answer": "Mochi geeft hem wat hij mist: een betrouwbaar geheugen, en hulpmiddelen gemaakt om te koken. Versies van je recepten, menu's, een gedeelde boodschappenlijst, een pdf om af te drukken: alles staat netjes klaar, en je AI vindt het bij elk gesprek terug."
-    },
-    "more": {
-      "title": "En alles wat er in je opkomt",
-      "examples": {
-        "strawberries": "Mochi, een dessert met de aardbeien uit de tuin?",
-        "translate": "Mochi, vertaal dit recept voor mijn nicht in Italië.",
-        "wine": "Mochi, welke wijn past bij dit gerecht?",
-        "glutenFree": "Mochi, maak er een glutenvrije versie van voor zaterdag."
-      }
-    },
-    "household": {
-      "title": "Eén receptenboek voor het hele huis",
-      "text": "Nodig je partner, je kinderen of je huisgenoten uit in je huishouden: jullie delen hetzelfde receptenboek, dezelfde menu's en dezelfde boodschappenlijst. Iedereen praat met zijn eigen AI, en de menu's houden rekening met de smaak en de allergieën van iedereen."
-    },
-    "freedom": {
-      "title": "Andere AI? Je recepten verhuizen mee",
-      "text": "Je recepten horen bij je Mochi-account, niet bij je AI-assistent. Stap je ooit over van Claude naar ChatGPT, of naar een andere, dan nodig je Mochi daar uit: alles staat er nog, zoals voorheen."
-    },
-    "private": {
-      "title": "Privé, en deelbaar",
-      "text": "Alleen de leden van je huishouden zien je receptenboek, en de AI's die je er zelf mee verbonden hebt. Je kunt Mochi op elk moment uit je AI verwijderen. Een recept gaat pas naar buiten als jij beslist het te delen."
-    }
+    "closing": "Verlies je recepten noch je tijd: Mochi regelt alles."
   },
   "signIn": {
     "title": "Aanmelden",
