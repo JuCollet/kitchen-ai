@@ -1,6 +1,6 @@
 import {
   BookOpen,
-  BrainCircuit,
+  Brain,
   House,
   MessageCircle,
   Repeat,
@@ -15,7 +15,7 @@ import { ConversationCarousel } from '@/pages/ConversationCarousel'
 /** Why Mochi, one card each. */
 const REASONS: { key: string; icon: LucideIcon }[] = [
   { key: 'scattered', icon: BookOpen },
-  { key: 'memory', icon: BrainCircuit },
+  { key: 'memory', icon: Brain },
   { key: 'nothingToLearn', icon: MessageCircle },
   { key: 'household', icon: House },
   { key: 'freedom', icon: Repeat },
