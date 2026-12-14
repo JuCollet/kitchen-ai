@@ -31,7 +31,9 @@ export function HomePage() {
           <LanguageSwitcher />
         </header>
 
-        <div className="flex flex-col items-center px-6 pt-12 text-center sm:pt-20">
+        {/* The text takes the room between the header and Mochi, centred in it: on a tall phone
+            there is no gap left between the text and Mochi. */}
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-10 text-center sm:py-12">
           <h1 className="max-w-4xl text-balance text-[2rem] leading-tight font-semibold tracking-tight sm:text-5xl">
             <Trans
               i18nKey="home.title"
@@ -48,12 +50,15 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Mochi stands at the bottom of the first screen, its pocket in the wave. The wave
-            overlaps the second screen a little: edge to edge, browsers can leave a hairline of
-            white between them. */}
-        <div className="relative mt-10 flex flex-1 items-end justify-center">
-          <HeroSplash className="absolute inset-x-0 -bottom-1 h-[max(36.3vw,15.5rem)] w-full" />
-          <picture className="relative w-[clamp(16rem,38vw,34rem)] -translate-y-[6%]">
+        {/* Mochi stands at the bottom of the first screen, its pocket in the wave. Mochi grows
+            with the width, but only takes the height the header and the text leave (28rem):
+            on a low screen (a PC with display scaling, a laptop), a smaller Mochi rather than
+            one cut below its mouth. The wave follows Mochi's size, never distorted (see HeroSplash),
+            and passes under the text if they ever meet. It overlaps the second screen a little:
+            edge to edge, browsers can leave a hairline of white between them. */}
+        <div className="relative flex justify-center [--mochi-width:max(12rem,min(clamp(16rem,38vw,34rem),(100svh-28rem)*1100/1030))]">
+          <HeroSplash className="absolute inset-x-0 -bottom-1 [--wave-height:calc(var(--mochi-width)*0.96)]" />
+          <picture className="relative w-(--mochi-width) -translate-y-[6%]">
             <source srcSet={mochiAvif} type="image/avif" />
             <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
           </picture>
