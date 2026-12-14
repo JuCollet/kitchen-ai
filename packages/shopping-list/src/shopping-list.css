@@ -1,53 +1,130 @@
 /*
- * The shopping list, shared by the widget and the site's fallback page. Colours and fonts come from
- * the MCP Apps host style variables (--color-text-primary…), with fallbacks; the site sets the
- * same variables from its own theme. Class names are prefixed (ksl-) to stay out of the site's way.
+ * The shopping list, shared by the widget and the site's fallback page, in Mochi's look: ink text,
+ * warm-white panels, Figtree, and the brand yellow as the one touch of colour (checked boxes, the
+ * progress bar). The tokens below are the light theme; the widget switches them to the host's
+ * dark theme (widget.css). Class names are prefixed (ksl-) to stay out of the site's way.
  */
 .ksl {
-  font-family: var(--font-sans, system-ui, sans-serif);
-  color: var(--color-text-primary, CanvasText);
-  padding: 12px 16px;
+  --ksl-ink: #141413;
+  --ksl-muted: #52504c;
+  --ksl-line: #e8e6e1;
+  --ksl-panel: #faf8f5;
+  --ksl-box-line: #8a867e;
+  --ksl-yellow: #ffcd3f;
+  --ksl-danger: #b42318;
+  /* The widget inlines Figtree under this name; the site loads it as "Figtree Variable". */
+  font-family: Figtree, 'Figtree Variable', system-ui, sans-serif;
+  color: var(--ksl-ink);
+  padding: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ksl *,
+.ksl *::before,
+.ksl *::after {
+  box-sizing: border-box;
 }
 
 .ksl-header {
+  margin-bottom: 14px;
+}
+
+.ksl-heading {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 4px 12px;
-  margin-bottom: 8px;
+  gap: 12px;
 }
 
 .ksl-title {
   margin: 0;
-  font-size: var(--font-heading-sm-size, 1.1rem);
-  font-weight: var(--font-weight-semibold, 600);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.ksl-remaining,
-.ksl-by {
-  margin: 0;
-  color: var(--color-text-secondary, GrayText);
-  font-size: var(--font-text-sm-size, 0.875rem);
+/* The wordmark top right, as on the menu PDF: small, it signs the list without competing with it. */
+.ksl-wordmark {
+  flex: none;
+  width: auto;
+  height: 15px;
+  margin-top: 6px;
+}
+
+.ksl-remaining {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--ksl-muted);
+  font-size: 14px;
+}
+
+.ksl-all-done {
+  color: var(--ksl-ink);
+  font-weight: 600;
+}
+
+/* A tick in a yellow round badge, as the account page's icons. */
+.ksl-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ksl-yellow);
+  color: #141413;
+}
+
+.ksl-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* How much is bought: a thin yellow line filling up. */
+.ksl-progress {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--ksl-line);
+  overflow: hidden;
+}
+
+.ksl-progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ksl-yellow);
+  transition: width 0.3s ease;
 }
 
 .ksl-notice {
-  margin: 0 0 8px;
-  color: var(--color-text-danger, #b42318);
+  margin: 0 0 12px;
+  color: var(--ksl-danger);
+  font-weight: 600;
+}
+
+/* One warm-white panel per aisle. */
+.ksl-aisle {
+  padding: 12px 16px 4px;
+  border-radius: 20px;
+  background: var(--ksl-panel);
 }
 
 .ksl-aisle + .ksl-aisle {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .ksl-aisle-name {
-  margin: 0 0 4px;
-  font-size: var(--font-text-sm-size, 0.875rem);
-  font-weight: var(--font-weight-semibold, 600);
-  color: var(--color-text-secondary, GrayText);
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ksl-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.07em;
 }
 
 .ksl-items {
@@ -56,45 +133,118 @@
   padding: 0;
 }
 
-.ksl-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 8px;
-  border-bottom: var(--border-width-regular, 1px) solid
-    var(--color-border-secondary, rgb(128 128 128 / 0.2));
+.ksl-item + .ksl-item {
+  border-top: 1px solid var(--ksl-line);
 }
 
 .ksl-label {
+  position: relative;
   display: flex;
-  flex: 1;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   /* A comfortable target for a thumb in the store. */
-  min-height: 44px;
+  min-height: 48px;
+  padding: 6px 0;
   cursor: pointer;
 }
 
+/* The real checkbox stays (keyboard, screen readers), invisible over the drawn box. */
 .ksl-checkbox {
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  accent-color: var(--color-text-primary, CanvasText);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A round box, as on the menu PDF: an ink ring, filled yellow with an ink tick once bought. */
+.ksl-box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ksl-box-line);
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.ksl-box svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (hover: hover) {
+  .ksl-label:hover .ksl-box {
+    border-color: var(--ksl-ink);
+  }
+}
+
+.ksl-checkbox:checked + .ksl-box {
+  border-color: var(--ksl-yellow);
+  background: var(--ksl-yellow);
+  color: #141413;
+}
+
+.ksl-checkbox:focus-visible + .ksl-box {
+  outline: 2px solid var(--ksl-ink);
+  outline-offset: 2px;
+}
+
+.ksl-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .ksl-name {
-  flex: 1;
+  font-size: 16px;
   overflow-wrap: anywhere;
 }
 
+.ksl-by {
+  color: var(--ksl-muted);
+  font-size: 13px;
+}
+
 .ksl-quantity {
-  color: var(--color-text-secondary, GrayText);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .ksl-checked .ksl-name,
 .ksl-checked .ksl-quantity {
   text-decoration: line-through;
-  color: var(--color-text-secondary, GrayText);
+  color: var(--ksl-muted);
+}
+
+.ksl-checked .ksl-quantity {
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ksl-progress-bar,
+  .ksl-box {
+    transition: none;
+  }
+}
+
+/* "Connecting…" and errors, before there is a list. */
+.ksl-status {
+  margin: 0;
+  color: var(--ksl-muted);
+  font-size: 14px;
+}
+
+.ksl-status.ksl-notice {
+  color: var(--ksl-danger);
 }

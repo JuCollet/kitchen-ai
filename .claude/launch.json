@@ -12,6 +12,25 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["dev"],
       "port": 5173
+    },
+    {
+      "name": "shopping-list-widget",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@kitchen/shopping-list",
+        "dev",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "cooking-widget",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@kitchen/cooking", "dev", "--port", "5181", "--strictPort"],
+      "port": 5181
     }
   ]
 }
