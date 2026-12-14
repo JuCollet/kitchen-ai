@@ -373,7 +373,7 @@ export function CookingView({
                       <span className="kc-box" aria-hidden="true">
                         <CheckIcon />
                       </span>
-                      <span>
+                      <span className="kc-ingredient-text">
                         {quantity && <strong>{quantity}</strong>} {ingredient.name}
                         {ingredient.note && <span className="kc-note">, {ingredient.note}</span>}
                       </span>
