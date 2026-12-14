@@ -53,6 +53,18 @@
   margin-top: 6px;
 }
 
+/* Phones: no room for the title beside the wordmark. The wordmark goes on its own line above the
+   title, which gets the whole width (as in cooking mode). */
+@media (max-width: 640px) {
+  .ksl-heading {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+  .ksl-wordmark {
+    margin-top: 0;
+  }
+}
+
 .ksl-remaining {
   display: flex;
   align-items: center;
