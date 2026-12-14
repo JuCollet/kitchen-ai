@@ -37,7 +37,7 @@ describe('HomePage', () => {
     expect(
       screen.getByText('Mochi, plan this week’s menu. Light, and quick on Tuesday.'),
     ).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Why Mochi?' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Why not just use your AI?' })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: "Let's go!" })).toHaveLength(2)
   })
 

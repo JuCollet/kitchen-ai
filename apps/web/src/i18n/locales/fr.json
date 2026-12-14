@@ -15,7 +15,7 @@
     "worksWith": "Fonctionne avec",
     "demo": {
       "title": "Il suffit de demander à Mochi",
-      "lead": "Dans votre IA préférée, parlez à Mochi comme à un ami en cuisine. Quelques exemples :",
+      "lead": "Dans votre IA préférée, parlez à Mochi comme à un ami en cuisine.",
       "label": "Exemples de conversation",
       "previous": "Exemple précédent",
       "next": "Exemple suivant",
@@ -56,34 +56,16 @@
         "share": {
           "you": "Mochi, publie ma mousse au chocolat, signée « les Martin ».",
           "ai": "C’est publié ! Vos amis la trouveront en demandant à Mochi les recettes des Martin."
+        },
+        "import": {
+          "you": "Mochi, garde cette recette :",
+          "attachment": "https://…/lasagnes",
+          "ai": "C’est rangé dans votre carnet : « Lasagnes aux légumes », pour 6 personnes."
+        },
+        "adapt": {
+          "you": "Mochi, remplace les poireaux par des champignons, et c’est pour 8 personnes.",
+          "ai": "Voilà, ingrédients et quantités adaptés. J’en fais une nouvelle version ? L’ancienne reste disponible."
         }
-      }
-    },
-    "why": {
-      "title": "Pourquoi Mochi ?",
-      "scattered": {
-        "title": "Toutes vos recettes au même endroit",
-        "text": "Des liens, des onglets, la fiche de mamy dans un tiroir, une recette perdue dans une vieille conversation… Mochi range tout dans un seul carnet, sans rien recopier."
-      },
-      "memory": {
-        "title": "Plus que votre IA seule",
-        "text": "Votre IA sait cuisiner, mais elle oublie. Mochi lui apporte une mémoire fiable et des outils de cuisine : versions de vos recettes, menus, liste de courses partagée, PDF à imprimer."
-      },
-      "nothingToLearn": {
-        "title": "Rien à installer, rien à apprendre",
-        "text": "Mochi n’est pas une application de plus : vous parlez à votre IA comme d’habitude, avec vos mots. Et quand votre IA progresse, Mochi en profite aussitôt."
-      },
-      "household": {
-        "title": "Un carnet pour toute la maison",
-        "text": "Invitez vos proches dans votre foyer : même carnet, mêmes menus, même liste de courses. Les menus tiennent compte des goûts et des allergies de chacun."
-      },
-      "freedom": {
-        "title": "Vous changez d’IA ? Mochi vous suit",
-        "text": "Vos recettes appartiennent à votre compte Mochi, pas à votre IA. Passez de Claude à ChatGPT : il suffit d’y inviter Mochi, tout est là."
-      },
-      "private": {
-        "title": "Privé, et partageable",
-        "text": "Votre carnet n’est visible que par votre foyer et par les IA que vous y avez connectées. Une recette ne sort de chez vous que si vous la partagez."
       }
     },
     "steps": {
@@ -93,7 +75,57 @@
       "talk": "Parlez-lui de cuisine. C’est tout !",
       "note": "* L’ajout de Mochi dépend de l’IA utilisée : avec ChatGPT, il faut un compte Business, Enterprise ou Edu."
     },
-    "closing": "Toutes vos recettes au même endroit. Et plus jamais perdues."
+    "closing": "Ne perdez plus ni vos recettes ni votre temps : Mochi s’occupe de tout.",
+    "problem": {
+      "title": "Vos recettes sont partout",
+      "text": "Plus personne n'a un seul livre de recettes : des liens gardés dans le navigateur, des onglets ouverts depuis des semaines, la fiche de mamy dans un tiroir, une page découpée dans un magazine, une recette perdue dans une ancienne conversation avec l'IA… Et le jour où on en cherche une, on ne sait plus où elle est.",
+      "links": "Liens et onglets",
+      "cards": "La fiche de mamy",
+      "clippings": "Pages de magazine",
+      "conversations": "Une vieille conversation"
+    },
+    "idea": {
+      "title": "Une mémoire pour votre IA",
+      "text": "Mochi n'est pas une application de plus. C'est une mémoire pour l'IA que vous utilisez déjà : elle y range vos recettes et vos menus, puis en fait tout ce qu'elle sait faire.",
+      "app": {
+        "title": "Une application de recettes",
+        "features": "Elle ne fait que ce qui a été prévu.",
+        "updates": "Une fonction manque ? Il faut attendre une mise à jour, ou changer d'application.",
+        "learn": "Encore une application à installer et à apprendre."
+      },
+      "mochi": {
+        "title": "Mochi avec votre IA",
+        "features": "Vous demandez ce que vous voulez, avec vos mots.",
+        "updates": "Votre IA progresse ? Mochi en profite aussitôt.",
+        "learn": "Rien à apprendre : vous parlez comme d'habitude."
+      }
+    },
+    "justAi": {
+      "title": "Et pourquoi pas juste votre IA ?",
+      "text": "Votre IA sait cuisiner, mais elle ne range rien : la recette qu'elle vous a donnée il y a trois semaines est perdue au fond d'une vieille conversation, comme un onglet de plus. Et si vous changez d'IA, toutes ces conversations restent derrière vous.",
+      "answer": "Mochi lui apporte ce qui lui manque : une mémoire fiable, et des outils faits pour la cuisine. Versions de vos recettes, menus, liste de courses partagée, PDF à imprimer : tout est rangé, et votre IA le retrouve à chaque conversation."
+    },
+    "more": {
+      "title": "Et tout ce qui vous passe par la tête",
+      "examples": {
+        "strawberries": "Mochi, un dessert avec les fraises du jardin ?",
+        "translate": "Mochi, traduis cette recette pour ma cousine en Italie.",
+        "wine": "Mochi, quel vin servir avec ce plat ?",
+        "glutenFree": "Mochi, fais-en une version sans gluten pour samedi."
+      }
+    },
+    "household": {
+      "title": "Un carnet pour toute la maison",
+      "text": "Invitez votre conjoint, vos enfants ou vos colocataires dans votre foyer : vous partagez le même carnet, les mêmes menus et la même liste de courses. Chacun parle à sa propre IA, et les menus tiennent compte des goûts et des allergies de tout le monde."
+    },
+    "freedom": {
+      "title": "Vous changez d'IA ? Vos recettes vous suivent",
+      "text": "Vos recettes appartiennent à votre compte Mochi, pas à votre assistant IA. Si un jour vous passez de Claude à ChatGPT, ou à un autre, il suffit d'y inviter Mochi : tout est là, comme avant."
+    },
+    "private": {
+      "title": "Privé, et partageable",
+      "text": "Votre carnet n'est visible que par les membres de votre foyer et par les IA que vous y avez vous-même connectées. Vous pouvez retirer Mochi de votre IA à tout moment. Une recette ne sort de chez vous que si vous décidez de la partager."
+    }
   },
   "signIn": {
     "title": "Connexion",

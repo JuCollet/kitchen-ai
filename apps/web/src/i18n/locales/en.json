@@ -15,7 +15,7 @@
     "worksWith": "Works with",
     "demo": {
       "title": "Just ask Mochi",
-      "lead": "In your favourite AI, talk to Mochi as you would to a friend in the kitchen. A few examples:",
+      "lead": "In your favourite AI, talk to Mochi as you would to a friend in the kitchen.",
       "label": "Example conversations",
       "previous": "Previous example",
       "next": "Next example",
@@ -56,34 +56,16 @@
         "share": {
           "you": "Mochi, publish my chocolate mousse, signed “the Martins”.",
           "ai": "Published! Your friends will find it by asking Mochi for the Martins’ recipes."
+        },
+        "import": {
+          "you": "Mochi, keep this recipe:",
+          "attachment": "https://…/lasagne",
+          "ai": "It’s in your cookbook: “Vegetable lasagne”, for 6 people."
+        },
+        "adapt": {
+          "you": "Mochi, replace the leeks with mushrooms, and it’s for 8 people.",
+          "ai": "There you go, ingredients and quantities adapted. Shall I make it a new version? The old one stays available."
         }
-      }
-    },
-    "why": {
-      "title": "Why Mochi?",
-      "scattered": {
-        "title": "All your recipes in one place",
-        "text": "Links, tabs, Grandma’s card in a drawer, a recipe lost in an old conversation… Mochi keeps everything in one cookbook, with nothing to copy out."
-      },
-      "memory": {
-        "title": "More than your AI alone",
-        "text": "Your AI can cook, but it forgets. Mochi gives it a reliable memory and cooking tools: versions of your recipes, menus, a shared shopping list, PDFs to print."
-      },
-      "nothingToLearn": {
-        "title": "Nothing to install, nothing to learn",
-        "text": "Mochi is not one more app: you talk to your AI as usual, in your own words. And when your AI gets better, so does Mochi."
-      },
-      "household": {
-        "title": "One cookbook for the whole home",
-        "text": "Invite your family into your household: the same cookbook, the same menus, the same shopping list. Menus take everyone’s tastes and allergies into account."
-      },
-      "freedom": {
-        "title": "Switching AI? Mochi comes along",
-        "text": "Your recipes belong to your Mochi account, not to your AI. Move from Claude to ChatGPT: just invite Mochi there, and everything is waiting."
-      },
-      "private": {
-        "title": "Private, and shareable",
-        "text": "Your cookbook is only visible to your household and to the AIs you connected to it. A recipe leaves your home only if you share it."
       }
     },
     "steps": {
@@ -93,7 +75,57 @@
       "talk": "Talk to it about cooking. That’s all!",
       "note": "* Adding Mochi depends on your AI: with ChatGPT, you need a Business, Enterprise or Edu account."
     },
-    "closing": "All your recipes in one place. And never lost again."
+    "closing": "Lose neither your recipes nor your time: Mochi takes care of it all.",
+    "problem": {
+      "title": "Your recipes are everywhere",
+      "text": "Hardly anyone has a single cookbook anymore: links saved in the browser, tabs left open for weeks, grandma's recipe card in a drawer, a page torn out of a magazine, a recipe lost in an old chat with your AI… And the day you look for one, you can't remember where it is.",
+      "links": "Links and tabs",
+      "cards": "Grandma's recipe card",
+      "clippings": "Magazine pages",
+      "conversations": "An old conversation"
+    },
+    "idea": {
+      "title": "A memory for your AI",
+      "text": "Mochi is not one more app. It's a memory for the AI you already use: it keeps your recipes and menus there, then does with them whatever it can do.",
+      "app": {
+        "title": "A recipe app",
+        "features": "It only does what was planned.",
+        "updates": "A feature is missing? Wait for an update, or switch apps.",
+        "learn": "One more app to install and learn."
+      },
+      "mochi": {
+        "title": "Mochi with your AI",
+        "features": "You ask for whatever you want, in your own words.",
+        "updates": "Your AI gets better? Mochi benefits straight away.",
+        "learn": "Nothing to learn: you talk as you always do."
+      }
+    },
+    "justAi": {
+      "title": "Why not just use your AI?",
+      "text": "Your AI can cook, but it doesn't tidy up: the recipe it gave you three weeks ago is lost deep in an old conversation, like one more tab. And if you switch AI, all those conversations stay behind.",
+      "answer": "Mochi gives it what it's missing: a reliable memory, and tools made for cooking. Recipe versions, menus, a shared shopping list, a PDF to print: everything is in its place, and your AI finds it again in every conversation."
+    },
+    "more": {
+      "title": "And anything else that comes to mind",
+      "examples": {
+        "strawberries": "Mochi, a dessert with the strawberries from the garden?",
+        "translate": "Mochi, translate this recipe for my cousin in Italy.",
+        "wine": "Mochi, which wine goes with this dish?",
+        "glutenFree": "Mochi, make a gluten-free version for Saturday."
+      }
+    },
+    "household": {
+      "title": "One cookbook for the whole home",
+      "text": "Invite your partner, your children or your housemates into your household: you share the same cookbook, the same menus and the same shopping list. Everyone talks to their own AI, and the menus take everyone's tastes and allergies into account."
+    },
+    "freedom": {
+      "title": "Switching AI? Your recipes come with you",
+      "text": "Your recipes belong to your Mochi account, not to your AI assistant. If one day you move from Claude to ChatGPT, or another one, just invite Mochi there: everything is there, as before."
+    },
+    "private": {
+      "title": "Private, and shareable",
+      "text": "Only the members of your household can see your cookbook, along with the AIs you connected to it yourself. You can remove Mochi from your AI at any time. A recipe only leaves your home if you decide to share it."
+    }
   },
   "signIn": {
     "title": "Sign in",
