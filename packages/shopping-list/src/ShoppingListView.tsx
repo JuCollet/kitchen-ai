@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { aisleName, type Messages } from './messages'
 import { groupByAisle, type ShoppingItem, type ShoppingList } from './list'
 import { Wordmark } from './Wordmark'
@@ -22,6 +23,19 @@ export function ShoppingListView({ list, t, locale, notice, wordmark, onToggle }
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 })
   const bought = list.items.filter((item) => item.checked).length
   const progress = list.items.length ? Math.round((bought / list.items.length) * 100) : 0
+  // Items ticked here and now: only they play the "bubble pops" animation, not those already
+  // bought when the list opens.
+  const [popped, setPopped] = useState<ReadonlySet<string>>(new Set())
+
+  function toggle(item: ShoppingItem, checked: boolean) {
+    setPopped((before) => {
+      const after = new Set(before)
+      if (checked) after.add(item.id)
+      else after.delete(item.id)
+      return after
+    })
+    onToggle(item, checked)
+  }
   return (
     <section className="ksl">
       <header className="ksl-header">
@@ -51,19 +65,30 @@ export function ShoppingListView({ list, t, locale, notice, wordmark, onToggle }
           <h2 className="ksl-aisle-name">{aisleName(t, aisle)}</h2>
           <ul className="ksl-items">
             {items.map((item) => (
-              <li key={item.id} className={item.checked ? 'ksl-item ksl-checked' : 'ksl-item'}>
+              <li
+                key={item.id}
+                className={[
+                  'ksl-item',
+                  item.checked && 'ksl-checked',
+                  item.checked && popped.has(item.id) && 'ksl-pop',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              >
                 <label className="ksl-label">
                   <input
                     type="checkbox"
                     className="ksl-checkbox"
                     checked={item.checked}
-                    onChange={(event) => onToggle(item, event.target.checked)}
+                    onChange={(event) => toggle(item, event.target.checked)}
                   />
                   <span className="ksl-box" aria-hidden="true">
                     <CheckMark />
                   </span>
                   <span className="ksl-text">
-                    <span className="ksl-name">{item.name}</span>
+                    <span className="ksl-name">
+                      <span className="ksl-name-text">{item.name}</span>
+                    </span>
                     {item.checked && item.checkedBy && (
                       <span className="ksl-by">{t.checkedBy(item.checkedBy)}</span>
                     )}
@@ -95,7 +120,7 @@ function CheckMark() {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
+      <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} />
     </svg>
   )
 }
