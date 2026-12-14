@@ -628,10 +628,16 @@ body {
   }
 }
 
-/* A very narrow frame: the wordmark gives its room to the title. */
-@media (max-width: 360px) {
-  .kc-wordmark {
-    display: none;
+/* Phones: no room for the title beside the wordmark. The wordmark (and full screen) go on a row of
+   their own above the title, which gets the whole width. */
+@media (max-width: 640px) {
+  .kc-header {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .kc-corner {
+    justify-content: space-between;
   }
 }
 
