@@ -1,12 +1,4 @@
-import {
-  BookOpen,
-  Brain,
-  House,
-  MessageCircle,
-  Repeat,
-  ShieldCheck,
-  type LucideIcon,
-} from 'lucide-react'
+import { BookOpen, Brain, House, Heart, Repeat, ShieldCheck, type LucideIcon } from 'lucide-react'
 import type { Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StartLink } from '@/components/StartLink'
@@ -16,7 +8,7 @@ import { ConversationCarousel } from '@/pages/ConversationCarousel'
 const REASONS: { key: string; icon: LucideIcon }[] = [
   { key: 'scattered', icon: BookOpen },
   { key: 'memory', icon: Brain },
-  { key: 'nothingToLearn', icon: MessageCircle },
+  { key: 'nothingToLearn', icon: Heart },
   { key: 'household', icon: House },
   { key: 'freedom', icon: Repeat },
   { key: 'private', icon: ShieldCheck },
