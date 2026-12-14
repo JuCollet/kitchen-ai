@@ -74,7 +74,16 @@ export function Widget() {
     }
   }
 
-  if (error) return <p className="ksl ksl-notice">{t.error}</p>
-  if (!isConnected || !list) return <p className="ksl">{t.connecting}</p>
-  return <ShoppingListView list={list} t={t} locale={locale} notice={notice} onToggle={toggle} />
+  if (error) return <p className="ksl ksl-status ksl-notice">{t.error}</p>
+  if (!isConnected || !list) return <p className="ksl ksl-status">{t.connecting}</p>
+  return (
+    <ShoppingListView
+      list={list}
+      t={t}
+      locale={locale}
+      notice={notice}
+      wordmark
+      onToggle={toggle}
+    />
+  )
 }

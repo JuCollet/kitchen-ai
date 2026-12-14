@@ -62,7 +62,7 @@ export function ShoppingListPage() {
   return (
     <div className="min-h-svh">
       <SiteHeader />
-      <main className="mx-auto max-w-md py-6 ksl-site">
+      <main className="mx-auto max-w-md py-6">
         <ShoppingListView
           list={query.data}
           t={listT}

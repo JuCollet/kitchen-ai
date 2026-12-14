@@ -1,4 +1,15 @@
 /* The widget page itself; the list styles are in shopping-list.css, shared with the site. */
+
+/* Figtree, latin subset, one variable woff2: the widget inlines it (the host's iframe may load
+   nothing), so every byte counts. Until it is there, or if the host refuses it, system-ui. */
+@font-face {
+  font-family: Figtree;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light dark;
   background: transparent;
@@ -6,4 +17,29 @@
 
 body {
   margin: 0;
+}
+
+/*
+ * The list sits on the host's own background, so it follows the host's theme: useHostStyles sets
+ * data-theme on the root; a host that sends no theme gets the system's. The yellow stays the same,
+ * with ink on it, in both.
+ */
+:root[data-theme='dark'] .ksl {
+  --ksl-ink: #f5f3ee;
+  --ksl-muted: #b9b5ac;
+  --ksl-line: rgb(255 255 255 / 0.14);
+  --ksl-panel: rgb(255 255 255 / 0.06);
+  --ksl-box-line: rgb(255 255 255 / 0.5);
+  --ksl-danger: #ff8a80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .ksl {
+    --ksl-ink: #f5f3ee;
+    --ksl-muted: #b9b5ac;
+    --ksl-line: rgb(255 255 255 / 0.14);
+    --ksl-panel: rgb(255 255 255 / 0.06);
+    --ksl-box-line: rgb(255 255 255 / 0.5);
+    --ksl-danger: #ff8a80;
+  }
 }

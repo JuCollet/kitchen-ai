@@ -27,6 +27,7 @@ import {
   start,
   type Timer,
 } from './timers'
+import { Wordmark } from './Wordmark'
 
 type Props = {
   recipe: CookingRecipe
@@ -168,21 +169,30 @@ export function CookingView({
   return (
     <div className="kc">
       <header className="kc-header">
-        <div>
-          <h1 className="kc-title">{recipe.title}</h1>
-          <p className="kc-meta">{meta.join(' · ')}</p>
+        <div className="kc-heading">
+          <h1 className="kc-title">
+            <span className="kc-marker">{recipe.title}</span>
+          </h1>
+          <ul className="kc-facts">
+            {meta.map((fact, i) => (
+              <li key={i}>{fact}</li>
+            ))}
+          </ul>
         </div>
-        {fullscreen != null && (
-          <button
-            type="button"
-            className="kc-icon"
-            onClick={onToggleFullscreen}
-            aria-label={fullscreen ? t.exitFullscreen : t.fullscreen}
-            title={fullscreen ? t.exitFullscreen : t.fullscreen}
-          >
-            {fullscreen ? <MinimizeIcon /> : <MaximizeIcon />}
-          </button>
-        )}
+        <div className="kc-corner">
+          <Wordmark className="kc-wordmark" />
+          {fullscreen != null && (
+            <button
+              type="button"
+              className="kc-icon"
+              onClick={onToggleFullscreen}
+              aria-label={fullscreen ? t.exitFullscreen : t.fullscreen}
+              title={fullscreen ? t.exitFullscreen : t.fullscreen}
+            >
+              {fullscreen ? <MinimizeIcon /> : <MaximizeIcon />}
+            </button>
+          )}
+        </div>
       </header>
 
       <div className="kc-grid">
@@ -194,6 +204,9 @@ export function CookingView({
         >
           {finished ? (
             <div className="kc-finished">
+              <span className="kc-badge kc-badge-large" aria-hidden="true">
+                <CheckIcon />
+              </span>
               <h2 className="kc-finished-title">{t.finishedTitle}</h2>
               <p className="kc-text">{t.finishedText(recipe.title)}</p>
               <div className="kc-nav">
@@ -208,7 +221,12 @@ export function CookingView({
             </div>
           ) : (
             <>
-              <p className="kc-label">{t.stepOf(index + 1, steps.length)}</p>
+              <div className="kc-step-head">
+                <span className="kc-badge kc-number" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <p className="kc-label">{t.stepOf(index + 1, steps.length)}</p>
+              </div>
               <div className="kc-progress">
                 {steps.map((_, i) => (
                   <button
@@ -232,6 +250,9 @@ export function CookingView({
               {timer && (
                 <div className={timeUp ? 'kc-timer kc-timer-up' : 'kc-timer'}>
                   <div className="kc-clock-frame">
+                    <span className="kc-badge kc-badge-quiet" aria-hidden="true">
+                      <TimerIcon />
+                    </span>
                     <span
                       className="kc-clock"
                       role="timer"
@@ -345,9 +366,13 @@ export function CookingView({
                     >
                       <input
                         type="checkbox"
+                        className="kc-checkbox"
                         checked={checked.has(i)}
                         onChange={() => toggleIngredient(i)}
                       />
+                      <span className="kc-box" aria-hidden="true">
+                        <CheckIcon />
+                      </span>
                       <span>
                         {quantity && <strong>{quantity}</strong>} {ingredient.name}
                         {ingredient.note && <span className="kc-note">, {ingredient.note}</span>}

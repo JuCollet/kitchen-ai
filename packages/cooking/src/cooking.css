@@ -1,9 +1,13 @@
 /*
- * Cooking mode, in Mochi's neutral look (warm white, near-black ink, the site's Figtree), whatever
- * the host's theme: it is read from a distance in a kitchen, so it keeps one high-contrast palette.
- * Class names are prefixed (kc-).
+ * Cooking mode, in Mochi's look (the site and the menu PDF): a white page, ink text, warm-white
+ * panels with large radii, black and outline pill buttons, Figtree, and the brand yellow as the one
+ * touch of colour (step number, timer badge, ticks, the title's marker). It keeps this light,
+ * high-contrast palette whatever the host's theme: it is read from a distance in a kitchen, and it
+ * paints its own white background, so it reads the same in a dark chat. Class names are prefixed
+ * (kc-).
  */
-/* Figtree, latin subset, one variable woff2: the widget inlines it, so every byte counts. */
+/* Figtree, latin subset, one variable woff2: the widget inlines it (the host's iframe may load
+   nothing), so every byte counts. Until it is there, or if the host refuses it, system-ui. */
 @font-face {
   font-family: Figtree;
   font-style: normal;
@@ -14,23 +18,20 @@
 
 :root {
   color-scheme: light;
+  --kc-white: #ffffff;
   --kc-paper: #faf8f5;
   --kc-ink: #141413;
-  --kc-ink-dark: #2e2d2b;
+  --kc-ink-hover: #2e2d2b;
   --kc-muted: #52504c;
   --kc-line: #e8e6e1;
-  --kc-line-soft: #f0eee9;
-  --kc-button-line: #cfccbf;
-  /* Notes (a step's appliance, temperature…): the brand yellow, softened. */
-  --kc-note: #fff3cc;
-  --kc-note-ink: #141413;
-  /* Only for the timer's Stop, past zero: an alarm, not a brand colour. */
+  /* Borders of outline buttons and of unticked boxes: visible enough to be seen as controls. */
+  --kc-control-line: #cfccbf;
+  --kc-box-line: #8a867e;
+  --kc-yellow: #ffcd3f;
+  --kc-yellow-hover: #f5bf24;
+  /* Only for the timer past zero: an alarm, not a brand colour. */
   --kc-alert: #b42318;
-  --kc-alert-dark: #912018;
-  --kc-green: #5f9e74;
-  --kc-green-dark: #528a65;
-  --kc-orange: #dc9254;
-  --kc-orange-dark: #c98144;
+  --kc-alert-hover: #912018;
 }
 
 body {
@@ -46,10 +47,10 @@ body {
    * page. Buttons give their own feedback (:active).
    */
   -webkit-tap-highlight-color: transparent;
-  background: var(--kc-paper);
+  background: var(--kc-white);
   color: var(--kc-ink);
   font-family: Figtree, system-ui, sans-serif;
-  border-radius: 12px;
+  border-radius: 24px;
   padding: 20px;
   min-height: 100%;
 }
@@ -65,27 +66,71 @@ body {
   color: var(--kc-muted);
 }
 
+/* ---- Header: the title with its facts, the wordmark and full screen in the corner ---- */
+
 .kc-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .kc-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.kc-meta,
-.kc-label {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--kc-muted);
+/* A yellow marker stroke under the title, line by line, as the menu PDF's titles. */
+.kc-marker {
+  text-decoration: underline;
+  text-decoration-color: var(--kc-yellow);
+  text-decoration-thickness: 0.32em;
+  text-underline-offset: -0.1em;
+  text-decoration-skip-ink: none;
 }
+
+.kc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+/* White pills with a light border, as the PDF's facts and the appliance settings. */
+.kc-facts li,
+.kc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border: 1px solid var(--kc-line);
+  border-radius: 999px;
+  background: var(--kc-white);
+  color: var(--kc-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kc-corner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.kc-wordmark {
+  width: auto;
+  height: 15px;
+}
+
+/* ---- The two panels ---- */
 
 .kc-grid {
   display: grid;
@@ -94,23 +139,10 @@ body {
   align-items: start;
 }
 
-@media (max-width: 640px) {
-  .kc {
-    padding: 14px;
-  }
-  .kc-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .kc-clock {
-    font-size: 30px;
-  }
-}
-
 .kc-card {
-  background: #fff;
-  border: 1px solid var(--kc-line);
-  border-radius: 12px;
-  padding: 18px 20px;
+  background: var(--kc-paper);
+  border-radius: 24px;
+  padding: 20px 22px 22px;
 }
 
 /*
@@ -121,43 +153,91 @@ body {
   touch-action: pan-y;
 }
 
+/* The step's number in a yellow round badge, as the PDF's steps, then "Step 2 of 5". */
+.kc-step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kc-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--kc-yellow);
+  color: #141413;
+}
+
+.kc-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* The timer's icon: a quiet badge, the step's number keeps the yellow. */
+.kc-badge-quiet {
+  background: var(--kc-paper);
+  color: var(--kc-muted);
+}
+
+.kc-number {
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-label,
+.kc-meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--kc-muted);
+}
+
+.kc-label {
+  font-weight: 600;
+}
+
 .kc-progress {
   display: flex;
   gap: 4px;
-  margin: 12px 0 18px;
+  margin: 14px 0 18px;
 }
 
+/* Each segment is a button (go to that step): taller than it looks, for a finger. */
 .kc-segment {
   flex: 1;
-  height: 5px;
-  padding: 0;
+  height: 16px;
+  padding: 5px 0;
   border: 0;
-  border-radius: 3px;
-  background: var(--kc-line);
+  background: transparent;
   cursor: pointer;
 }
 
-.kc-segment-on {
+.kc-segment::before {
+  content: '';
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--kc-line);
+  transition: background-color 0.2s ease;
+}
+
+.kc-segment-on::before {
   background: var(--kc-ink);
 }
 
 .kc-text {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 22px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .kc-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   margin: 0;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: var(--kc-note);
-  color: var(--kc-note-ink);
-  font-size: 13px;
 }
 
 .kc-chip svg {
@@ -165,18 +245,39 @@ body {
   height: 16px;
 }
 
-/* The clock alone in its frame, centred; its buttons below the frame, centred too. */
+/* ---- Timer ---- */
+
 .kc-timer {
   margin-top: 16px;
 }
 
-/* A retro kitchen timer: white digits on near-black. */
+/* The clock in a white frame, its timer icon in a yellow badge. */
 .kc-clock-frame {
-  padding: 12px;
-  border-radius: 11px;
-  background: var(--kc-ink);
-  color: #fff;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--kc-line);
+  border-radius: 20px;
+  background: var(--kc-white);
+}
+
+.kc-clock {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Past zero: the clock turns red, and counts how long ago the time was up. */
+.kc-timer-up .kc-clock-frame {
+  border-color: var(--kc-alert);
+}
+
+.kc-timer-up .kc-clock {
+  color: var(--kc-alert);
 }
 
 /* Three buttons sharing the whole width equally. */
@@ -184,7 +285,7 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .kc-timer-actions .kc-button {
@@ -194,21 +295,11 @@ body {
 
 .kc-timer-actions svg {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
-.kc-clock {
-  font-size: 34px;
-  letter-spacing: 0.04em;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.kc-timer-up .kc-clock {
-  /* Past zero: a light red, readable on the dark background. */
-  color: #ff6a63;
-}
+/* ---- Buttons: outline pills; black for the main action ---- */
 
 .kc-icon,
 .kc-button {
@@ -217,38 +308,113 @@ body {
   justify-content: center;
   gap: 8px;
   height: 44px;
-  border: 1px solid var(--kc-button-line);
-  border-radius: 11px;
-  background: #fff;
+  border: 1px solid var(--kc-control-line);
+  border-radius: 999px;
+  background: var(--kc-white);
   color: var(--kc-ink);
   font: inherit;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .kc-icon {
-  width: 44px;
-  flex: none;
+  width: 40px;
+  height: 40px;
   padding: 0;
 }
 
+.kc-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
 .kc-button {
-  padding: 0 16px;
+  padding: 0 18px;
   white-space: nowrap;
 }
 
-/* Hover only with a mouse: on a touch screen it sticks to the last button tapped. */
+/* Hover only with a mouse: on a touch screen it sticks to the last button tapped. On hover the
+   border turns ink, as the site's outline buttons. */
 @media (hover: hover) {
-  .kc-icon:hover,
-  .kc-button:hover {
-    background: var(--kc-paper);
+  .kc-icon:hover:not(:disabled),
+  .kc-button:hover:not(:disabled) {
+    border-color: var(--kc-ink);
   }
 }
 
-.kc-icon:active,
-.kc-button:active {
-  background: var(--kc-line-soft);
+.kc-icon:active:not(:disabled),
+.kc-button:active:not(:disabled) {
+  background: var(--kc-paper);
+}
+
+.kc-icon:disabled,
+.kc-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The main action (next step, start, rate): a black pill. */
+.kc-primary,
+.kc-play {
+  background: var(--kc-ink);
+  border-color: var(--kc-ink);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .kc-primary:hover:not(:disabled),
+  .kc-play:hover:not(:disabled) {
+    background: var(--kc-ink-hover);
+    border-color: var(--kc-ink-hover);
+  }
+}
+
+.kc-primary:active:not(:disabled),
+.kc-play:active:not(:disabled) {
+  background: var(--kc-ink-hover);
+  border-color: var(--kc-ink-hover);
+}
+
+/* A running timer's Pause: yellow, so a glance tells the timer is on. */
+.kc-pause {
+  background: var(--kc-yellow);
+  border-color: var(--kc-yellow);
+  color: #141413;
+}
+
+@media (hover: hover) {
+  .kc-pause:hover:not(:disabled) {
+    background: var(--kc-yellow-hover);
+    border-color: var(--kc-yellow-hover);
+  }
+}
+
+.kc-pause:active:not(:disabled) {
+  background: var(--kc-yellow-hover);
+  border-color: var(--kc-yellow-hover);
+}
+
+/* Past zero, the play button becomes a red Stop that resets the timer. */
+.kc-stop {
+  background: var(--kc-alert);
+  border-color: var(--kc-alert);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .kc-stop:hover:not(:disabled) {
+    background: var(--kc-alert-hover);
+    border-color: var(--kc-alert-hover);
+  }
+}
+
+.kc-stop:active:not(:disabled) {
+  background: var(--kc-alert-hover);
+  border-color: var(--kc-alert-hover);
 }
 
 .kc-icon:focus-visible,
@@ -259,97 +425,23 @@ body {
   outline-offset: 2px;
 }
 
-.kc-icon:disabled,
-.kc-button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.kc-play {
-  background: var(--kc-green);
-  border-color: var(--kc-green);
-  color: #fff;
-}
-
-.kc-play:active {
-  background: var(--kc-green-dark);
-  border-color: var(--kc-green-dark);
-}
-
-@media (hover: hover) {
-  .kc-play:hover {
-    background: var(--kc-green-dark);
-    border-color: var(--kc-green-dark);
-  }
-}
-
-.kc-pause {
-  background: var(--kc-orange);
-  border-color: var(--kc-orange);
-  color: #fff;
-}
-
-.kc-pause:active {
-  background: var(--kc-orange-dark);
-  border-color: var(--kc-orange-dark);
-}
-
-@media (hover: hover) {
-  .kc-pause:hover {
-    background: var(--kc-orange-dark);
-    border-color: var(--kc-orange-dark);
-  }
-}
-
-/* Past zero, the play button becomes a red Stop that resets the timer. */
-.kc-stop {
-  background: var(--kc-alert);
-  border-color: var(--kc-alert);
-  color: #fff;
-}
-
-.kc-stop:active {
-  background: var(--kc-alert-dark);
-  border-color: var(--kc-alert-dark);
-}
-
-@media (hover: hover) {
-  .kc-stop:hover {
-    background: var(--kc-alert-dark);
-    border-color: var(--kc-alert-dark);
-  }
-}
-
-.kc-primary {
-  background: var(--kc-ink);
-  border-color: var(--kc-ink);
-  color: #fff;
-  font-weight: 600;
-}
-
-.kc-primary:active {
-  background: var(--kc-ink-dark);
-  border-color: var(--kc-ink-dark);
-}
-
-@media (hover: hover) {
-  .kc-primary:hover {
-    background: var(--kc-ink-dark);
-    border-color: var(--kc-ink-dark);
-  }
-}
-
 .kc-nav {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .kc-nav .kc-button {
   height: 48px;
 }
 
+/* The end's two buttons have longer labels: side by side when they fit, else one above the other. */
+.kc-finished .kc-nav {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* The other steps' running timers, to jump back to them. */
 .kc-others {
   display: flex;
   flex-wrap: wrap;
@@ -361,13 +453,15 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
+  min-height: 32px;
+  padding: 4px 12px;
   border: 1px solid var(--kc-line);
   border-radius: 999px;
-  background: var(--kc-paper);
+  background: var(--kc-white);
   color: var(--kc-ink);
   font: inherit;
   font-size: 13px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
@@ -377,54 +471,129 @@ body {
   height: 16px;
 }
 
-.kc-pill-up {
-  border-color: var(--kc-ink);
-  color: var(--kc-ink);
+@media (hover: hover) {
+  .kc-pill:hover {
+    border-color: var(--kc-ink);
+  }
 }
 
-.kc-subtitle {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
+.kc-pill-up {
+  border-color: var(--kc-alert);
+  color: var(--kc-alert);
+}
+
+/* ---- The end ---- */
+
+.kc-finished {
+  padding-top: 4px;
+}
+
+.kc-badge-large {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+}
+
+.kc-badge-large svg {
+  width: 28px;
+  height: 28px;
 }
 
 .kc-finished-title {
-  margin: 0 0 8px;
-  font-size: 22px;
-  font-weight: 700;
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Ingredients ---- */
+
+.kc-subtitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.kc-ingredients .kc-meta {
+  margin-top: 2px;
+  font-size: 13px;
 }
 
 .kc-ingredients ul {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
 }
 
+.kc-ingredients li + li {
+  border-top: 1px solid var(--kc-line);
+}
+
 .kc-ingredient {
+  position: relative;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--kc-line-soft);
-  font-size: 14px;
+  padding: 10px 0;
+  font-size: 15px;
   line-height: 1.4;
   cursor: pointer;
 }
 
-.kc-ingredients li:last-child .kc-ingredient {
-  border-bottom: 0;
+/* The real checkbox stays (keyboard, screen readers), invisible over the drawn box. */
+.kc-checkbox {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.kc-ingredient input {
+/* A round box, as on the shopping list and the PDF: yellow with an ink tick once used. */
+.kc-box {
+  display: inline-flex;
   flex: none;
-  width: 18px;
-  height: 18px;
-  margin: 1px 0 0;
-  accent-color: var(--kc-ink);
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--kc-box-line);
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.kc-box svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+@media (hover: hover) {
+  .kc-ingredient:hover .kc-box {
+    border-color: var(--kc-ink);
+  }
+}
+
+.kc-checkbox:checked + .kc-box {
+  border-color: var(--kc-yellow);
+  background: var(--kc-yellow);
+  color: #141413;
+}
+
+.kc-checkbox:focus-visible + .kc-box {
+  outline: 2px solid var(--kc-ink);
+  outline-offset: 2px;
 }
 
 .kc-ingredient strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .kc-ingredient-done {
@@ -434,4 +603,41 @@ body {
 
 .kc-note {
   color: var(--kc-muted);
+}
+
+/* ---- Small frames and phones ---- */
+
+@media (max-width: 640px) {
+  .kc {
+    padding: 14px;
+  }
+  .kc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kc-title {
+    font-size: 22px;
+  }
+  .kc-card {
+    padding: 18px 16px 18px;
+  }
+  .kc-text {
+    font-size: 20px;
+  }
+  .kc-clock {
+    font-size: 34px;
+  }
+}
+
+/* A very narrow frame: the wordmark gives its room to the title. */
+@media (max-width: 360px) {
+  .kc-wordmark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc *,
+  .kc *::before {
+    transition: none !important;
+  }
 }
