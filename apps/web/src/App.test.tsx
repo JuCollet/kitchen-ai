@@ -21,7 +21,7 @@ describe('AppRoutes', () => {
       /^Voici Mochi, votre chef particulier\.$/,
     )
     expect(screen.getByText('Fonctionne avec')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /^C'est parti/ })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: /^C'est parti/ })[0]).toHaveAttribute(
       'href',
       '/oauth2/authorization/google',
     )

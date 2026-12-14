@@ -31,6 +31,16 @@ describe('HomePage', () => {
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(false)
   })
 
+  it('explains Mochi below the first screen, with conversations that talk to Mochi', () => {
+    renderHome()
+    expect(screen.getByRole('heading', { name: 'Just ask Mochi' })).toBeInTheDocument()
+    expect(
+      screen.getByText('Mochi, plan this week’s menu. Light, and quick on Tuesday.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Why Mochi?' })).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: "Let's go!" })).toHaveLength(2)
+  })
+
   it('introduces Mochi', () => {
     renderHome()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
@@ -40,7 +50,7 @@ describe('HomePage', () => {
 
   it('starts Google sign-in directly in a browser without a passkey', () => {
     renderHome()
-    expect(screen.getByRole('link', { name: "Let's go!" })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: "Let's go!" })[0]).toHaveAttribute(
       'href',
       '/oauth2/authorization/google',
     )
@@ -51,7 +61,7 @@ describe('HomePage', () => {
     passkeys.signInWithPasskey.mockResolvedValue(undefined)
     renderHome()
 
-    fireEvent.click(screen.getByRole('button', { name: "Let's go!" }))
+    fireEvent.click(screen.getAllByRole('button', { name: "Let's go!" })[0])
 
     expect(passkeys.signInWithPasskey).toHaveBeenCalled()
     await vi.waitFor(() => expect(passkeys.forgetPasskeyOnThisDevice).not.toHaveBeenCalled())
@@ -64,7 +74,7 @@ describe('HomePage', () => {
     passkeys.signInWithPasskey.mockRejectedValue(new Error('cancelled'))
     renderHome()
 
-    fireEvent.click(screen.getByRole('button', { name: "Let's go!" }))
+    fireEvent.click(screen.getAllByRole('button', { name: "Let's go!" })[0])
 
     await vi.waitFor(() => expect(assign).toHaveBeenCalledWith('/oauth2/authorization/google'))
     expect(passkeys.forgetPasskeyOnThisDevice).toHaveBeenCalled()
@@ -75,7 +85,7 @@ describe('HomePage', () => {
     passkeys.passkeyUsedOnThisDevice.mockReturnValue(true)
     passkeys.passkeysSupported.mockReturnValue(false)
     renderHome()
-    expect(screen.getByRole('link', { name: "Let's go!" })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: "Let's go!" })[0]).toHaveAttribute(
       'href',
       '/oauth2/authorization/google',
     )

@@ -12,7 +12,88 @@
     "title": "Voici <name>Mochi</name>, votre chef particulier.",
     "subtitle": "Invitez-le dans votre IA préférée : il retient vos recettes, prépare vos menus, fait vos listes de courses et partage vos trouvailles avec vos proches.",
     "start": "C'est parti !",
-    "worksWith": "Fonctionne avec"
+    "worksWith": "Fonctionne avec",
+    "demo": {
+      "title": "Il suffit de demander à Mochi",
+      "lead": "Dans votre IA préférée, parlez à Mochi comme à un ami en cuisine. Quelques exemples :",
+      "label": "Exemples de conversation",
+      "previous": "Exemple précédent",
+      "next": "Exemple suivant",
+      "goTo": "Exemple {{number}}",
+      "slide": "{{number}} sur {{total}}",
+      "slides": {
+        "menus": {
+          "you": "Mochi, fais le menu de la semaine. Léger, et rapide le mardi.",
+          "ai": "Voici 5 dîners légers, dont 3 recettes de votre carnet. Je prépare la liste de courses ?"
+        },
+        "shopping": {
+          "you": "Mochi, ajoute du lait à la liste.",
+          "ai": "C’est ajouté. Toute la famille le voit déjà :",
+          "items": {
+            "courgettes": "Courgettes",
+            "feta": "Feta",
+            "milk": "Lait"
+          }
+        },
+        "fridge": {
+          "you": "Mochi, il me reste des courgettes, de la feta et des œufs. On mange quoi ce soir ?",
+          "ai": "Il y a la frittata aux courgettes de votre carnet, notée 5 étoiles chez vous. Ou une nouvelle idée de tarte salée ?"
+        },
+        "photo": {
+          "you": "Mochi, garde la tarte aux pommes de mamy.",
+          "attachment": "Photo de la fiche",
+          "ai": "C’est fait ! « La tarte aux pommes de mamy » est rangée dans votre carnet."
+        },
+        "appliance": {
+          "you": "Mochi, je peux faire ce poulet dans mon air fryer ?",
+          "ai": "Oui : 20 minutes à 180 °C, en mode « Air fry ». Je l’enregistre comme nouvelle version de la recette ?"
+        },
+        "pdf": {
+          "you": "Mochi, mets le menu en PDF, pour le frigo.",
+          "ai": "Le voici, prêt à imprimer, avec la liste de courses.",
+          "attachment": "mochi-menu.pdf"
+        },
+        "share": {
+          "you": "Mochi, publie ma mousse au chocolat, signée « les Martin ».",
+          "ai": "C’est publié ! Vos amis la trouveront en demandant à Mochi les recettes des Martin."
+        }
+      }
+    },
+    "why": {
+      "title": "Pourquoi Mochi ?",
+      "scattered": {
+        "title": "Toutes vos recettes au même endroit",
+        "text": "Des liens, des onglets, la fiche de mamy dans un tiroir, une recette perdue dans une vieille conversation… Mochi range tout dans un seul carnet, sans rien recopier."
+      },
+      "memory": {
+        "title": "Plus que votre IA seule",
+        "text": "Votre IA sait cuisiner, mais elle oublie. Mochi lui apporte une mémoire fiable et des outils de cuisine : versions de vos recettes, menus, liste de courses partagée, PDF à imprimer."
+      },
+      "nothingToLearn": {
+        "title": "Rien à installer, rien à apprendre",
+        "text": "Mochi n’est pas une application de plus : vous parlez à votre IA comme d’habitude, avec vos mots. Et quand votre IA progresse, Mochi en profite aussitôt."
+      },
+      "household": {
+        "title": "Un carnet pour toute la maison",
+        "text": "Invitez vos proches dans votre foyer : même carnet, mêmes menus, même liste de courses. Les menus tiennent compte des goûts et des allergies de chacun."
+      },
+      "freedom": {
+        "title": "Vous changez d’IA ? Mochi vous suit",
+        "text": "Vos recettes appartiennent à votre compte Mochi, pas à votre IA. Passez de Claude à ChatGPT : il suffit d’y inviter Mochi, tout est là."
+      },
+      "private": {
+        "title": "Privé, et partageable",
+        "text": "Votre carnet n’est visible que par votre foyer et par les IA que vous y avez connectées. Une recette ne sort de chez vous que si vous la partagez."
+      }
+    },
+    "steps": {
+      "title": "Pour commencer",
+      "account": "Créez votre compte et votre foyer, puis invitez-y vos proches.",
+      "connect": "Invitez Mochi dans votre IA : on vous guide pas à pas.*",
+      "talk": "Parlez-lui de cuisine. C’est tout !",
+      "note": "* L’ajout de Mochi dépend de l’IA utilisée : avec ChatGPT, il faut un compte Business, Enterprise ou Edu."
+    },
+    "closing": "Toutes vos recettes au même endroit. Et plus jamais perdues."
   },
   "signIn": {
     "title": "Connexion",

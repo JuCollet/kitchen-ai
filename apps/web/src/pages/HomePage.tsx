@@ -6,12 +6,13 @@ import worksWithIcons from '@/assets/works-with-icons.svg'
 import { HeroSplash } from '@/components/HeroSplash'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { StartLink } from '@/components/StartLink'
+import { MochiExplained } from '@/pages/MochiExplained'
 
 /**
  * The landing page (Figma "Mochi", frame "Final"). The first screen: the logo and the language
  * choice, who Mochi is, one way in ("Let's go!", see StartLink), then Mochi in its pocket, rising
- * from a yellow wave. The wave flows into the yellow second screen, which is still empty: its
- * content comes later.
+ * from a yellow wave. Below, what Mochi is (MochiExplained): example conversations on a mango
+ * band, then why Mochi, how to start, and the same way in.
  *
  * Mochi's image carries its own yellow (the pocket): it must stay the theme's `yellow`, or the
  * image's edges show on the page.
@@ -56,8 +57,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* The second screen, all yellow: its content comes later. */}
-      <section aria-hidden className="min-h-svh bg-yellow" />
+      <MochiExplained />
     </main>
   )
 }
