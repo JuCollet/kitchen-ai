@@ -53,11 +53,14 @@ export function HomePage() {
         {/* Mochi stands at the bottom of the first screen, its pocket in the wave. Mochi grows
             with the width, but only takes the height the header and the text leave (28rem):
             on a low screen (a PC with display scaling, a laptop), a smaller Mochi rather than
-            one cut below its mouth. The wave follows Mochi's size, never distorted (see HeroSplash),
-            and passes under the text if they ever meet. It overlaps the second screen a little:
-            edge to edge, browsers can leave a hairline of white between them. */}
+            one cut below its mouth. The wave is never distorted (see HeroSplash): it is at least
+            as tall as Mochi needs, and up to a 1920 px wide page as tall as it takes for its
+            drawing to reach the page's edges (3944 × 1430), rising higher on wide screens; only
+            wider pages see its flat ends. It passes under the text if they meet. It overlaps the
+            second screen a little: edge to edge, browsers can leave a hairline of white between
+            them. */}
         <div className="relative flex justify-center [--mochi-width:max(12rem,min(clamp(16rem,38vw,34rem),(100svh-28rem)*1100/1030))]">
-          <HeroSplash className="absolute inset-x-0 -bottom-1 [--wave-height:calc(var(--mochi-width)*0.96)]" />
+          <HeroSplash className="absolute inset-x-0 -bottom-1 [--wave-height:max(var(--mochi-width)*0.96,min(100vw,1920px)*1430/3944)]" />
           <picture className="relative w-(--mochi-width) -translate-y-[6%]">
             <source srcSet={mochiAvif} type="image/avif" />
             <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
