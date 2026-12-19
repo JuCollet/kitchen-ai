@@ -4,6 +4,10 @@
     "error": "Une erreur est survenue. Réessayez.",
     "language": "Langue"
   },
+  "meta": {
+    "title": "Mochi · Vos recettes, menus et listes de courses, dans votre IA",
+    "description": "Mochi donne à votre IA préférée (Claude, ChatGPT…) une mémoire pour votre cuisine : recettes, menus de la semaine, une liste de courses partagée avec le foyer et les goûts de chacun."
+  },
   "validation": {
     "required": "Obligatoire",
     "tooLong": "Trop long"
@@ -13,6 +17,7 @@
     "subtitle": "Invitez-le dans votre IA préférée : il retient vos recettes, prépare vos menus, fait vos listes de courses et partage vos trouvailles avec vos proches.",
     "start": "C'est parti !",
     "worksWith": "Fonctionne avec",
+    "mascotAlt": "Mochi, la mascotte rose, agite une cuillère en bois depuis sa poche jaune",
     "demo": {
       "title": "Il suffit de demander à Mochi",
       "lead": "Dans votre IA préférée, parlez à Mochi comme à un ami en cuisine.",

@@ -4,6 +4,10 @@
     "error": "Er ging iets mis. Probeer het opnieuw.",
     "language": "Taal"
   },
+  "meta": {
+    "title": "Mochi · Je recepten, menu’s en boodschappenlijstjes, in je eigen AI",
+    "description": "Mochi geeft je favoriete AI (Claude, ChatGPT…) een geheugen voor je keuken: recepten, weekmenu’s, een boodschappenlijst die het hele huishouden deelt en ieders smaak."
+  },
   "validation": {
     "required": "Verplicht",
     "tooLong": "Te lang"
@@ -13,6 +17,7 @@
     "subtitle": "Nodig Mochi uit in je favoriete AI: hij onthoudt je recepten, stelt je menu's samen, maakt je boodschappenlijstjes en deelt je beste vondsten met je dierbaren.",
     "start": "Aan de slag!",
     "worksWith": "Werkt met",
+    "mascotAlt": "Mochi, de roze mascotte, zwaait met een houten lepel vanuit zijn gele zakje",
     "demo": {
       "title": "Vraag het gewoon aan Mochi",
       "lead": "Praat in je favoriete AI met Mochi zoals met een vriend in de keuken.",
