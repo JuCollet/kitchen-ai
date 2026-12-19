@@ -4,6 +4,10 @@
     "error": "Something went wrong. Please try again.",
     "language": "Language"
   },
+  "meta": {
+    "title": "Mochi · Your recipes, menus and shopping lists, in your own AI",
+    "description": "Mochi gives your favourite AI (Claude, ChatGPT…) a memory for your kitchen: recipes, weekly menus, a shopping list shared with the household, and everyone’s tastes."
+  },
   "validation": {
     "required": "Required",
     "tooLong": "Too long"
@@ -13,6 +17,7 @@
     "subtitle": "Invite Mochi into your favourite AI: it remembers your recipes, plans your menus, makes your shopping lists and shares your best finds with your loved ones.",
     "start": "Let's go!",
     "worksWith": "Works with",
+    "mascotAlt": "Mochi, the pink mascot, waving a wooden spoon from its yellow pocket",
     "demo": {
       "title": "Just ask Mochi",
       "lead": "In your favourite AI, talk to Mochi as you would to a friend in the kitchen.",

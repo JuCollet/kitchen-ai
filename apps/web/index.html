@@ -2,12 +2,99 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Invitation links carry a token: never send the full URL to another site. -->
     <meta name="referrer" content="same-origin" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mochi</title>
+
+    <!-- What search engines and link previews read. This file is served as is, before any
+         JavaScript: the English text here must stay the one of `home.meta` in en.json (a test
+         checks it). Once the page runs, it switches to the visitor's language (useDocumentMeta). -->
+    <title>Mochi · Your recipes, menus and shopping lists, in your own AI</title>
+    <meta
+      name="description"
+      content="Mochi gives your favourite AI (Claude, ChatGPT…) a memory for your kitchen: recipes, weekly menus, a shopping list shared with the household, and everyone’s tastes."
+    />
+    <!-- Every unknown path shows the home page: one address for search engines. -->
+    <link rel="canonical" href="https://mochi.julco.dev/" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link previews (WhatsApp, Slack, iMessage, social networks): their crawlers never run
+         JavaScript, so this is all they see. The picture has no text: it suits every language. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mochi" />
+    <meta property="og:url" content="https://mochi.julco.dev/" />
+    <meta
+      property="og:title"
+      content="Mochi · Your recipes, menus and shopping lists, in your own AI"
+    />
+    <meta
+      property="og:description"
+      content="Mochi gives your favourite AI (Claude, ChatGPT…) a memory for your kitchen: recipes, weekly menus, a shopping list shared with the household, and everyone’s tastes."
+    />
+    <meta property="og:image" content="https://mochi.julco.dev/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mochi, the pink mascot, waving a wooden spoon from its yellow pocket"
+    />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_BE" />
+    <meta property="og:locale:alternate" content="nl_BE" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured data for search engines (schema.org). Mochi is the memory and the tools a
+         person's own AI uses, never an AI itself: the description says so. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://mochi.julco.dev/#website",
+            "name": "Mochi",
+            "url": "https://mochi.julco.dev/",
+            "inLanguage": ["fr", "nl", "en"]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://mochi.julco.dev/#app",
+            "name": "Mochi",
+            "url": "https://mochi.julco.dev/",
+            "description": "Mochi gives your favourite AI (Claude, ChatGPT…) a memory for your kitchen: recipes, weekly menus, a shopping list shared with the household, and everyone’s tastes.",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Works with an AI assistant that supports MCP connectors, such as Claude or ChatGPT.",
+            "inLanguage": ["fr", "nl", "en"],
+            "image": "https://mochi.julco.dev/og-image.jpg",
+            "isPartOf": { "@id": "https://mochi.julco.dev/#website" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- The home page's largest picture (Mochi) and the text font are otherwise only found once
+         the JavaScript has run: start loading them with the page. Only browsers that read AVIF
+         fetch the picture (the others get the PNG from <picture>). -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/src/assets/mochi-hero.avif"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2"
+      crossorigin
+    />
   </head>
   <body>
     <div id="root"></div>

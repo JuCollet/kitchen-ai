@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One page to index: the home page, in the visitor's language (FR, NL or EN). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mochi.julco.dev/</loc>
+  </url>
+</urlset>

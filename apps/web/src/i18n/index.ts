@@ -48,9 +48,15 @@ export function chooseLanguage(language: Language) {
   void i18n.changeLanguage(language)
 }
 
-// Keeps <html lang> right, for screen readers and hyphenation.
+// Keeps <html lang> right, for screen readers and hyphenation, and the page's title and
+// description in the visitor's language (index.html holds the English ones, for crawlers that
+// do not run JavaScript). A page may then set its own title (e.g. a shared recipe).
 i18n.on('languageChanged', (language) => {
   document.documentElement.lang = language
+  document.title = i18n.t('meta.title')
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', i18n.t('meta.description'))
 })
 
 void i18n.use(initReactI18next).init({
