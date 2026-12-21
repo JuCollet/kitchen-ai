@@ -63,7 +63,15 @@ export function HomePage() {
           <HeroSplash className="absolute inset-x-0 -bottom-1 [--wave-height:max(var(--mochi-width)*0.96,min(100vw,1920px)*1430/3944)]" />
           <picture className="relative w-(--mochi-width) -translate-y-[6%]">
             <source srcSet={mochiAvif} type="image/avif" />
-            <img src={mochiPng} alt="" className="h-auto w-full" width={1100} height={1030} />
+            {/* The page's largest picture (LCP): fetched first, and preloaded by index.html. */}
+            <img
+              src={mochiPng}
+              alt={t('home.mascotAlt')}
+              fetchPriority="high"
+              className="h-auto w-full"
+              width={1100}
+              height={1030}
+            />
           </picture>
         </div>
       </section>

@@ -1,0 +1,13 @@
+# Mochi (https://mochi.julco.dev): only the home page is meant for search engines.
+# Signed-in pages (account, lists, invitations) and shared recipes are not blocked here but
+# answer with "X-Robots-Tag: noindex" (nginx.conf): a crawler must be able to fetch them to see it.
+User-agent: *
+Disallow: /api/
+Disallow: /oauth2/
+Disallow: /login
+Disallow: /logout
+Disallow: /webauthn/
+Disallow: /mcp
+Disallow: /exports/
+
+Sitemap: https://mochi.julco.dev/sitemap.xml
